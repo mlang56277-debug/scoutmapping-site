@@ -1,0 +1,2317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scout Mapping Services LLC (DBA ScoutTract) — Private Redesign Preview</title>
+  <meta name="description" content="Private preview of the Scout Mapping Services LLC (DBA ScoutTract) redesigned website, 8 service lines, 10 applications, portals, and illustrative workflow templates.">
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+/* Scout Mapping Services LLC (DBA ScoutTract) — Private Preview Stylesheet */
+:root {
+  --bg: #f6f7f4;
+  --surface: #ffffff;
+  --surface-alt: #eef2ec;
+  --ink: #14201b;
+  --ink-muted: #4b5c53;
+  --border: #d5dfd7;
+  --brand: #1b4d3e;
+  --brand-dark: #113429;
+  --brand-soft: #e4f0ea;
+  --accent: #b85d19;
+  --accent-soft: #fdf0e6;
+  --warn-bg: #fff8e6;
+  --warn-border: #e0b34c;
+  --warn-ink: #6a4b00;
+  --info-bg: #edf5fb;
+  --info-border: #5a9bd4;
+  --info-ink: #164268;
+  --ok-bg: #eaf6ee;
+  --ok-border: #3d9a5c;
+  --ok-ink: #144d28;
+  --radius: 12px;
+  --shadow: 0 2px 10px rgba(17, 52, 41, 0.06);
+  --maxw: 1180px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--brand); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.preview-ribbon {
+  background: #1b2822;
+  color: #e6efe9;
+  font-size: 0.82rem;
+  padding: 0.45rem 1rem;
+  text-align: center;
+  border-bottom: 2px solid var(--accent);
+}
+.preview-ribbon strong { color: #ffd49e; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0.7rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  color: var(--ink);
+}
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+.brand-title { font-weight: 800; font-size: 0.98rem; line-height: 1.15; display: block; }
+.brand-sub { font-size: 0.75rem; color: var(--ink-muted); display: block; }
+
+.view-switcher {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.view-switcher label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.view-select {
+  appearance: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.42rem 0.75rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  max-width: 100%;
+}
+
+.app-pill-bar {
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.app-pill-bar-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0.45rem 1rem;
+  display: flex;
+  gap: 0.4rem;
+  min-width: max-content;
+}
+.app-pill {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.app-pill:hover { border-color: var(--brand); color: var(--brand); }
+.app-pill.active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+.container {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3.5rem;
+}
+
+.hero {
+  background: linear-gradient(135deg, #12362a 0%, #1d5141 55%, #265f4d 100%);
+  color: #fff;
+  border-radius: 16px;
+  padding: 2rem 1.75rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.5rem;
+}
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+.hero h1 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+  line-height: 1.18;
+}
+.hero-lead {
+  margin: 0 0 1.15rem;
+  max-width: 72ch;
+  color: #e2eee8;
+  font-size: 1.02rem;
+}
+.hero-tagline {
+  display: inline-block;
+  background: rgba(255, 212, 158, 0.18);
+  border: 1px solid rgba(255, 212, 158, 0.45);
+  color: #ffe3bc;
+  font-weight: 700;
+  padding: 0.3rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-bottom: 1.15rem;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1.4rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.58rem 1.05rem;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.1s, background 0.15s, border-color 0.15s;
+}
+.btn:hover { text-decoration: none; }
+.btn-primary { background: var(--brand); color: #fff; }
+.btn-primary:hover { background: var(--brand-dark); }
+.btn-accent { background: var(--accent); color: #fff; }
+.btn-accent:hover { background: #9c4d12; }
+.btn-outline { background: var(--surface); color: var(--ink); border-color: var(--border); }
+.btn-outline:hover { border-color: var(--brand); color: var(--brand); }
+.btn-hero-ghost { background: rgba(255, 255, 255, 0.12); color: #fff; border-color: rgba(255, 255, 255, 0.32); }
+.btn-hero-ghost:hover { background: rgba(255, 255, 255, 0.22); }
+.btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.stat-card {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+}
+.stat-val { font-size: 1.25rem; font-weight: 800; display: block; color: #fff; }
+.stat-lbl { font-size: 0.78rem; color: #d4e5dd; }
+
+.toc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+}
+.toc-label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); margin-right: 0.3rem; }
+.toc-link {
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 7px;
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+.toc-link:hover { background: var(--brand-soft); color: var(--brand-dark); text-decoration: none; }
+
+.section-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.45rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.4rem;
+}
+.section-head { margin-bottom: 1rem; }
+.section-head h2 { margin: 0 0 0.25rem; font-size: 1.32rem; color: var(--ink); }
+.section-caption { margin: 0; color: var(--ink-muted); font-size: 0.92rem; }
+
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+.seg-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 0.42rem 0.8rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.seg-btn:hover { border-color: var(--brand); }
+.seg-btn.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+.callout {
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  margin: 0.85rem 0;
+  border: 1px solid var(--border);
+  font-size: 0.92rem;
+}
+.callout-lead { font-weight: 800; display: block; margin-bottom: 0.25rem; }
+.callout-info { background: var(--info-bg); border-color: var(--info-border); color: var(--info-ink); }
+.callout-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-ink); }
+.callout-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-ink); }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
+
+.item-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.item-card.clickable {
+  background: var(--surface);
+  transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s;
+}
+.item-card.clickable:hover {
+  border-color: var(--brand);
+  box-shadow: 0 4px 14px rgba(27, 77, 62, 0.1);
+}
+.item-card h3 { margin: 0; font-size: 1rem; color: var(--ink); }
+.item-card p { margin: 0; font-size: 0.88rem; color: var(--ink-muted); }
+
+.badge-row { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+.badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+}
+.badge-safety { background: #fdecea; color: #8c1d18; }
+.badge-commercial { background: #e6effa; color: #17457a; }
+.badge-outdoor { background: #e7f4ea; color: #185c2d; }
+.badge-price { background: var(--surface-alt); color: var(--ink); border: 1px solid var(--border); }
+.badge-warn { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-border); }
+
+.prop-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem 1.2rem;
+  margin: 0.75rem 0;
+}
+.prop-item {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.5rem;
+}
+.prop-k { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); display: block; }
+.prop-v { font-size: 0.92rem; color: var(--ink); font-weight: 500; }
+
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 0.75rem; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.87rem;
+  min-width: 560px;
+}
+th, td {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: var(--surface-alt);
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.flow-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.55rem;
+  margin: 0.85rem 0;
+}
+.flow-node {
+  flex: 1 1 150px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--brand);
+  border-radius: 9px;
+  padding: 0.7rem 0.85rem;
+}
+.flow-node strong { display: block; font-size: 0.88rem; color: var(--ink); }
+.flow-node span { display: block; font-size: 0.78rem; color: var(--ink-muted); margin-top: 0.15rem; }
+
+.steps-list {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+.steps-list li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+}
+.step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.82rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.step-body strong { display: block; font-size: 0.93rem; }
+.step-body p { margin: 0.15rem 0 0; font-size: 0.87rem; color: var(--ink-muted); }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin: 0.85rem 0;
+}
+.field { display: flex; flex-direction: column; gap: 0.3rem; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-size: 0.82rem; font-weight: 700; color: var(--ink); }
+.field input, .field select, .field textarea {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.9rem;
+  background: var(--surface);
+  color: var(--ink);
+}
+.field textarea { min-height: 82px; resize: vertical; }
+
+.price-box {
+  background: var(--brand-soft);
+  border: 1px solid var(--brand);
+  border-radius: 10px;
+  padding: 1rem;
+  margin: 0.85rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.price-total { font-size: 1.55rem; font-weight: 800; color: var(--brand-dark); }
+.price-unit { font-size: 0.88rem; color: var(--ink-muted); }
+
+.site-footer {
+  margin-top: 2rem;
+  padding: 1.4rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+@media (max-width: 900px) {
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .hero { padding: 1.35rem 1.1rem; }
+  .section-card { padding: 1.1rem; }
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-2, .grid-3, .prop-list, .form-grid { grid-template-columns: 1fr; }
+  .topbar-inner { padding: 0.6rem 0.85rem; }
+  .container { padding: 1rem 0.85rem 2.5rem; }
+}
+
+/* Photo, Video & Audio Studio highlight and showcase */
+.studio-hero-highlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  margin: 0 0 1.25rem;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  border: 1px solid #2f6b57;
+  background: linear-gradient(135deg, #113429 0%, #1b4d3e 55%, #245f4c 100%);
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+.studio-eyebrow {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffd49e;
+  margin-bottom: 0.4rem;
+}
+.studio-eyebrow-dark { color: var(--accent); }
+.studio-hero-copy h2 { margin: 0 0 0.5rem; font-size: 1.75rem; line-height: 1.2; color: #fff; }
+.studio-hero-copy p { margin: 0 0 1rem; color: #e3efe9; font-size: 0.98rem; }
+.studio-hero-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.studio-hero-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.studio-hero-points li {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+  min-width: 0;
+}
+.studio-hero-points strong { display: block; font-size: 0.9rem; color: #fff; }
+.studio-hero-points span { display: block; font-size: 0.8rem; color: #d4e5dd; }
+.studio-showcase { border-top: 4px solid var(--accent); }
+.studio-feature { border-left: 3px solid var(--brand); }
+.studio-badge { background: var(--accent-soft); color: #8a4512; }
+.studio-status { margin-top: 1rem; margin-bottom: 0; }
+@media (max-width: 900px) {
+  .studio-hero-highlight { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .studio-hero-highlight { padding: 1.1rem; }
+  .studio-hero-copy h2 { font-size: 1.4rem; }
+  .studio-hero-points { grid-template-columns: 1fr; }
+}
+
+/* Keep anchored sections clear of the sticky top bar */
+.hero, .section-card, .studio-hero-highlight, #access-pay { scroll-margin-top: 8.5rem; }
+@media (max-width: 640px) { .hero, .section-card, .studio-hero-highlight, #access-pay { scroll-margin-top: 11.5rem; } }
+
+</style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231b4d3e%27/%3E%3Ctext x=%2716%27 y=%2721%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27 font-weight=%27800%27 font-size=%2713%27%3ESM%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="preview-ribbon" role="status">
+    <strong>PRIVATE PREVIEW</strong> — Scout Mapping Services LLC (DBA ScoutTract) Website Redesign · Not live · Billing &amp; legal copy disabled pending review
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand-lockup" id="brandHomeBtn" aria-label="Return to Scout Mapping Services Main Hub">
+        <span class="brand-mark" aria-hidden="true">SM</span>
+        <span>
+          <span class="brand-title">Scout Mapping Services LLC</span>
+          <span class="brand-sub">DBA ScoutTract · SOS is not a subscription.</span>
+        </span>
+      </button>
+      <div class="view-switcher">
+        <label for="viewSelect">Switch View:</label>
+        <select id="viewSelect" class="view-select" aria-label="Select Main Hub or Application Landing Page"></select>
+      </div>
+    </div>
+    <nav class="app-pill-bar" aria-label="Applications and Hub Navigation">
+      <div class="app-pill-bar-inner" id="appPillBar"></div>
+    </nav>
+  </header>
+
+  <main class="container" id="appRoot">
+    <noscript>
+      <div class="callout callout-warn">
+        <span class="callout-lead">JavaScript Required for Interactive Preview</span>
+        Enable JavaScript to browse all 8 service lines, 10 application landing views, portals, and illustrative workflow templates.
+      </div>
+    </noscript>
+  </main>
+
+  <script>window.__SCOUT_SITE_CONTENT__ = {
+  "APPS": [
+    {
+      "id": "scout",
+      "name": "Scout",
+      "category": "safety",
+      "categoryLabel": "Free Core Safety App",
+      "tagline": "SOS is not a subscription.",
+      "audience": "Everyone: families, field crews, solo travelers, and outdoor users",
+      "summary": "Free personal safety, SOS emergency notifications, public presence, and core field navigation.",
+      "pitch": "Every ScoutTract journey starts with Scout. Emergency safety tools stay free for life—no subscription wall between a user and SOS—while providing a seamless launchpad into paid commercial, outdoor, and department applications.",
+      "features": [
+        {
+          "title": "Free SOS & Emergency Notifications",
+          "detail": "Send emergency alerts and coordinates without a paid plan. SOS is not a subscription.",
+          "badge": "Core V2"
+        },
+        {
+          "title": "Public Presence",
+          "detail": "Live optional visibility and location sharing when operating in the field.",
+          "badge": "Live V2"
+        },
+        {
+          "title": "Power Saving Mode",
+          "detail": "Battery-conscious GPS and background operation built for long days off-grid.",
+          "badge": "Live V2"
+        },
+        {
+          "title": "Navigate Handoff",
+          "detail": "One-tap handoff to turn-by-turn navigation apps for trailheads, job sites, and gates.",
+          "badge": "Live V2"
+        },
+        {
+          "title": "Survive Safety Reference",
+          "detail": "Built-in emergency and field safety guidance accessible on mobile.",
+          "badge": "Live V2"
+        },
+        {
+          "title": "Scout Import",
+          "detail": "Bring in field points, boundaries, and reference files cleanly.",
+          "badge": "Live V2"
+        }
+      ],
+      "workflow": [
+        {
+          "title": "Install & Set Emergency Contacts",
+          "detail": "Create a free Scout account and configure trusted contacts in under two minutes."
+        },
+        {
+          "title": "Carry Free Safety Everywhere",
+          "detail": "Use Power Saving, Public Presence, Survive, and Navigate Handoff on any trip or job."
+        },
+        {
+          "title": "Trigger SOS Anytime",
+          "detail": "Send immediate location alerts with zero subscription requirement."
+        },
+        {
+          "title": "Upgrade Only What You Need",
+          "detail": "Add Survey, Land, Drone, GPR, Hunt & Fish, Trek, Tread, or Games when ready."
+        }
+      ],
+      "portalLink": "Client Portal (account, contacts, and optional app upgrades)",
+      "deliverables": "Free mobile safety companion, SOS alerts, and shared ScoutTract account identity.",
+      "relatedApps": [
+        "hunt-fish",
+        "trek",
+        "rescue"
+      ],
+      "relatedCaseStudy": "cs-outdoor-games"
+    },
+    {
+      "id": "survey",
+      "name": "Survey",
+      "category": "commercial",
+      "categoryLabel": "Commercial Field Application",
+      "tagline": "Precision field stakeout and survey workflows built for crews.",
+      "audience": "Survey crews, civil engineers, construction layout teams, and site managers",
+      "summary": "Field survey, stakeout workflows, Scout Import, and clean CAD/GIS project handoff.",
+      "pitch": "Streamline field layout and survey operations from mobile capture to office deliverables. Built to keep field crews moving with reliable stakeout workflows and direct integration into Scout Mapping Services LLC processing.",
+      "features": [
+        {
+          "title": "Survey Stakeout Workflows",
+          "detail": "Guided field stakeout for points, lines, and site control with clear mobile readouts.",
+          "badge": "Live V2"
+        },
+        {
+          "title": "Scout Import",
+          "detail": "Load project points, control files, and reference geometry directly into the field app.",
+          "badge": "Live V2"
+        },
+        {
+          "title": "CAD & GIS Deliverable Sync",
+          "detail": "Structured export pipelines back to office engineering and Client Portal folders.",
+          "badge": "Commercial"
+        },
+        {
+          "title": "Stockpile & Site Integration",
+          "detail": "Pair field survey check-shots with Drone volumetric modeling and SAP-approved reconciliation.",
+          "badge": "Service Link"
+        },
+        {
+          "title": "Navigate Handoff & Power Saving",
+          "detail": "Route crews directly to remote control points while conserving device battery.",
+          "badge": "Live V2"
+        }
+      ],
+      "workflow": [
+        {
+          "title": "Import Site Control & Points",
+          "detail": "Load coordinates and layout plans via Scout Import or the Client Portal."
+        },
+        {
+          "title": "Execute Field Stakeout",
+          "detail": "Navigate to target stakes, record as-built observations, and attach field notes."
+        },
+        {
+          "title": "Sync & Verify",
+          "detail": "Push field records to the Client Portal for QA, GIS overlay, or stockpile reconciliation."
+        }
+      ],
+      "portalLink": "Client Portal + Processing Hub",
+      "deliverables": "Stakeout logs, as-built point tables, CAD/GIS overlays, and integrated site packages.",
+      "relatedApps": [
+        "land",
+        "drone",
+        "gpr"
+      ],
+      "relatedCaseStudy": "cs-survey-land"
+    },
+    {
+      "id": "land",
+      "name": "Land",
+      "category": "commercial",
+      "categoryLabel": "Commercial Property & Parcel App",
+      "tagline": "Parcel, boundary, and property mapping with market intelligence.",
+      "audience": "Landowners, brokers, timber/ag managers, developers, and right-of-way teams",
+      "summary": "Parcel overlays, boundary mapping, site notes, and Property & Land Sale Watch integration.",
+      "pitch": "See every boundary, access route, and property detail in one phone-first workspace. Combine field boundary verification with ScoutTract Intelligence Reports for ongoing parcel and sale monitoring.",
+      "features": [
+        {
+          "title": "Parcel & Boundary Overlays",
+          "detail": "Inspect tract boundaries, acreage context, and access corridors directly on the map.",
+          "badge": "Commercial"
+        },
+        {
+          "title": "Property & Land Sale Watch",
+          "detail": "Subscribe to automated Intelligence Reports tracking relevant property and land sale activity.",
+          "badge": "Portal Intel"
+        },
+        {
+          "title": "Scout Import & GIS Export",
+          "detail": "Import custom tract polygons and export clean client-ready maps and layers.",
+          "badge": "Live V2"
+        },
+        {
+          "title": "Field Notes & Photo Pins",
+          "detail": "Document easements, gates, structures, and site conditions right on the parcel.",
+          "badge": "Field Ready"
+        },
+        {
+          "title": "Navigate Handoff",
+          "detail": "Route directly to tract entrances and inspection pins from mobile.",
+          "badge": "Live V2"
+        }
+      ],
+      "workflow": [
+        {
+          "title": "Load Tracts & Boundaries",
+          "detail": "Pull parcel boundaries or upload custom boundary files via Scout Import."
+        },
+        {
+          "title": "Walk & Document Property",
+          "detail": "Capture georeferenced notes, access gates, and boundary observations in the field."
+        },
+        {
+          "title": "Monitor & Report",
+          "detail": "Track market changes via Property & Land Sale Watch in the Client Portal."
+        }
+      ],
+      "portalLink": "Client Portal (Deliverables + Property & Land Sale Watch)",
+      "deliverables": "Boundary maps, parcel overlays, field inspection pins, and Intelligence Report feeds.",
+      "relatedApps": [
+        "survey",
+        "drone",
+        "hunt-fish"
+      ],
+      "relatedCaseStudy": "cs-portal-intel"
+    },
+    {
+      "id": "drone",
+      "name": "Drone",
+      "category": "commercial",
+      "categoryLabel": "Commercial Aerial & Processing App",
+      "tagline": "Aerial mapping, 2D/3D model inspections, facade orthos, and automatic stockpile modeling.",
+      "audience": "Drone operators, aggregate/mining sites, engineers, and inspection teams",
+      "summary": "End-to-end aerial mapping, 3D models, vertical facade orthos, stockpile volumetrics, and Nova GPU routing.",
+      "pitch": "Turn raw aerial imagery into decision-ready orthomosaics, 3D models, vertical facade orthos, and automated stockpile inventories. Standard jobs process on the Scout server, while heavy high-resolution jobs route automatically to Nova GPU processing.",
+      "features": [
+        {
+          "title": "Orthomosaics & 3D Models",
+          "detail": "High-resolution 2D orthos, DSM/DTM surfaces, and interactive 3D site models.",
+          "badge": "Core Pipeline"
+        },
+        {
+          "title": "Vertical Facade Orthos & 2D/3D model inspections",
+          "detail": "Detailed vertical structure orthophotos and inspection workflows for buildings, walls, and infrastructure.",
+          "badge": "Inspection"
+        },
+        {
+          "title": "Automatic Stockpile Inventory Modeling",
+          "detail": "Automated volumetric calculations and recurring stockpile inventory tracking from nadir grids.",
+          "badge": "Mining & Ops"
+        },
+        {
+          "title": "SAP-Approved Accounting Procedures",
+          "detail": "Inventory reconciliation and reporting structured to meet SAP-approved accounting procedures.",
+          "badge": "Audit Ready"
+        },
+        {
+          "title": "Scout Server + Nova GPU Routing",
+          "detail": "Standard jobs run on Scout server; massive high-res datasets automatically scale to Nova GPU.",
+          "badge": "Processing Hub"
+        },
+        {
+          "title": "Optional Pilot Services",
+          "detail": "Need turnkey flight operations? Book Scout Mapping Services LLC pilots for nadir grids and facade flights.",
+          "badge": "Service Add-On"
+        }
+      ],
+      "workflow": [
+        {
+          "title": "Capture Imagery (Self or Pilot Services)",
+          "detail": "Fly nadir grids, oblique orbits, or vertical facade patterns—or dispatch our Pilot Services team."
+        },
+        {
+          "title": "Upload to Processing Hub",
+          "detail": "Jobs route automatically between the Scout Server (standard) and Nova GPU (high-resolution)."
+        },
+        {
+          "title": "Model & Reconcile",
+          "detail": "Generate orthos, 3D models, 2D/3D model inspection layers, and automatic stockpile inventories."
+        },
+        {
+          "title": "Deliver in Client Portal",
+          "detail": "Access maps, mining reports, and SAP-approved inventory schedules directly in the Client Portal."
+        }
+      ],
+      "portalLink": "Processing Hub (Scout Server + Nova GPU) -> Client Portal",
+      "deliverables": "GeoTIFF orthomosaics, 3D meshes/point clouds, vertical facade orthos, stockpile volume reports, and SAP accounting packages.",
+      "relatedApps": [
+        "gpr",
+        "survey",
+        "land"
+      ],
+      "relatedCaseStudy": "cs-stockpile"
+    },
+    {
+      "id": "gpr",
+      "name": "GPR",
+      "category": "commercial",
+      "categoryLabel": "Commercial Subsurface Processing App",
+      "tagline": "Ground Penetrating Radar processing, anomaly mapping, and georeferenced deliverables.",
+      "audience": "Utility locators, concrete/structural inspectors, geotechnical engineers, and contractors",
+      "summary": "Subsurface radar data processing, utility/rebar/void mapping, and GIS/CAD-ready outputs.",
+      "pitch": "Reveal what lies beneath the surface with clean, georeferenced GPR processing. Combine subsurface radar slices with surface orthos and survey overlays inside the ScoutTract Client Portal.",
+      "features": [
+        {
+          "title": "Subsurface GPR Data Processing",
+          "detail": "Filtering, migration, gain balancing, and time-to-depth conversion for crisp radargrams.",
+          "badge": "Core Pipeline"
+        },
+        {
+          "title": "Utility, Rebar & Void Anomaly Mapping",
+          "detail": "Identify buried conduits, structural rebar grids, slabs, and subsurface voids.",
+          "badge": "Subsurface"
+        },
+        {
+          "title": "Georeferenced Deliverables",
+          "detail": "Align subsurface interpretations with site coordinates, aerial orthos, and CAD/GIS drawings.",
+          "badge": "GIS / CAD"
+        },
+        {
+          "title": "Scout Server + Nova GPU Pipeline",
+          "detail": "Heavy 3D GPR grid volumes scale cleanly through the same Processing Hub architecture.",
+          "badge": "Processing Hub"
+        },
+        {
+          "title": "Consulting & Workflow Advisory",
+          "detail": "Tap Consulting Services for custom survey grid design and multi-sensor subsurface integration.",
+          "badge": "Service Add-On"
+        }
+      ],
+      "workflow": [
+        {
+          "title": "Collect Field GPR Grids",
+          "detail": "Capture 2D profiles or dense 3D subsurface grids on site."
+        },
+        {
+          "title": "Process & Interpret",
+          "detail": "Run signal processing and anomaly picking across the Scout Server + Nova GPU pipeline."
+        },
+        {
+          "title": "Georeference & Overlay",
+          "detail": "Tie subsurface anomalies to surface orthomosaics and survey control."
+        },
+        {
+          "title": "Publish to Client Portal",
+          "detail": "Deliver depth slices, anomaly maps, and CAD/GIS layers ready for field crews."
+        }
+      ],
+      "portalLink": "Processing Hub -> Client Portal",
+      "deliverables": "Processed radargrams, depth-slice maps, utility/rebar/void layers, and georeferenced CAD/GIS exports.",
+      "relatedApps": [
+        "drone",
+        "survey",
+        "land"
+      ],
+      "relatedCaseStudy": "cs-gpr"
+    },
+    {
+      "id": "hunt-fish",
+      "name": "Hunt & Fish",
+      "category": "outdoor",
+      "categoryLabel": "Outdoor Sportsman Application",
+      "tagline": "Map-first hunting and fishing navigation designed for one-handed phone use.",
+      "audience": "Hunters, anglers, outfitters, and backcountry sportsmen",
+      "summary": "Map-first 5-tab layout with customizable quick-action strip, layers, logbook, and field tools.",
+      "pitch": "Built for cold mornings and one-handed mobile control. Hunt & Fish puts the map first with a clean 5-tab layout (Map, Layers, Logbook, Tools, More) plus a customizable quick-action strip and optional radial menu.",
+      "features": [
+        {
+          "title": "Map-First 5-Tab Interface",
+          "detail": "Clean bottom navigation: Map, Layers, Logbook, Tools, and More—zero clutter on mobile.",
+          "badge": "Phone-First"
+        },
+        {
+          "title": "Quick-Action Strip & Optional Radial Menu",
+          "detail": "Drop pins, log sightings, or trigger field tools instantly with one thumb.",
+          "badge": "Fast Access"
+        },
+        {
+          "title": "Field Logbook & Layer Controls",
+          "detail": "Track stands, launches, harvests, weather notes, and custom map layers per state.",
+          "badge": "Outdoor"
+        },
+        {
+          "title": "Free Core Safety Built In",
+          "detail": "Includes Scout SOS ('SOS is not a subscription'), Power Saving, Survive, and Navigate Handoff.",
+          "badge": "Live V2"
+        },
+        {
+          "title": "Multi-State Expansion",
+          "detail": "Start with your home state and add extra states as your trips expand.",
+          "badge": "Flexible"
+        }
+      ],
+      "workflow": [
+        {
+          "title": "Pick Your Home State",
+          "detail": "Request Hunt & Fish access and choose your home state plus any extra states."
+        },
+        {
+          "title": "Customize Quick-Action Strip",
+          "detail": "Choose your favorite pins and tools for instant access in the field."
+        },
+        {
+          "title": "Scout, Log & Navigate",
+          "detail": "Use Layers, Logbook, Navigate Handoff, and Power Saving all season long."
+        }
+      ],
+      "portalLink": "Client Portal (state management)",
+      "deliverables": "Mobile map-first hunting & fishing suite with multi-state layers and personal logbook.",
+      "relatedApps": [
+        "scout",
+        "trek",
+        "tread"
+      ],
+      "relatedCaseStudy": "cs-outdoor-games"
+    },
+    {
+      "id": "trek",
+      "name": "Trek",
+      "category": "outdoor",
+      "categoryLabel": "Hiking, Trail & Geocaching App",
+      "tagline": "Offline trail navigation, crash-detection SOS, and ScoutTract-owned geocaching.",
+      "audience": "Hikers, backpackers, trail runners, paddlers, and geocachers",
+      "summary": "Hiking & outdoor navigation, offline corridor packs, crash-detection SOS, and paid ScoutTract-owned geocaching.",
+      "pitch": "Confidence on every ridge and trail. Trek combines smart offline corridor map packs with automatic crash-detection SOS and a dedicated ScoutTract-owned geocaching layer—plus quick access to ScoutTract Games.",
+      "features": [
+        {
+          "title": "Offline Corridor Packs",
+          "detail": "Pre-download lean offline maps with a 1-mile hiking buffer or 2-mile biking buffer under a 2 GB cap.",
+          "badge": "Offline Ready"
+        },
+        {
+          "title": "Crash-Detection SOS",
+          "detail": "Auto-triggers SOS after a safety countdown if a severe impact is detected. Overdue check-ins never auto-trigger SOS.",
+          "badge": "Safety"
+        },
+        {
+          "title": "ScoutTract-Owned Geocaching Layer",
+          "detail": "Dedicated paid Trek layer with ScoutTract-owned cache listings, photos, digital logbook, and stakeout navigation.",
+          "badge": "Paid Layer"
+        },
+        {
+          "title": "Paddling & Trail Stewardship Ready",
+          "detail": "Architecture includes paddling and trail stewardship capabilities (flagged for phased rollout).",
+          "badge": "Roadmap"
+        },
+        {
+          "title": "ScoutTract Games",
+          "detail": "Active Trek subscribers can also join ScoutTract Games events.",
+          "badge": "Trek Link"
+        }
+      ],
+      "workflow": [
+        {
+          "title": "Download Your Corridor Pack",
+          "detail": "Select a trail and cache your 1-mile hiking or 2-mile biking corridor offline before losing signal."
+        },
+        {
+          "title": "Hike with Smart Protection",
+          "detail": "Enable Crash-Detection SOS and Power Saving while navigating with live elevation and waypoints."
+        },
+        {
+          "title": "Play Geocaching & Events",
+          "detail": "Explore ScoutTract-owned caches with photos and logbooks, or join Games events."
+        }
+      ],
+      "portalLink": "Client Portal + Games Subscriber Discount Sync",
+      "deliverables": "Offline corridor navigation, crash-detection SOS, ScoutTract-owned geocaching, and Games discount.",
+      "relatedApps": [
+        "games",
+        "tread",
+        "scout"
+      ],
+      "relatedCaseStudy": "cs-outdoor-games"
+    },
+    {
+      "id": "tread",
+      "name": "Tread",
+      "category": "outdoor",
+      "categoryLabel": "Off-Road & Trail Riding App",
+      "tagline": "Off-road, overland, and trail riding navigation built for rugged terrain.",
+      "audience": "UTV/ATV riders, overlanders, dirt bike riders, and 4x4 trail clubs",
+      "summary": "Off-road trail navigation, wide corridor downloads, route sharing, and built-in Scout SOS.",
+      "pitch": "Navigate backcountry roads, forest trails, and off-road networks with clear mobile readability. Tread pairs rugged route guidance with Navigate Handoff, Power Saving, and free core SOS.",
+      "features": [
+        {
+          "title": "Off-Road & Trail Navigation",
+          "detail": "High-contrast trail mapping built for quick glances in dusty, sunny, or bumpy cabs.",
+          "badge": "Off-Road"
+        },
+        {
+          "title": "Corridor Map Downloads",
+          "detail": "Keep route maps cached offline when riding deep beyond cellular coverage.",
+          "badge": "Offline Ready"
+        },
+        {
+          "title": "Navigate Handoff & Group Visibility",
+          "detail": "Hand off staging-area directions and share Public Presence with riding partners.",
+          "badge": "Live V2"
+        },
+        {
+          "title": "Free Core SOS Included",
+          "detail": "Backed by Scout SOS ('SOS is not a subscription') and Survive field reference.",
+          "badge": "Safety"
+        }
+      ],
+      "workflow": [
+        {
+          "title": "Plan Your Trail Loop",
+          "detail": "Select state trails, staging areas, and fuel/water waypoints before rolling out."
+        },
+        {
+          "title": "Ride Offline with Clarity",
+          "detail": "Follow clear route overlays with Power Saving and optional Public Presence."
+        },
+        {
+          "title": "Log & Share Trails",
+          "detail": "Record track conditions and hand off trailhead coordinates for your next ride."
+        }
+      ],
+      "portalLink": "Client Portal (state packs & route history)",
+      "deliverables": "Off-road navigation app, state trail access, offline corridors, and group safety tools.",
+      "relatedApps": [
+        "trek",
+        "hunt-fish",
+        "scout"
+      ],
+      "relatedCaseStudy": "cs-outdoor-games"
+    },
+    {
+      "id": "rescue",
+      "name": "Rescue",
+      "category": "safety",
+      "categoryLabel": "EMS, Fire & Search-and-Rescue Platform",
+      "tagline": "Authorized incident-location intelligence for emergency response departments.",
+      "audience": "EMS agencies, fire departments, county search-and-rescue teams, and emergency managers",
+      "summary": "Department incident-location platform with 3-person authorization and planned EMS Check-in Status layer.",
+      "pitch": "Built for accountability and speed when seconds count. Rescue gives authorized departments verified incident-location tools governed by a strict 3-person approval chain, always free to individual department responders.",
+      "features": [
+        {
+          "title": "Strict 3-Person Authorization",
+          "detail": "Every Rescue access grant follows a verified chain: Requester -> Department Rescue Admin -> ScoutTract System Admin.",
+          "badge": "Governance"
+        },
+        {
+          "title": "Free for Department Users",
+          "detail": "Individual responders and volunteers use Rescue at no cost.",
+          "badge": "Departments"
+        },
+        {
+          "title": "Incident-Location Coordination",
+          "detail": "Rapid coordinate visualization and field handoff integrated with Scout SOS alerts.",
+          "badge": "Response"
+        },
+        {
+          "title": "Planned EMS Check-in Status Layer",
+          "detail": "Structured responder check-in and scene status tracking built for agency command.",
+          "badge": "Planned V3"
+        },
+        {
+          "title": "Department Portal Management",
+          "detail": "Dedicated Rescue & Department Portal for roster oversight and audit logs.",
+          "badge": "Portal"
+        }
+      ],
+      "workflow": [
+        {
+          "title": "Submit Department Request",
+          "detail": "Select Starter, Department, or District/County tier and designate a Department Rescue Admin."
+        },
+        {
+          "title": "Complete 3-Person Approval",
+          "detail": "Requester -> Department Rescue Admin -> ScoutTract System Admin verifies authority."
+        },
+        {
+          "title": "Onboard Responders Free",
+          "detail": "Approve department personnel inside the Rescue Portal at zero per-user fee."
+        },
+        {
+          "title": "Coordinate Live Incidents",
+          "detail": "Receive verified location data and coordinate field response cleanly."
+        }
+      ],
+      "portalLink": "Rescue & Department Portal (3-person authorization & agency management)",
+      "deliverables": "Department Rescue Portal, verified responder onboarding, incident-location workflows, and audit trail.",
+      "relatedApps": [
+        "scout",
+        "trek",
+        "drone"
+      ],
+      "relatedCaseStudy": "cs-rescue"
+    },
+    {
+      "id": "games",
+      "name": "Games",
+      "category": "outdoor",
+      "categoryLabel": "Event & Outdoor Games App",
+      "tagline": "Poker Runs, Bingo games, Passports, and Adventure Games for riders, road-trippers, families, and event organizers.",
+      "audience": "Admin-approved event organizers, towns, parks, corporate retreats, and clubs",
+      "summary": "ScoutTract Games brings four game types together: route-based Poker Runs, Bingo boards for spotting plates and landmarks, stampable Passports, and guided Adventure Games with map clues and check-ins.",
+      "pitch": "Turn any park, downtown, trail network, or road trip into a game. Admin-approved organizers build Poker Runs, Bingo boards, Passports, and Adventure Games with real-world GPS, QR, code, and photo checkpoints.",
+      "features": [
+        {
+          "title": "Admin-Approved Organizers",
+          "detail": "Only verified, admin-approved organizers can publish hunts—keeping events safe and high-quality.",
+          "badge": "Curated"
+        },
+        {
+          "title": "Solo or Team Play",
+          "detail": "Run individual challenges or competitive team leaderboards for festivals, schools, and retreats.",
+          "badge": "Flexible"
+        },
+        {
+          "title": "Sequential or Any-Order Checkpoints",
+          "detail": "Guide players along a narrative story trail or let teams strategize their own route.",
+          "badge": "Game Modes"
+        },
+        {
+          "title": "Multi-Modal Verification",
+          "detail": "Validate stops with GPS proximity checks, QR scans, secret code entries, or photo proofs.",
+          "badge": "Checkpoints"
+        },
+        {
+          "title": "Trek-Friendly Game Access",
+          "detail": "Trek users can jump straight into Games events alongside their hiking and trail navigation.",
+          "badge": "Trek Link"
+        }
+      ],
+      "workflow": [
+        {
+          "title": "Organizer Approval",
+          "detail": "Request organizer access through the Organizer & Admin Portal for review."
+        },
+        {
+          "title": "Build Clues & Checkpoints",
+          "detail": "Configure solo/team rules, sequential or any-order flow, and GPS/QR/code/photo checks."
+        },
+        {
+          "title": "Launch & Play",
+          "detail": "Players join and compete on mobile in real time."
+        }
+      ],
+      "portalLink": "Organizer & Admin Portal",
+      "deliverables": "Custom event hunt configuration, live checkpoint validation, and organizer controls.",
+      "relatedApps": [
+        "trek",
+        "scout",
+        "hunt-fish"
+      ],
+      "relatedCaseStudy": "cs-outdoor-games"
+    }
+  ],
+  "SERVICES": [
+    {
+      "id": "drone-processing",
+      "name": "Aerial & Drone Processing",
+      "shortName": "Aerial & Drone",
+      "pipeline": "Scout Server (Standard) + Nova GPU (Heavy High-Res)",
+      "summary": "Turn raw aerial captures into georeferenced orthomosaics, 3D models, vertical facade orthos, and 2D/3D model inspection deliverables.",
+      "capabilities": [
+        {
+          "title": "2D Orthomosaics & Elevation Surfaces",
+          "detail": "High-accuracy orthophotos, DSMs, and terrain surfaces ready for GIS and engineering."
+        },
+        {
+          "title": "3D Models & Point Clouds",
+          "detail": "Detailed 3D site reconstructions for progress tracking, earthwork review, and stakeholder walkthroughs."
+        },
+        {
+          "title": "Vertical Facade Orthos & 2D/3D model inspections",
+          "detail": "True-scale vertical elevation orthos and structured visual inspection workflows for walls, towers, and facades."
+        },
+        {
+          "title": "Hybrid Scout Server + Nova GPU Routing",
+          "detail": "Standard jobs run quickly on the Scout server; massive high-resolution projects automatically route to Nova GPU."
+        }
+      ],
+      "deliverables": "GeoTIFF orthos, 3D meshes/point clouds, vertical facade orthos, 2D/3D model inspection views, and Client Portal hosting.",
+      "idealFor": "Engineering firms, construction managers, commercial property owners, and drone operators."
+    },
+    {
+      "id": "gpr-processing",
+      "name": "GPR Subsurface Processing",
+      "shortName": "GPR Processing",
+      "pipeline": "Scout Server + Nova GPU Subsurface Pipeline",
+      "summary": "Ground Penetrating Radar data processing, utility/rebar/void anomaly mapping, and georeferenced subsurface deliverables.",
+      "capabilities": [
+        {
+          "title": "Signal Processing & Depth Slices",
+          "detail": "Clean radargram filtering, gain correction, migration, and clear depth-slice imagery."
+        },
+        {
+          "title": "Utility, Rebar & Void Anomaly Mapping",
+          "detail": "Locate buried utilities, structural rebar patterns, slabs, and subsurface voids with clear annotations."
+        },
+        {
+          "title": "Georeferenced Surface Overlay",
+          "detail": "Tie subsurface anomalies directly to aerial orthos, survey control, and CAD/GIS drawings."
+        },
+        {
+          "title": "Portal-Ready Subsurface Packages",
+          "detail": "Deliver interactive map layers and exportable engineering files straight to the Client Portal."
+        }
+      ],
+      "deliverables": "Processed radargrams, georeferenced depth-slice maps, utility/rebar/void CAD & GIS layers.",
+      "idealFor": "Utility locators, concrete scanning teams, geotechnical engineers, and site contractors."
+    },
+    {
+      "id": "stockpile-sap",
+      "name": "Automatic Stockpile Inventory Modeling & SAP-Approved Accounting Procedures",
+      "shortName": "Stockpile & SAP",
+      "pipeline": "Aerial / Survey Capture -> Automated Volumetric Modeling -> SAP Accounting Package",
+      "summary": "Automated volumetric modeling and recurring stockpile inventory tracking structured to meet SAP-approved accounting procedures.",
+      "capabilities": [
+        {
+          "title": "Automatic Stockpile Inventory Modeling",
+          "detail": "Automated toe extraction, base-surface modeling, and volumetric tonnage calculations from drone and survey captures."
+        },
+        {
+          "title": "SAP-Approved Accounting Procedures",
+          "detail": "Inventory reconciliation, variance tracking, and structured reporting formatted to align with SAP-approved accounting procedures."
+        },
+        {
+          "title": "Multi-Period Audit Trail",
+          "detail": "Period-over-period comparisons with timestamped orthomosaics, volume logs, and verifiable calculation backups."
+        },
+        {
+          "title": "Seamless Portal Delivery",
+          "detail": "Finance, operations, and site managers review reconciled schedules inside the Client Portal."
+        }
+      ],
+      "deliverables": "Automated stockpile volume schedules, tonnage reconciliations, period-variance reports, and SAP-ready accounting packages.",
+      "idealFor": "Aggregate producers, mining operators, bulk material yards, and plant accounting teams."
+    },
+    {
+      "id": "mining-modules",
+      "name": "Mining Reports & Operational Modules",
+      "shortName": "Mining Modules",
+      "pipeline": "Field / Portal Data -> Mining Modules + Mining Safety Watch",
+      "summary": "Dedicated mining reporting suites, operational and safety modules, and Mining Safety Watch Intelligence Reports inside the ScoutTract portal.",
+      "capabilities": [
+        {
+          "title": "Dedicated Mining Reporting Modules",
+          "detail": "Site-specific operational reporting for pits, benches, haul routes, stockpiles, and production progress."
+        },
+        {
+          "title": "Mining Safety Watch (Intelligence Reports)",
+          "detail": "Ongoing subscription monitoring and safety intelligence delivered directly inside the Client Portal."
+        },
+        {
+          "title": "Integrated Volumetric & Compliance Views",
+          "detail": "Connect mining reports directly with automatic stockpile inventories and SAP accounting outputs."
+        },
+        {
+          "title": "Role-Based Portal Distribution",
+          "detail": "Share site-level dashboards cleanly with operations leads, safety officers, and corporate reviewers."
+        }
+      ],
+      "deliverables": "Recurring mining operations reports, safety module summaries, and Mining Safety Watch portal subscriptions.",
+      "idealFor": "Mine operators, quarry managers, EHS/safety directors, and regional operations teams."
+    },
+    {
+      "id": "survey-land",
+      "name": "Survey & Land Mapping Services",
+      "shortName": "Survey & Land",
+      "pipeline": "Field Stakeout & Control -> GIS / CAD Deliverables + Land Watch",
+      "summary": "Field survey support, stakeout workflows, parcel and boundary overlays, CAD/GIS deliverables, and Property & Land Sale Watch.",
+      "capabilities": [
+        {
+          "title": "Field Survey & Stakeout Support",
+          "detail": "Structured stakeout files, control integration, and as-built point management."
+        },
+        {
+          "title": "Parcel & Boundary Overlays",
+          "detail": "Clean property maps combining tract lines, aerial imagery, and field annotations."
+        },
+        {
+          "title": "CAD & GIS Deliverable Production",
+          "detail": "Standardized DXF/DWG-ready and GIS-ready layers formatted for downstream engineering teams."
+        },
+        {
+          "title": "Property & Land Sale Watch",
+          "detail": "Intelligence Report monitoring for target parcels, market transfers, and land opportunities."
+        }
+      ],
+      "deliverables": "Boundary overlays, stakeout packages, CAD/GIS layers, and Property & Land Sale Watch briefs.",
+      "idealFor": "Land developers, surveyors, brokers, municipalities, and commercial property teams."
+    },
+    {
+      "id": "pilot-services",
+      "name": "Pilot Services",
+      "shortName": "Pilot Services",
+      "pipeline": "Turnkey Field Flight Operations -> Direct Processing Hub Ingestion",
+      "summary": "Field drone and aerial flight operations and data capture—nadir grids, vertical facade flights, stockpile captures, and site inspections.",
+      "capabilities": [
+        {
+          "title": "Aerial Mapping & Nadir Grid Flights",
+          "detail": "Consistent, high-overlap nadir capture grids engineered for crisp orthomosaics and volumetric accuracy."
+        },
+        {
+          "title": "Vertical Facade & Inspection Flights",
+          "detail": "Controlled vertical flight paths for structures, buildings, retaining walls, and industrial assets."
+        },
+        {
+          "title": "Recurring Stockpile & Quarry Captures",
+          "detail": "Scheduled site flights synced directly into automatic stockpile inventory modeling and SAP reporting."
+        },
+        {
+          "title": "End-to-End Capture-to-Portal Handoff",
+          "detail": "No file wrangling—our pilots capture, verify coverage on site, and ingest straight into the Processing Hub."
+        }
+      ],
+      "deliverables": "Complete aerial capture datasets, flight logs, and direct handoff into Scout Server / Nova GPU processing.",
+      "idealFor": "Sites without in-house pilots, multi-site quarry operators, and commercial inspection clients."
+    },
+    {
+      "id": "consulting",
+      "name": "Consulting Services",
+      "shortName": "Consulting",
+      "pipeline": "Discovery -> Workflow Architecture -> Deployment & Advisory",
+      "summary": "Geospatial, mapping, GPR/drone processing workflow design, stockpile and mining reporting architecture, and platform deployment consulting.",
+      "capabilities": [
+        {
+          "title": "Geospatial & Processing Workflow Design",
+          "detail": "Architect repeatable drone, GPR, and survey pipelines tailored to your team's field hardware and office tools."
+        },
+        {
+          "title": "Stockpile & Mining Reporting Advisory",
+          "detail": "Align field capture cadence, volumetric modeling tolerances, and SAP-approved accounting procedures."
+        },
+        {
+          "title": "Platform & Portal Rollout Consulting",
+          "detail": "Configure multi-user ScoutTract apps, Client Portal access, and Rescue/department governance."
+        },
+        {
+          "title": "Custom Integration & Training",
+          "detail": "Hands-on training for field crews, safety officers, and office GIS/accounting teams."
+        }
+      ],
+      "deliverables": "Workflow blueprints, SOP documentation, reconciliation templates, and team onboarding sessions.",
+      "idealFor": "Operations directors, engineering leads, mining groups, and agencies modernizing mapping workflows."
+    },
+    {
+      "id": "photo-video",
+      "name": "Photo, Video & Audio Studio",
+      "shortName": "Photo, Video & Audio",
+      "pipeline": "Pilot Services / Drone Capture -> ScoutTract Photo, Video & Audio Studio -> Client-Ready Media in Client Portal",
+      "summary": "A world-class photo, video, and audio editor built right into ScoutTract: private Media Portal, non-destructive photo editing, RAW/DNG recovery, multi-clip video timeline, multi-track audio mixer, 360° studio, HDR merge and panorama stitching, plus managed aerial/drone photo and video editing, site-progress/marketing reels, and 360-degree media post-production.",
+      "capabilities": [
+        {
+          "title": "World-Class Built-In Photo, Video & Audio Editor",
+          "detail": "The ScoutTract Photo, Video & Audio Studio: non-destructive layers and annotations, RAW/DNG recovery, calibrated feet-first measurements (metric in parentheses), a multi-clip video timeline, and a multi-track audio mixer. See the full Studio feature list above."
+        },
+        {
+          "title": "Built-In Multi-Clip Video Timeline Editor",
+          "detail": "Browser-based multi-clip video timeline for trimming, transitions, titles, color grading, and exporting site-progress or marketing reels (MP4, WebM)."
+        },
+        {
+          "title": "Built-In Multi-Track Audio Mixer",
+          "detail": "Mix multiple audio tracks with mute, solo, fades, and auto-ducking; clean up wind and noise; shape tone with a 3-band parametric EQ; record browser voiceovers; and write WebVTT/SRT captions."
+        },
+        {
+          "title": "Aerial & Drone Photo Post-Production",
+          "detail": "Exposure balancing, color correction, cropping, and retouching for site photos and aerial stills."
+        },
+        {
+          "title": "Video Editing & Site-Progress Reels",
+          "detail": "Edited fly-throughs, inspection clips, and recurring site-progress reels that show change over time."
+        },
+        {
+          "title": "360-Degree Media Editing",
+          "detail": "Stitching support, stabilization, and reframing for 360-degree photo and video captures."
+        },
+        {
+          "title": "Color Grading & Branded Finish",
+          "detail": "Consistent color grading and client-branded titles or overlays for polished final media."
+        },
+        {
+          "title": "Paired with Pilot Services & Drone Processing",
+          "detail": "Footage from Pilot Services flights and Drone Processing jobs flows straight into editing, then publishes alongside maps in the Client Portal."
+        }
+      ],
+      "deliverables": "Edited photo sets, graded videos, 360-degree and site-progress reels, and client-ready media packages in the Client Portal.",
+      "idealFor": "Construction and mining sites, developers, property owners, inspection teams, and marketing or stakeholder reporting."
+    }
+  ],
+  "STUDIO": {
+    "eyebrow": "Built Right Into ScoutTract · Photo, Video & Audio Studio",
+    "title": "World-Class Photo, Video & Audio Editor",
+    "lead": "The ScoutTract Photo, Video & Audio Studio is a world-class photo, video, and audio editor built right into ScoutTract. Edit photos, RAW/DNG files, multi-clip video, 360° footage, and multi-track audio in the browser, keep private originals safe in the Media Portal, and export clean files labeled by format.",
+    "highlights": [
+      {
+        "title": "Non-Destructive Photo Editing",
+        "detail": "Layers, annotations, adjustments, masks, healing, curves, and color stay editable, with version history you can restore."
+      },
+      {
+        "title": "RAW / DNG Support",
+        "detail": "In-browser DNG/RAW shadow and highlight recovery with embedded preview extraction."
+      },
+      {
+        "title": "Calibrated Measurements",
+        "detail": "Measure on photos in feet first, with metric in parentheses, for example 12.5 ft (3.81 m)."
+      },
+      {
+        "title": "Multi-Clip Video Timeline",
+        "detail": "Trim, split, and arrange clips, then grade, animate, and title them with pro video tools."
+      },
+      {
+        "title": "Multi-Track Audio Mixer",
+        "detail": "Mix tracks with mute, solo, fades, and auto-ducking, clean up wind and noise, and add voiceovers and captions."
+      },
+      {
+        "title": "Clean Format Exports",
+        "detail": "Export JPG, PNG, TIFF, WebP, DNG, MP4, and WebM, with EXIF/GPS location stripped by default."
+      }
+    ],
+    "featuresHeading": "Every Built-In Studio Feature",
+    "featuresCaption": "All features currently built into the ScoutTract Photo, Video & Audio Studio, from the private Media Portal through client and drone extras. Studio features are in private review and stay switched off until approved.",
+    "features": [
+      {
+        "phase": "Media Portal",
+        "title": "Private Media Portal",
+        "detail": "Private-by-default, byte-for-byte originals with albums, batch ZIP export, document version history and restore, and strict owner isolation."
+      },
+      {
+        "phase": "Photo Editor",
+        "title": "Layers, Annotations & Measurements",
+        "detail": "Non-destructive layers and annotations, calibrated feet-first measurements (with metric in parentheses), and crop, rotate, and flip."
+      },
+      {
+        "phase": "Adjustments, Masks & Presets",
+        "title": "Full Adjustment Set, Masks & Histogram",
+        "detail": "Exposure, contrast, highlights, shadows, whites, blacks, temperature, tint, saturation, vibrance, sharpness, and noise reduction; brush, linear, radial, and invert masks; RGB and luminance histogram; custom presets."
+      },
+      {
+        "phase": "DNG / RAW Recovery",
+        "title": "In-Browser RAW / DNG Recovery",
+        "detail": "In-browser DNG/RAW shadow and highlight recovery and embedded preview extraction."
+      },
+      {
+        "phase": "Video Timeline & Format Exports",
+        "title": "Multi-Clip Video Timeline & Clean Exports",
+        "detail": "Multi-clip video timeline with clean format exports (JPG, PNG, TIFF, WebP, DNG, MP4, WebM) and EXIF/GPS stripped by default."
+      },
+      {
+        "phase": "Audio Suite & Multi-Track Audio Mixer",
+        "title": "Audio Suite & Multi-Track Audio Mixer",
+        "detail": "Multi-track audio mixer (mute, solo, fades, auto-ducking), wind and noise cleanup, 3-band parametric EQ, browser voiceover recording, WebVTT/SRT captions editor and export, and WAV preview."
+      },
+      {
+        "phase": "Pro Photo",
+        "title": "Pro Photo Retouching & Color",
+        "detail": "Non-destructive healing and clone brush, perspective/keystone correction, RGB/luminance curves, 8-band HSL color mixer, 3D LUT color looks (.cube), and batch edit copy/paste recipes."
+      },
+      {
+        "phase": "Pro Video",
+        "title": "Pro Video Grading, Motion & Titles",
+        "detail": "Per-clip color/LUT grading, keyframe animation tracks, variable speed ramps, animated lower-third and title templates, and a 4K proxy editing workflow."
+      },
+      {
+        "phase": "360° Studio",
+        "title": "360° Studio Reframing",
+        "detail": "Equirectangular 360° clip reframing (16:9, 9:16, 1:1), yaw/pitch/roll/FOV keyframes, horizon leveling, and nadir tripod/logo patch."
+      },
+      {
+        "phase": "HDR Merge & Panorama Stitching",
+        "title": "HDR Merge & Panorama Stitching",
+        "detail": "Multi-exposure HDR merge (bracketed drone and facade shots) and horizontal/grid multi-shot panorama stitching with feathered blending."
+      },
+      {
+        "phase": "Client & Drone Extras",
+        "title": "Before/After, Watermarks & Flight-Log HUD",
+        "detail": "Interactive before/after comparison slider with revocable private share links, custom text/image watermarks, and CSV/SRT/GPX flight-log telemetry HUD overlay (feet first, meters in parentheses)."
+      }
+    ],
+    "statusNote": "Private preview only — the Studio is built on a review branch behind its own switch, which stays off. Nothing here is published to the live site."
+  },
+  "PORTALS": [
+    {
+      "id": "client",
+      "name": "Client Portal",
+      "shortName": "Client Portal",
+      "whoUsesIt": "Commercial clients, landowners, mining/aggregate operators, and subscribers",
+      "purpose": "Single secure home for all project deliverables, reports, subscriptions, and order management.",
+      "accessModel": "Role-based client account linked to Scout Mapping Services LLC projects and app plans.",
+      "highlights": [
+        {
+          "title": "Project Deliverables Hub",
+          "detail": "Download and view orthomosaics, 3D models, vertical facade orthos, and GPR subsurface outputs.",
+          "status": {
+            "label": "Active",
+            "tone": "success"
+          }
+        },
+        {
+          "title": "Stockpile & SAP Accounting Packages",
+          "detail": "Access automated stockpile volume models, period variances, and SAP-approved accounting schedules.",
+          "status": {
+            "label": "Active",
+            "tone": "success"
+          }
+        },
+        {
+          "title": "Intelligence Reports Subscriptions",
+          "detail": "Read Mining Safety Watch and Property & Land Sale Watch updates directly in the portal.",
+          "status": {
+            "label": "Active",
+            "tone": "success"
+          }
+        },
+        {
+          "title": "Order & Access Management",
+          "detail": "Manage active app plans, request new processing runs, and invite team reviewers.",
+          "status": {
+            "label": "Active",
+            "tone": "success"
+          }
+        },
+        {
+          "title": "Built-In Photo, Video & Audio Studio",
+          "detail": "Edit project media directly in the portal with a world-class photo, video, and audio editor: non-destructive layers, RAW/DNG recovery, a multi-clip video timeline, and a multi-track audio mixer, exporting by format (JPG, PNG, TIFF, WebP, DNG, MP4, WebM) with EXIF/GPS stripped by default.",
+          "status": {
+            "label": "Media Studio",
+            "tone": "success"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rescue",
+      "name": "Rescue & Department Portal",
+      "shortName": "Rescue Portal",
+      "whoUsesIt": "EMS agencies, fire departments, county SAR teams, and Rescue administrators",
+      "purpose": "Governed incident-location authorization, responder roster oversight, and EMS coordination.",
+      "accessModel": "Strict 3-person authorization chain: Requester -> Department Rescue Admin -> ScoutTract System Admin.",
+      "highlights": [
+        {
+          "title": "3-Person Authorization Workflow",
+          "detail": "No single user can self-approve incident-location access; every grant is logged and triple-verified.",
+          "status": {
+            "label": "Locked Rule",
+            "tone": "success"
+          }
+        },
+        {
+          "title": "Department Tier Management",
+          "detail": "Starter, Department, and District/County department options—individual department users join free.",
+          "status": {
+            "label": "Agency Tiers",
+            "tone": "success"
+          }
+        },
+        {
+          "title": "EMS Check-in Status Layer",
+          "detail": "Planned responder check-in and scene accountability layer for active incidents.",
+          "status": {
+            "label": "Planned V3",
+            "tone": "warning"
+          }
+        },
+        {
+          "title": "Audit & Compliance Logs",
+          "detail": "Full visibility into who approved access and when incident tools were used.",
+          "status": {
+            "label": "Governance",
+            "tone": "success"
+          }
+        }
+      ]
+    },
+    {
+      "id": "organizer",
+      "name": "Organizer & Admin Portal",
+      "shortName": "Organizer & Admin",
+      "whoUsesIt": "Admin-approved Scavenger Hunt organizers and ScoutTract platform administrators",
+      "purpose": "Curated event creation for Games, platform governance, and future Scout digital assistant controls.",
+      "accessModel": "Admin-approved organizer accounts only; strict separation between event organizers and platform admins.",
+      "highlights": [
+        {
+          "title": "Scavenger Hunt Builder",
+          "detail": "Create solo or team hunts, sequential or any-order routes, clues, and GPS/QR/code/photo checkpoints.",
+          "status": {
+            "label": "Admin-Approved",
+            "tone": "success"
+          }
+        },
+        {
+          "title": "Event Registration & Trek Link",
+          "detail": "Handles player registration and Trek subscriber eligibility for Games events.",
+          "status": {
+            "label": "Synced",
+            "tone": "success"
+          }
+        },
+        {
+          "title": "Platform Admin Controls",
+          "detail": "Approve organizers, oversee Rescue 3-person sign-offs, and manage service entitlements.",
+          "status": {
+            "label": "Admin Only",
+            "tone": "success"
+          }
+        },
+        {
+          "title": "Future Scout Digital Assistant Layer",
+          "detail": "Planned portal workspace for guided workflow assistance and report queries.",
+          "status": {
+            "label": "Planned",
+            "tone": "warning"
+          }
+        }
+      ]
+    },
+    {
+      "id": "processing",
+      "name": "Processing Hub (Scout Server + Nova GPU)",
+      "shortName": "Processing Hub",
+      "whoUsesIt": "Automated job router serving Drone, GPR, Stockpile, and Pilot Services pipelines",
+      "purpose": "Transparent compute routing that matches every dataset to the right processing tier.",
+      "accessModel": "Automated intake from Client Portal uploads and Pilot Services field transfers.",
+      "highlights": [
+        {
+          "title": "Scout Server (Standard Jobs)",
+          "detail": "Fast, reliable processing for everyday orthomosaics, inspection sets, and standard site jobs.",
+          "status": {
+            "label": "Standard Tier",
+            "tone": "success"
+          }
+        },
+        {
+          "title": "Nova GPU (Heavy High-Res Jobs)",
+          "detail": "Dedicated GPU acceleration for massive high-resolution imagery, dense 3D reconstructions, and complex grids.",
+          "status": {
+            "label": "GPU Tier",
+            "tone": "success"
+          }
+        },
+        {
+          "title": "Automated Stockpile & GPR Pipelines",
+          "detail": "Runs volumetric stockpile modeling and subsurface radar processing before QA.",
+          "status": {
+            "label": "Automated",
+            "tone": "success"
+          }
+        },
+        {
+          "title": "Direct Client Portal Publication",
+          "detail": "Finished orthos, 3D models, GPR layers, and SAP reports publish directly to the client's workspace.",
+          "status": {
+            "label": "Integrated",
+            "tone": "success"
+          }
+        }
+      ]
+    }
+  ],
+  "CASE_STUDIES": [
+    {
+      "id": "cs-drone",
+      "vertical": "Aerial & Drone Processing",
+      "shortLabel": "Drone & Facade",
+      "title": "Illustrative Project Workflow: Vertical Facade Ortho & 2D/3D Model Site Inspection",
+      "scenario": "A commercial property or industrial facility requires high-detail structural elevation imagery and a 3D site model without erecting scaffolding.",
+      "inputs": "Nadir grid imagery across the site footprint plus controlled vertical facade flight strips captured by client crew or Scout Pilot Services.",
+      "pipeline": "Dataset ingests into the Processing Hub -> standard site overview runs on Scout Server while dense vertical facade strips route to Nova GPU for high-resolution orthorectification and 2D/3D model inspection layers.",
+      "deliverables": "True-scale vertical facade orthophotos, georeferenced 2D site orthomosaic, interactive 3D mesh, and annotated inspection pins inside the Client Portal.",
+      "metricsSlot": "Illustrative Template — replace with verified client project turnaround time, GSD resolution, and inspection count before launch."
+    },
+    {
+      "id": "cs-gpr",
+      "vertical": "GPR Subsurface Processing",
+      "shortLabel": "GPR Subsurface",
+      "title": "Illustrative Project Workflow: Subsurface Utility, Rebar & Void Mapping",
+      "scenario": "An engineering or concrete renovation contractor needs to map buried utilities, slab rebar spacing, and potential subsurface voids prior to excavation or saw-cutting.",
+      "inputs": "Field-collected 2D GPR profiles and 3D subsurface survey grids paired with site boundary reference points.",
+      "pipeline": "Raw radar files run through Scout Server + Nova GPU signal processing (gain balancing, migration, depth-slice slicing) and anomaly interpretation, then georeference onto site orthos.",
+      "deliverables": "Annotated depth-slice maps, utility/rebar/void anomaly layers, and georeferenced CAD/GIS overlays published to the Client Portal.",
+      "metricsSlot": "Illustrative Template — replace with verified client site area, anomaly classifications, and project dates before launch."
+    },
+    {
+      "id": "cs-stockpile",
+      "vertical": "Stockpile Modeling, SAP Accounting & Mining Modules",
+      "shortLabel": "Stockpile & SAP",
+      "title": "Illustrative Project Workflow: Automatic Stockpile Inventory Modeling & SAP-Approved Reconciliation",
+      "scenario": "An aggregate quarry or mining operation requires repeatable month-end stockpile volume counts that hold up under internal and external financial audits.",
+      "inputs": "Recurring nadir drone grids (captured via site team or Pilot Services) plus material density tables and prior period baseline surfaces.",
+      "pipeline": "Nova GPU builds the high-resolution surface model -> automatic stockpile inventory modeling extracts toes and computes volumes -> reconciliation engine formats variance schedules to SAP-approved accounting procedures and updates Mining Reports & Mining Safety Watch.",
+      "deliverables": "Timestamped stockpile orthomosaic, automated volume/tonnage inventory table, SAP-approved accounting reconciliation package, and Mining Module dashboard update.",
+      "metricsSlot": "Illustrative Template — replace with verified stockpile count, reconciliation variance tolerance, and audit sign-off notes before launch."
+    },
+    {
+      "id": "cs-pilot-consulting",
+      "vertical": "Pilot Services & Consulting Services",
+      "shortLabel": "Pilot & Consulting",
+      "title": "Illustrative Project Workflow: Turnkey Pilot Capture & Geospatial Workflow Consulting",
+      "scenario": "A multi-site industrial or land-management group wants to adopt drone mapping, GPR overlays, and standardized stockpile reporting without building an internal flight department from scratch.",
+      "inputs": "Site list, reporting calendar, existing CAD/GIS standards, and accounting/safety stakeholder requirements.",
+      "pipeline": "Consulting Services designs the capture cadence, processing SOPs, and Client Portal structure -> Pilot Services executes scheduled nadir, facade, and stockpile flights -> datasets flow directly into the Processing Hub.",
+      "deliverables": "Written geospatial workflow blueprint, recurring turnkey flight datasets, Client Portal team rollout, and staff onboarding documentation.",
+      "metricsSlot": "Illustrative Template — replace with verified engagement scope, number of sites flown, and training outcomes before launch."
+    },
+    {
+      "id": "cs-photo-video",
+      "vertical": "Photo & Video Editing",
+      "shortLabel": "Photo & Video",
+      "title": "Illustrative Project Workflow: Aerial Photo & Video Post-Production and Site-Progress Reels",
+      "scenario": "A site owner or project team wants polished aerial photos, 360-degree media, and recurring site-progress videos alongside their mapping deliverables for stakeholders and marketing.",
+      "inputs": "Raw aerial photos, 360-degree captures, and drone video clips from client crews or Scout Pilot Services flights, plus the client's branding and preferred reel length.",
+      "pipeline": "Capture from Pilot Services or client drone flights -> photo correction and retouching, video editing, 360-degree stabilization and reframing, and color grading -> review cut -> final client-ready export, published next to Drone Processing maps in the Client Portal.",
+      "deliverables": "Edited photo sets, graded fly-through and inspection videos, 360-degree reels, recurring site-progress reels, and a client-ready media package.",
+      "metricsSlot": "Illustrative Template — replace with verified project scope, media counts, and turnaround before launch."
+    },
+    {
+      "id": "cs-survey-land",
+      "vertical": "Survey & Land Mapping",
+      "shortLabel": "Survey & Land",
+      "title": "Illustrative Project Workflow: Field Stakeout, Boundary Overlays & CAD/GIS Delivery",
+      "scenario": "A development or civil crew needs rapid field stakeout paired with clean parcel boundary verification and office-ready CAD/GIS layers.",
+      "inputs": "Project control points via Scout Import, parcel boundary records, and field layout plans.",
+      "pipeline": "Field crews run Survey stakeout workflows and Land boundary documentation on mobile -> verified as-built points sync to the Client Portal for CAD/GIS export.",
+      "deliverables": "As-built stakeout log, parcel/boundary overlay maps, and standardized CAD/GIS project layers.",
+      "metricsSlot": "Illustrative Template — replace with verified point count, parcel acreage, and crew feedback before launch."
+    },
+    {
+      "id": "cs-rescue",
+      "vertical": "Rescue & EMS Portal",
+      "shortLabel": "Rescue & EMS",
+      "title": "Illustrative Project Workflow: 3-Person Authorized Department Incident Coordination",
+      "scenario": "A county search-and-rescue or EMS department adopts ScoutTract Rescue so responders can coordinate verified incident locations under strict agency governance.",
+      "inputs": "Department tier selection, designated Department Rescue Admin, and agency responder roster.",
+      "pipeline": "Access follows the 3-person authorization chain (Requester -> Department Rescue Admin -> ScoutTract System Admin) -> approved responders onboard free of charge -> incident coordinates flow cleanly during emergencies.",
+      "deliverables": "Active Rescue & Department Portal, verified responder roster, full authorization audit log, and readiness for the planned EMS Check-in Status layer.",
+      "metricsSlot": "Illustrative Template — replace with verified agency onboarding timeline and department feedback before launch."
+    },
+    {
+      "id": "cs-outdoor-games",
+      "vertical": "Outdoor Navigation & Games",
+      "shortLabel": "Outdoor & Games",
+      "title": "Illustrative Project Workflow: Multi-App Outdoor Ecosystem & Community Scavenger Hunt",
+      "scenario": "Outdoor users start with free Scout SOS, upgrade to Hunt & Fish, Trek, or Tread for seasonal navigation, and join a local town or park scavenger hunt in Games.",
+      "inputs": "Free Scout account, state map selection or offline corridor pack (1 mi hiking / 2 mi biking), and admin-approved Games event checkpoints.",
+      "pipeline": "Users rely on free SOS, Power Saving, and Navigate Handoff -> Trek subscribers download corridor packs, enable crash-detection SOS, log ScoutTract-owned geocaches, and join Games events.",
+      "deliverables": "Offline trail readiness, map-first 5-tab sportsman tracking, geocache logbooks, and live GPS/QR/code/photo scavenger hunt completion.",
+      "metricsSlot": "Illustrative Template — replace with verified event participation, trail pack usage, and subscriber metrics before launch."
+    },
+    {
+      "id": "cs-portal-intel",
+      "vertical": "Client Portal & Intelligence Reports",
+      "shortLabel": "Portal & Intel",
+      "title": "Illustrative Project Workflow: Continuous Mining Safety Watch & Property Sale Monitoring",
+      "scenario": "An operator or land investor wants automated domain monitoring alongside their mapping deliverables in one place.",
+      "inputs": "Target geographic regions, mine/site watchlists, or parcel criteria configured in the Client Portal.",
+      "pipeline": "ScoutTract Intelligence Reports compile recurring Mining Safety Watch and Property & Land Sale Watch briefings and publish them directly to the client's portal feed.",
+      "deliverables": "Centralized Client Portal inbox of actionable safety and land-sale briefings paired with map deliverables.",
+      "metricsSlot": "Illustrative Template — replace with verified briefing cadence and subscriber outcomes before launch."
+    }
+  ],
+  "PIPELINE_NODES": [
+    {
+      "id": "capture",
+      "label": "Field Capture",
+      "detail": "Pilot Services, Client Drone, GPR, Survey",
+      "kind": "terminal",
+      "series": 0
+    },
+    {
+      "id": "intake",
+      "label": "Processing Hub Intake",
+      "detail": "Automated QA & Job Sizing",
+      "kind": "decision",
+      "series": 1
+    },
+    {
+      "id": "scout-srv",
+      "label": "Scout Server",
+      "detail": "Standard Orthos & Inspection Jobs",
+      "kind": "box",
+      "series": 0
+    },
+    {
+      "id": "nova-gpu",
+      "label": "Nova GPU",
+      "detail": "High-Res 3D, Facades, GPR & Stockpiles",
+      "kind": "box",
+      "series": 2
+    },
+    {
+      "id": "sap-mine",
+      "label": "Modeling & Reports",
+      "detail": "Stockpile Volumes, SAP Accounting, Mining",
+      "kind": "box",
+      "series": 1
+    },
+    {
+      "id": "portal",
+      "label": "Client Portal",
+      "detail": "Deliverables, Maps & Intelligence Reports",
+      "kind": "terminal",
+      "series": 0
+    }
+  ],
+  "PIPELINE_EDGES": [
+    {
+      "from": "capture",
+      "to": "intake",
+      "label": "Upload / Sync"
+    },
+    {
+      "from": "intake",
+      "to": "scout-srv",
+      "label": "Standard"
+    },
+    {
+      "from": "intake",
+      "to": "nova-gpu",
+      "label": "Heavy / High-Res"
+    },
+    {
+      "from": "scout-srv",
+      "to": "portal",
+      "label": "Publish"
+    },
+    {
+      "from": "nova-gpu",
+      "to": "sap-mine",
+      "label": "Volumes & Layers"
+    },
+    {
+      "from": "sap-mine",
+      "to": "portal",
+      "label": "Audit-Ready Delivery"
+    }
+  ],
+  "UNIFICATION_NODES": [
+    {
+      "id": "hub",
+      "label": "Scout Mapping Services LLC",
+      "detail": "DBA ScoutTract · Brand Hub",
+      "kind": "terminal",
+      "series": 0
+    },
+    {
+      "id": "free-scout",
+      "label": "Scout (Free SOS)",
+      "detail": "SOS is not a subscription",
+      "kind": "box",
+      "series": 0
+    },
+    {
+      "id": "comm",
+      "label": "Commercial Suite",
+      "detail": "Survey · Land · Drone · GPR",
+      "kind": "box",
+      "series": 1
+    },
+    {
+      "id": "services",
+      "label": "Processing & Services",
+      "detail": "Stockpiles · SAP · Mining · Pilot · Consulting",
+      "kind": "box",
+      "series": 1
+    },
+    {
+      "id": "outdoor",
+      "label": "Outdoor & Events",
+      "detail": "Hunt & Fish · Trek · Tread · Games",
+      "kind": "box",
+      "series": 2
+    },
+    {
+      "id": "rescue",
+      "label": "Rescue Portal",
+      "detail": "3-Person Authorized EMS/SAR",
+      "kind": "box",
+      "series": 0
+    }
+  ],
+  "UNIFICATION_EDGES": [
+    {
+      "from": "hub",
+      "to": "free-scout",
+      "label": "Free Entry"
+    },
+    {
+      "from": "hub",
+      "to": "comm",
+      "label": "Pro Apps"
+    },
+    {
+      "from": "hub",
+      "to": "services",
+      "label": "Managed Work"
+    },
+    {
+      "from": "hub",
+      "to": "outdoor",
+      "label": "Consumer Apps"
+    },
+    {
+      "from": "hub",
+      "to": "rescue",
+      "label": "Agencies"
+    },
+    {
+      "from": "free-scout",
+      "to": "outdoor",
+      "label": "Upgrade Path",
+      "dashed": true
+    },
+    {
+      "from": "comm",
+      "to": "services",
+      "label": "Processing & Pilot",
+      "dashed": true
+    }
+  ],
+  "CROSS_LINK_ROWS": [
+    [
+      "Main Hub (Scout Mapping Services LLC)",
+      "Master brand home, 8-line service catalog, portal overview, and app launcher",
+      "Links to all 10 App Landing Pages + Processing, Pilot, Consulting & Photo/Video intake"
+    ],
+    [
+      "Scout (Free SOS)",
+      "Zero-friction public entry proving 'SOS is not a subscription.'",
+      "Cross-links to Hunt & Fish, Trek, Tread, and Rescue"
+    ],
+    [
+      "Commercial Pages (Survey, Land, Drone, GPR)",
+      "Present pro tools and managed deliverables for survey, land, drone, and GPR teams",
+      "Cross-link to Pilot Services, Photo & Video Editor, Stockpile/SAP, Mining Modules, and Consulting"
+    ],
+    [
+      "Outdoor Pages (Hunt & Fish, Trek, Tread)",
+      "Present outdoor mobile navigation and Trek geocaching",
+      "Cross-link to Free Scout SOS and ScoutTract Games (Poker Runs, Bingo, Passports, Adventure Games)"
+    ],
+    [
+      "Rescue & Games Pages",
+      "Separate governed funnels for EMS agencies and event organizers",
+      "Rescue links to Department Portal; Games links to Trek discount & Organizer Portal"
+    ]
+  ],
+  "UNIFICATION_STEPS": [
+    {
+      "title": "Standardize Navigation & Footer",
+      "detail": "Deploy one consistent top switcher and footer across every existing and new ScoutTract landing page."
+    },
+    {
+      "title": "Give Every App a Dedicated Landing Page",
+      "detail": "Use the 10 interactive app landing views above as the template for each standalone mode URL."
+    },
+    {
+      "title": "Add Contextual Cross-Link Blocks",
+      "detail": "End every landing page with 3 complementary apps plus direct Request Access and Contact Us actions."
+    }
+  ],
+  "GAME_TYPES": [
+    {
+      "id": "poker-runs",
+      "name": "Poker Runs",
+      "badge": "Route-Based",
+      "detail": "Route-based stops where checking in deals cards into your hand as you ride, drive, or walk the course, tracking hands and standings across stops."
+    },
+    {
+      "id": "bingo",
+      "name": "Bingo Games",
+      "badge": "Spot & Check Off",
+      "detail": "Road-Trip Plate Bingo and Adventure Bingo boards where spotting state plates, landmarks, or trail milestones checks off squares as you go."
+    },
+    {
+      "id": "passports",
+      "name": "Passports",
+      "badge": "Stamps & Badges",
+      "detail": "State and regional passports that stamp visited parks, towns, and stops and unlock milestone badges across your trips."
+    },
+    {
+      "id": "adventure",
+      "name": "Adventure Games",
+      "badge": "Guided Adventures",
+      "detail": "Guided scavenger hunts and outdoor adventures with map clues, check-ins, and replayable routes for families, teens, and adults."
+    }
+  ]
+}
+;</script>
+  <script>
+/* Scout Mapping Services LLC (DBA ScoutTract) — Private Preview Interactive Controller */
+(function () {
+  "use strict";
+  const state = {
+    data: null, view: "hub", appCategory: "all", serviceId: "drone-processing",
+    portalId: "client", caseStudyId: "cs-drone", actionTab: "access",
+    reqName: "", reqOrg: "", reqEmail: "", reqInterest: "Aerial & Drone Processing",
+    reqNotes: "", reqError: "", reqSubmitted: false,
+  };
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function detectInitialView(apps) {
+    const valid = new Set(apps.map(function (a) { return a.id; }));
+    const meta = document.querySelector('meta[name="scout-initial-view"]');
+    if (meta && valid.has(meta.content)) return meta.content;
+    const m = window.location.pathname.match(/\/home\/app\/([a-z0-9-]+)/i);
+    if (m && valid.has(m[1])) return m[1];
+    const hash = (window.location.hash || "").replace(/^#/, "");
+    if (hash.indexOf("app-") === 0 && valid.has(hash.slice(4))) return hash.slice(4);
+    return "hub";
+  }
+  function setView(viewId, scrollSection) {
+    state.view = viewId;
+    render();
+    if (scrollSection) {
+      setTimeout(function () {
+        const el = document.getElementById(scrollSection);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 20);
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+  function renderNav() {
+    const sel = document.getElementById("viewSelect");
+    const bar = document.getElementById("appPillBar");
+    const apps = state.data.APPS;
+    sel.innerHTML = '<option value="hub"' + (state.view === "hub" ? " selected" : "") + ">Main Hub (Scout Mapping Services LLC)</option>" +
+      apps.map(function (a) {
+        return '<option value="' + esc(a.id) + '"' + (state.view === a.id ? " selected" : "") + ">" + esc(a.name) + "</option>";
+      }).join("");
+    const pills = [{ id: "hub", label: "Main Hub" }].concat(apps.map(function (a) { return { id: a.id, label: a.name }; }));
+    bar.innerHTML = pills.map(function (p) {
+      return '<button type="button" class="app-pill' + (state.view === p.id ? " active" : "") + '" data-view="' + esc(p.id) + '">' + esc(p.label) + "</button>";
+    }).join("");
+  }
+  function renderAppView(app) {
+    const relatedCs = state.data.CASE_STUDIES.find(function (c) { return c.id === app.relatedCaseStudy; }) || state.data.CASE_STUDIES[0];
+    const relatedApps = (app.relatedApps || []).map(function (id) { return state.data.APPS.find(function (a) { return a.id === id; }); }).filter(Boolean);
+    return [
+      '<div style="margin-bottom:0.9rem;"><button type="button" class="btn btn-outline" data-view="hub">&larr; Back to Scout Mapping Services Main Hub</button></div>',
+      '<section class="hero">',
+      '<span class="hero-eyebrow">' + esc(app.categoryLabel) + " Application · Private Preview</span>",
+      "<h1>ScoutTract " + esc(app.name) + "</h1>",
+      '<p class="hero-lead">' + esc(app.tagline) + "</p>",
+      '<div class="hero-actions">',
+      '<button type="button" class="btn btn-accent" data-jump-access="' + esc(app.name) + '">Request Access (Preview)</button>',
+      '<button type="button" class="btn btn-hero-ghost" data-jump-access="' + esc(app.name) + '">Contact Us (Preview)</button>',
+      '<button type="button" class="btn btn-hero-ghost" data-view="hub">All 10 Applications</button>',
+      "</div>",
+      '<p style="margin:0;color:#d4e5dd;font-size:0.93rem;">' + esc(app.pitch) + "</p>",
+      "</section>",
+      '<section class="section-card"><div class="section-head"><h2>Application Snapshot</h2><p class="section-caption">' + esc(app.summary) + "</p></div>",
+      '<div class="prop-list">',
+      '<div class="prop-item"><span class="prop-k">Application</span><span class="prop-v">' + esc(app.name) + "</span></div>",
+      '<div class="prop-item"><span class="prop-k">Category</span><span class="prop-v">' + esc(app.categoryLabel) + "</span></div>",
+      '<div class="prop-item"><span class="prop-k">Primary Audience</span><span class="prop-v">' + esc(app.audience) + "</span></div>",
+      '<div class="prop-item"><span class="prop-k">Portal Integration</span><span class="prop-v">' + esc(app.portalLink) + "</span></div>",
+      '<div class="prop-item"><span class="prop-k">Key Deliverables</span><span class="prop-v">' + esc(app.deliverables) + "</span></div>",
+      "</div></section>",
+      '<section class="section-card"><div class="section-head"><h2>Full ' + esc(app.name) + ' Capabilities &amp; Verified Features</h2></div><div class="grid-2">',
+      app.features.map(function (f) {
+        return '<div class="item-card"><div class="badge-row">' + (f.badge ? '<span class="badge">' + esc(f.badge) + "</span>" : "") + "</div><h3>" + esc(f.title) + "</h3><p>" + esc(f.detail) + "</p></div>";
+      }).join(""),
+      "</div></section>",
+      '<section class="section-card"><div class="section-head"><h2>How ' + esc(app.name) + ' Works</h2></div><ol class="steps-list">',
+      app.workflow.map(function (w, idx) {
+        return '<li><span class="step-num">' + (idx + 1) + '</span><div class="step-body"><strong>' + esc(w.title) + "</strong><p>" + esc(w.detail) + "</p></div></li>";
+      }).join(""),
+      "</ol></section>",
+      app.id === "games" ? renderGameTypes() : "",
+      '<section class="section-card"><div class="section-head"><h2>Illustrative Project Workflow (Sample Template)</h2><p class="section-caption">Sample workflow template only — pending Mike Lang\'s real project metrics.</p></div>',
+      '<div class="callout callout-warn"><span class="callout-lead">' + esc(relatedCs.title) + "</span><strong>Scenario:</strong> " + esc(relatedCs.scenario) + "<br><strong>Deliverables:</strong> " + esc(relatedCs.deliverables) + "<br><strong>Metrics Slot:</strong> " + esc(relatedCs.metricsSlot) + "</div></section>",
+      '<section class="section-card"><div class="section-head"><h2>Explore Complementary ScoutTract Applications</h2><p class="section-caption">Cross-linked applications sharing the Scout Mapping Services LLC ecosystem.</p></div><div class="grid-3">',
+      relatedApps.map(function (ra) {
+        return '<div class="item-card clickable"><div class="badge-row"><span class="badge badge-' + esc(ra.category) + '">' + esc(ra.categoryLabel) + '</span></div><h3>' + esc(ra.name) + '</h3><p>' + esc(ra.tagline) + '</p><div style="margin-top:auto;padding-top:0.5rem;"><button type="button" class="btn btn-outline" data-view="' + esc(ra.id) + '">Open ' + esc(ra.name) + " View &rarr;</button></div></div>";
+      }).join(""),
+      "</div></section>"
+    ].join("");
+  }
+  function renderGameTypes() {
+    const types = state.data.GAME_TYPES || [];
+    return [
+      '<section class="section-card" id="game-types"><div class="section-head"><h2>Four Ways to Play: Poker Runs, Bingo, Passports &amp; Adventure Games</h2><p class="section-caption">A quick look at each ScoutTract game type.</p></div><div class="grid-2">',
+      types.map(function (g) {
+        return '<article class="item-card" data-game-type="' + esc(g.id) + '"><div class="badge-row"><span class="badge">' + esc(g.badge) + "</span></div><h3>" + esc(g.name) + "</h3><p>" + esc(g.detail) + "</p></article>";
+      }).join(""),
+      "</div></section>"
+    ].join("");
+  }
+  function renderStudioHeroHighlight() {
+    const st = state.data.STUDIO;
+    if (!st) return "";
+    return [
+      '<section class="studio-hero-highlight" id="studio-highlight" data-studio-highlight>',
+      '<div class="studio-hero-copy"><span class="studio-eyebrow">' + esc(st.eyebrow) + "</span>",
+      '<h2>' + esc(st.title) + "</h2>",
+      "<p>" + esc(st.lead) + "</p>",
+      '<div class="studio-hero-actions"><a class="btn btn-accent" href="#studio">See Every Studio Feature</a><a class="btn btn-outline" href="#services" data-service-jump="photo-video">Photo, Video &amp; Audio Services</a></div></div>',
+      '<ul class="studio-hero-points">' + st.highlights.map(function (h) {
+        return "<li><strong>" + esc(h.title) + "</strong><span>" + esc(h.detail) + "</span></li>";
+      }).join("") + "</ul></section>"
+    ].join("");
+  }
+  function renderStudioShowcase() {
+    const st = state.data.STUDIO;
+    if (!st) return "";
+    return [
+      '<section class="section-card studio-showcase" id="studio" data-studio-showcase><div class="section-head"><span class="studio-eyebrow studio-eyebrow-dark">ScoutTract Photo, Video &amp; Audio Studio</span><h2>' + esc(st.featuresHeading) + '</h2><p class="section-caption">' + esc(st.featuresCaption) + "</p></div>",
+      '<div class="grid-3 studio-feature-grid">' + st.features.map(function (f, idx) {
+        return '<article class="item-card studio-feature" data-studio-feature="' + (idx + 1) + '"><div class="badge-row"><span class="badge studio-badge">' + esc(f.phase) + "</span></div><h3>" + esc(f.title) + "</h3><p>" + esc(f.detail) + "</p></article>";
+      }).join("") + "</div>",
+      '<div class="callout callout-info studio-status"><span class="callout-lead">Private Preview</span>' + esc(st.statusNote) + "</div></section>"
+    ].join("");
+  }
+  function renderHubView() {
+    const d = state.data;
+    const currentService = d.SERVICES.find(function (s) { return s.id === state.serviceId; }) || d.SERVICES[0];
+    const currentPortal = d.PORTALS.find(function (p) { return p.id === state.portalId; }) || d.PORTALS[0];
+    const currentCs = d.CASE_STUDIES.find(function (c) { return c.id === state.caseStudyId; }) || d.CASE_STUDIES[0];
+    const filteredApps = state.appCategory === "all" ? d.APPS : d.APPS.filter(function (a) { return a.category === state.appCategory; });
+    const interests = [
+      "Aerial & Drone Processing", "GPR Subsurface Processing",
+      "Stockpile Inventory Modeling & SAP Accounting", "Mining Reports & Operational Modules",
+      "Pilot Services", "Consulting Services", "Photo, Video & Audio Studio (World-Class Built-In Editor & Aerial Media)", "Survey / Land Commercial App",
+      "Rescue Department Portal", "Outdoor Apps (Hunt & Fish / Trek / Tread)", "Games (Poker Runs, Bingo, Passports, Adventure Games)"
+    ];
+    const actionHtml = [
+      '<form id="accessPreviewForm" novalidate><div class="form-grid">',
+      '<div class="field"><label for="reqName">Full Name</label><input id="reqName" type="text" placeholder="Your name" value="' + esc(state.reqName) + '"></div>',
+      '<div class="field"><label for="reqOrg">Company / Department / Organization</label><input id="reqOrg" type="text" placeholder="Organization name" value="' + esc(state.reqOrg) + '"></div>',
+      '<div class="field"><label for="reqEmail">Work or Contact Email</label><input id="reqEmail" type="email" placeholder="name@example.com" value="' + esc(state.reqEmail) + '"></div>',
+      '<div class="field"><label for="reqInterest">Primary Application or Service</label><select id="reqInterest">' + interests.map(function (opt) {
+        return '<option value="' + esc(opt) + '"' + (state.reqInterest === opt ? " selected" : "") + ">" + esc(opt) + "</option>";
+      }).join("") + "</select></div>",
+      '<div class="field full"><label for="reqNotes">Project Scope or Notes (Optional)</label><textarea id="reqNotes" placeholder="Site size in acres or feet, deliverables needed, timeline...">' + esc(state.reqNotes) + "</textarea></div>",
+      '</div><div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;"><button type="submit" class="btn btn-primary">Capture Preview Request (Local Only)</button><span style="font-size:0.82rem;color:var(--ink-muted);">Preview only — nothing is transmitted or charged.</span></div>',
+      state.reqError ? '<div class="callout callout-warn"><span class="callout-lead">Missing Required Info</span>' + esc(state.reqError) + "</div>" : "",
+      state.reqSubmitted ? '<div class="callout callout-ok"><span class="callout-lead">Access Request Preview Captured (Local Only)</span>Captured preview intake for <strong>' + esc(state.reqName) + "</strong> (" + esc(state.reqEmail) + ") regarding <strong>" + esc(state.reqInterest) + "</strong>. No data was sent over the network in this private preview.</div>" : "",
+      "</form>"
+    ].join("");
+    return [
+      '<section class="hero"><span class="hero-eyebrow">Scout Mapping Services LLC · Private Redesign Preview</span>',
+      "<h1>Scout Mapping Services LLC (DBA ScoutTract)</h1>",
+      '<p class="hero-lead">Unified multi-application geospatial platform, drone &amp; GPR processing pipelines, automatic stockpile inventory modeling with SAP-approved accounting procedures, a world-class built-in Photo, Video &amp; Audio Studio (photo, video &amp; audio editor, multi-track audio mixer) &amp; media post-production, turnkey Pilot &amp; Consulting Services, and free public-safety navigation.</p>',
+      '<div class="hero-tagline">SOS is not a subscription.</div>',
+      '<div class="hero-actions"><a class="btn btn-accent" href="#applications">Explore All 10 Apps</a><a class="btn btn-hero-ghost" href="#studio">Photo, Video &amp; Audio Studio</a><a class="btn btn-hero-ghost" href="#services">8 Service Lines</a><a class="btn btn-hero-ghost" href="#portals">Review 4 Portals</a><a class="btn btn-hero-ghost" href="#access-pay">Request Access / Contact Us</a></div>',
+      '<div class="stat-grid"><div class="stat-card"><span class="stat-val">8 Lines</span><span class="stat-lbl">Processing, Pilot &amp; Consulting Services</span></div><div class="stat-card"><span class="stat-val">10 Apps</span><span class="stat-lbl">Safety, Commercial &amp; Outdoor Modes</span></div><div class="stat-card"><span class="stat-val">4 Portals</span><span class="stat-lbl">Client, Rescue, Organizer &amp; Processing</span></div><div class="stat-card"><span class="stat-val">Free SOS</span><span class="stat-lbl">Scout emergency safety free forever</span></div></div></section>',
+      renderStudioHeroHighlight(),
+      '<nav class="toc-bar" aria-label="On This Page"><span class="toc-label">On This Page:</span><a class="toc-link" href="#studio">Photo, Video &amp; Audio Studio</a><a class="toc-link" href="#services">Services (8)</a><a class="toc-link" href="#pipeline">Processing Hub</a><a class="toc-link" href="#applications">Applications (10)</a><a class="toc-link" href="#applications">App Overview</a><a class="toc-link" href="#portals">Portals (4)</a><a class="toc-link" href="#case-studies">Case Studies (Templates)</a><a class="toc-link" href="#unification">Cross-Link Plan</a><a class="toc-link" href="#access-pay">Request Access / Contact</a></nav>',
+      renderStudioShowcase(),
+      '<section class="section-card" id="services"><div class="section-head"><h2>Services &amp; Processing Pipelines</h2><p class="section-caption">Eight managed and self-service operational lines under Scout Mapping Services LLC.</p></div><div class="segmented" role="tablist" aria-label="Service Lines">',
+      d.SERVICES.map(function (s) { return '<button type="button" class="seg-btn' + (s.id === currentService.id ? " active" : "") + '" data-service="' + esc(s.id) + '">' + esc(s.shortName) + "</button>"; }).join(""),
+      '</div><div class="callout callout-info"><span class="callout-lead">' + esc(currentService.name) + "</span>" + esc(currentService.summary) + "</div>",
+      '<div class="prop-list"><div class="prop-item"><span class="prop-k">Pipeline</span><span class="prop-v">' + esc(currentService.pipeline) + '</span></div><div class="prop-item"><span class="prop-k">Ideal For</span><span class="prop-v">' + esc(currentService.idealFor) + '</span></div><div class="prop-item" style="grid-column:1 / -1;"><span class="prop-k">Key Deliverables</span><span class="prop-v">' + esc(currentService.deliverables) + "</span></div></div>",
+      '<div class="grid-3">' + currentService.capabilities.map(function (cap) { return '<div class="item-card"><h3>' + esc(cap.title) + "</h3><p>" + esc(cap.detail) + "</p></div>"; }).join("") + "</div></section>",
+      '<section class="section-card" id="pipeline"><div class="section-head"><h2>Processing Hub Architecture: Field to Client Portal</h2><p class="section-caption">Standard jobs run on the Scout Server while heavy photogrammetry, facade ortho, and volumetric workloads route automatically to Nova GPU.</p></div><div class="flow-strip">',
+      d.PIPELINE_NODES.map(function (n) { return '<div class="flow-node"><strong>' + esc(n.label) + "</strong><span>" + esc(n.subtitle || "") + "</span></div>"; }).join(""),
+      "</div></section>",
+      '<section class="section-card" id="applications"><div class="section-head"><h2>Applications (Modes) — Tap Any App for Its Full Landing Page</h2><p class="section-caption">Ten focused ScoutTract applications sharing one unified design system, map core, and account identity.</p></div><div class="segmented" role="tablist" aria-label="Filter Applications">',
+      [["all", "All 10 Apps"], ["safety", "Safety (2)"], ["commercial", "Commercial (4)"], ["outdoor", "Outdoor & Games (4)"]].map(function (pair) {
+        return '<button type="button" class="seg-btn' + (state.appCategory === pair[0] ? " active" : "") + '" data-app-cat="' + pair[0] + '">' + pair[1] + "</button>";
+      }).join(""),
+      '</div><div class="grid-3">' + filteredApps.map(function (a) {
+        return '<article class="item-card clickable"><div class="badge-row"><span class="badge badge-' + esc(a.category) + '">' + esc(a.categoryLabel) + '</span></div><h3>' + esc(a.name) + '</h3><p>' + esc(a.tagline) + '</p>' + (a.id === "games" ? '<p class="games-mini" data-hub-games-summary><strong>Game types:</strong> Poker Runs · Bingo Games · Passports · Adventure Games</p>' : "") + '<p style="font-size:0.8rem;color:var(--ink);"><strong>Audience:</strong> ' + esc(a.audience) + '</p><div style="margin-top:auto;padding-top:0.5rem;"><button type="button" class="btn btn-primary" data-view="' + esc(a.id) + '">' + (a.id === "games" ? "Open Games Landing Page" : "Open " + esc(a.name) + " Landing Page") + " &rarr;</button></div></article>";
+      }).join("") + "</div></section>",
+      '<section class="section-card" id="portals"><div class="section-head"><h2>Review of Portals</h2><p class="section-caption">Four governed operational portals powering client deliverables, emergency dispatch, event orchestration, and compute routing.</p></div><div class="segmented" role="tablist" aria-label="Portals">',
+      d.PORTALS.map(function (p) { return '<button type="button" class="seg-btn' + (p.id === currentPortal.id ? " active" : "") + '" data-portal="' + esc(p.id) + '">' + esc(p.shortName) + "</button>"; }).join(""),
+      '</div><div class="prop-list"><div class="prop-item"><span class="prop-k">Portal</span><span class="prop-v">' + esc(currentPortal.name) + '</span></div><div class="prop-item"><span class="prop-k">Who Uses It</span><span class="prop-v">' + esc(currentPortal.whoUsesIt) + '</span></div><div class="prop-item"><span class="prop-k">Purpose</span><span class="prop-v">' + esc(currentPortal.purpose) + '</span></div><div class="prop-item"><span class="prop-k">Access Model</span><span class="prop-v">' + esc(currentPortal.accessModel) + "</span></div></div>",
+      '<div class="grid-3">' + currentPortal.highlights.map(function (h) {
+        return '<div class="item-card">' + (h.status ? '<span class="badge">' + esc(h.status.label) + "</span>" : "") + "<h3>" + esc(h.title) + "</h3><p>" + esc(h.detail) + "</p></div>";
+      }).join("") + "</div></section>",
+      '<section class="section-card" id="case-studies"><div class="section-head"><h2>Case Studies by Vertical (Illustrative Templates)</h2><p class="section-caption">All project workflows below are illustrative templates pending Mike Lang\'s real project metrics.</p></div>',
+      '<div class="callout callout-warn"><span class="callout-lead">Illustrative Project Workflow Templates — Pending Real Metrics</span>These 9 vertical templates illustrate Scout Mapping Services LLC workflows only. No unverified customer figures are published; real project metrics will be populated after Mike Lang\'s review.</div>',
+      '<div class="segmented" role="tablist" aria-label="Case Study Verticals">' + d.CASE_STUDIES.map(function (c) {
+        return '<button type="button" class="seg-btn' + (c.id === currentCs.id ? " active" : "") + '" data-cs="' + esc(c.id) + '">' + esc(c.shortLabel) + "</button>";
+      }).join("") + "</div>",
+      '<div class="item-card" style="background:var(--surface-alt);"><div class="badge-row"><span class="badge badge-warn">Illustrative Template</span><span class="badge">' + esc(currentCs.vertical) + "</span></div><h3>" + esc(currentCs.title) + '</h3><div class="prop-list"><div class="prop-item"><span class="prop-k">Scenario</span><span class="prop-v">' + esc(currentCs.scenario) + '</span></div><div class="prop-item"><span class="prop-k">Field Inputs</span><span class="prop-v">' + esc(currentCs.inputs) + '</span></div><div class="prop-item"><span class="prop-k">Processing Pipeline</span><span class="prop-v">' + esc(currentCs.pipeline) + '</span></div><div class="prop-item"><span class="prop-k">Deliverables</span><span class="prop-v">' + esc(currentCs.deliverables) + '</span></div><div class="prop-item" style="grid-column:1 / -1;"><span class="prop-k">Metrics Placeholder</span><span class="prop-v">' + esc(currentCs.metricsSlot) + "</span></div></div></div></section>",
+      '<section class="section-card" id="unification"><div class="section-head"><h2>Unified Landing Page &amp; Cross-Link Architecture</h2><p class="section-caption">Blueprint for unifying ScoutTract landing pages under one Scout Mapping Services LLC design system.</p></div><div class="flow-strip">',
+      d.UNIFICATION_NODES.map(function (n) { return '<div class="flow-node"><strong>' + esc(n.label) + "</strong><span>" + esc(n.subtitle || "") + "</span></div>"; }).join(""),
+      '</div><div class="table-wrap"><table><thead><tr><th>Landing Page</th><th>Role in Ecosystem</th><th>Primary Cross-Links</th></tr></thead><tbody>',
+      d.CROSS_LINK_ROWS.map(function (r) { return "<tr><td><strong>" + esc(r[0]) + "</strong></td><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td></tr>"; }).join(""),
+      '</tbody></table></div><ol class="steps-list">' + d.UNIFICATION_STEPS.map(function (s, i) {
+        return '<li><span class="step-num">' + (i + 1) + '</span><div class="step-body"><strong>' + esc(s.title) + "</strong><p>" + esc(s.detail) + "</p></div></li>";
+      }).join("") + "</ol></section>",
+      '<section class="section-card" id="access-pay"><div class="section-head"><h2>Request Access / Contact Us</h2><p class="section-caption">Interactive preview only — no payment form, no online billing, and no passwords or card numbers collected. Online billing stays off pending Mike Lang\'s review.</p></div>',
+      actionHtml, "</section>",
+      '<footer class="site-footer" id="footer-legal"><div class="section-head" style="margin-bottom:0.65rem;"><h2>Scout Mapping Services LLC &middot; DBA ScoutTract</h2><p class="section-caption">SOS is not a subscription. · Private Redesign Preview</p></div><div class="prop-list">',
+      '<div class="prop-item"><span class="prop-k">Company</span><span class="prop-v">Scout Mapping Services LLC (DBA ScoutTract)</span></div>',
+      '<div class="prop-item"><span class="prop-k">Core Tagline</span><span class="prop-v">SOS is not a subscription.</span></div>',
+      '<div class="prop-item"><span class="prop-k">Privacy Policy</span><span class="prop-v">Placeholder — legal copy pending review by Mike Lang</span></div>',
+      '<div class="prop-item"><span class="prop-k">Terms of Service</span><span class="prop-v">Placeholder — legal copy pending review by Mike Lang</span></div>',
+      '<div class="prop-item" style="grid-column:1 / -1;"><span class="prop-k">Commercial &amp; Open-Data Licensing</span><span class="prop-v">Placeholder — legal copy pending review by Mike Lang</span></div>',
+      "</div></footer>"
+    ].join("");
+  }
+  function bindEvents() {
+    const root = document.getElementById("appRoot");
+    root.querySelectorAll("[data-view]").forEach(function (el) { el.addEventListener("click", function () { setView(el.getAttribute("data-view")); }); });
+    root.querySelectorAll("[data-service]").forEach(function (el) { el.addEventListener("click", function () { state.serviceId = el.getAttribute("data-service"); render(); }); });
+    root.querySelectorAll("[data-service-jump]").forEach(function (el) {
+      el.addEventListener("click", function (e) {
+        e.preventDefault();
+        state.serviceId = el.getAttribute("data-service-jump");
+        setView("hub", "services");
+      });
+    });
+    root.querySelectorAll("[data-app-cat]").forEach(function (el) { el.addEventListener("click", function () { state.appCategory = el.getAttribute("data-app-cat"); render(); }); });
+    root.querySelectorAll("[data-portal]").forEach(function (el) { el.addEventListener("click", function () { state.portalId = el.getAttribute("data-portal"); render(); }); });
+    root.querySelectorAll("[data-cs]").forEach(function (el) { el.addEventListener("click", function () { state.caseStudyId = el.getAttribute("data-cs"); render(); }); });
+    root.querySelectorAll("[data-jump-access]").forEach(function (el) { el.addEventListener("click", function () { state.actionTab = "access"; state.reqInterest = el.getAttribute("data-jump-access") || state.reqInterest; setView("hub", "access-pay"); }); });
+    const form = document.getElementById("accessPreviewForm");
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        state.reqName = (document.getElementById("reqName").value || "").trim();
+        state.reqOrg = (document.getElementById("reqOrg").value || "").trim();
+        state.reqEmail = (document.getElementById("reqEmail").value || "").trim();
+        state.reqInterest = document.getElementById("reqInterest").value;
+        state.reqNotes = (document.getElementById("reqNotes").value || "").trim();
+        if (!state.reqName || !state.reqEmail) { state.reqError = "Please enter your name and email address to preview the intake summary."; state.reqSubmitted = false; }
+        else { state.reqError = ""; state.reqSubmitted = true; }
+        render();
+      });
+    }
+  }
+  function render() {
+    renderNav();
+    const root = document.getElementById("appRoot");
+    if (state.view === "hub") { root.innerHTML = renderHubView(); }
+    else {
+      const app = state.data.APPS.find(function (a) { return a.id === state.view; });
+      root.innerHTML = app ? renderAppView(app) : renderHubView();
+    }
+    bindEvents();
+  }
+  async function init() {
+    if (window.__SCOUT_SITE_CONTENT__) { state.data = window.__SCOUT_SITE_CONTENT__; }
+    else {
+      const resp = await fetch("/home/redesign/site_content.json", { credentials: "same-origin" });
+      if (!resp.ok) throw new Error("Failed to load site_content.json: " + resp.status);
+      state.data = await resp.json();
+    }
+    state.view = detectInitialView(state.data.APPS);
+    document.getElementById("brandHomeBtn").addEventListener("click", function () { setView("hub"); });
+    document.getElementById("viewSelect").addEventListener("change", function (e) { setView(e.target.value); });
+    document.getElementById("appPillBar").addEventListener("click", function (e) {
+      const btn = e.target.closest("[data-view]");
+      if (btn) setView(btn.getAttribute("data-view"));
+    });
+    render();
+  }
+  init().catch(function (err) {
+    const root = document.getElementById("appRoot");
+    if (root) root.innerHTML = '<div class="callout callout-warn"><span class="callout-lead">Preview Load Error</span>' + esc(err.message) + "</div>";
+  });
+})();
+
+</script>
+</body>
+</html>
