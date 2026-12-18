@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23C85A32%27/%3E%3Ctext x=%2716%27 y=%2722%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Georgia%27 font-weight=%27bold%27 font-size=%2718%27%3ES%3C/text%3E%3C/svg%3E">
     <title>Scout Mapping Services | Drone Mapping, 3D Site Models & Inspections</title>
     <meta name="description" content="Scout Mapping Services captures your site from above by drone and delivers maps, 3D models, and inspections you can explore and share in ScoutTract.">
     <style>
@@ -129,17 +130,68 @@
         .closing-cta p { max-width: 560px; margin: 0 auto 2rem; }
         .closing-cta .cta-row { display:flex; flex-wrap:wrap; gap:1rem; justify-content:center; }
         .closing-cta .btn { padding: 1rem 1.5rem; white-space: nowrap; }
+
+        /* Modes dropdown (shared with /modes/ sub-pages) */
+        .btn:focus-visible,summary:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--brand-terra);outline-offset:3px}
+        .modes-menu{position:relative}
+        .modes-menu>summary{list-style:none;border:1px solid var(--brand-dark);border-radius:30px;padding:.6rem 1.1rem;font-size:.9rem;font-weight:500;cursor:pointer;white-space:nowrap;user-select:none}
+        .modes-menu>summary::-webkit-details-marker{display:none}
+        .modes-menu>summary::after{content:" ▾";font-size:.8em}
+        .modes-menu[open]>summary{background:var(--brand-dark);color:#fff}
+        .modes-panel{position:absolute;right:0;top:calc(100% + .6rem);background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.14);padding:1rem 1.1rem 1.1rem;width:min(440px,calc(100vw - 2rem));z-index:60;max-height:calc(100vh - 6rem);overflow-y:auto}
+        .modes-panel .top-links{display:flex;gap:.4rem;flex-wrap:wrap;padding-bottom:.3rem;border-bottom:1px solid #eee8de}
+        .modes-panel .top-links a{font-weight:600}
+        .modes-panel .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 1.2rem}
+        .modes-panel .grp{font-family:var(--serif);font-style:italic;color:var(--brand-terra);font-size:.95rem;margin:.7rem 0 .2rem .5rem}
+        .modes-panel a:hover,.modes-panel a[aria-current="page"]{background:var(--sand);color:var(--brand-terra)}
+        .modes-panel .col{display:flex;flex-direction:column}
+         header.nav .btn,.modes-menu>summary{padding:.5rem .8rem;font-size:.84rem}
+        @media (max-width:600px){.cap-grid{grid-template-columns:1fr}.modes-panel{grid-template-columns:1fr 1fr;padding:.9rem}.tabs{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:.5rem;-webkit-overflow-scrolling:touch}.tab{flex:0 0 auto}}
+        @media (max-width:480px){header.nav{padding:.75rem 3.5%;gap:.4rem}.nav-logo{font-size:.98rem;white-space:normal}header.nav .btn,.modes-menu>summary{padding:.46rem .62rem;font-size:.8rem}.nav-right{gap:.32rem}
+         .modes-panel{position:fixed;left:.75rem;right:.75rem;top:calc(var(--mobile-header-h,64px) + .4rem);width:auto;max-height:calc(100vh - var(--mobile-header-h,64px) - 1.2rem)}}
+        @media (max-width:350px){.nav-logo{font-size:.9rem}header.nav .btn,.modes-menu>summary{padding:.42rem .5rem;font-size:.76rem}}
+        .nav-right{display:flex;gap:.75rem;align-items:center}
+        @media (max-width: 900px) { .nav-right { gap: 0.45rem; } .modes-menu > summary { padding: 0.5rem 0.8rem; font-size: 0.84rem; } }
+
+        /* Explore Modes grid */
+        .explore-modes{padding:6rem 5%;background:var(--brand-cream)}
+        .explore-modes .sec-head{text-align:center;max-width:720px;margin:0 auto 1rem}
+        .explore-modes .sec-head h2{font-family:var(--serif);font-weight:normal;font-size:clamp(2rem,3.6vw,2.8rem);margin-bottom:.8rem}
+        .explore-modes .sec-head p{color:#555;font-size:1.08rem}
+        .mode-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.6rem;max-width:1240px;margin:0 auto}
+        .mode-card{display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 6px 20px rgba(0,0,0,.05);border:1px solid #eee8de;transition:transform .2s,border-color .2s}
+        .mode-card:hover{transform:translateY(-5px);border-color:var(--brand-terra)}
+        .mode-card .ph{height:190px;overflow:hidden}
+        .mode-card img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+        .mode-card:hover img{transform:scale(1.04)}
+        .mode-card .bd{padding:1.2rem 1.3rem 1.4rem}
+        .mode-card .k{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--brand-terra);font-weight:600}
+        .mode-card h3{font-size:1.45rem;margin:.3rem 0 .4rem}
+        .mode-card p{font-size:.95rem;color:var(--muted)}
+        .mode-card .go{display:inline-block;margin-top:.8rem;color:var(--brand-terra);font-weight:600;font-size:.9rem}
+        .group-title{font-family:var(--serif);font-size:1.8rem;max-width:1240px;margin:2.5rem auto 1.4rem}
+        @media (max-width:900px){.explore-modes{padding:4rem 6%}}
     </style>
 </head>
 <body>
 
     <header class="nav">
-        <a href="/" class="nav-logo">Scout Mapping & ScoutTract</a>
-        <div class="nav-right">
-            <a href="https://scouttract.com/" class="btn btn-outline">Sign In</a>
-            <a href="https://scouttract.com/request-access" class="btn btn-fill">Request Access</a>
-        </div>
-    </header>
+    <a href="/" class="nav-logo">Scout Mapping &amp; ScoutTract</a>
+    <div class="nav-right">
+        <details class="modes-menu">
+            <summary aria-label="Modes menu">Modes</summary>
+            <div class="modes-panel">
+                <div class="top-links"><a href="/">Home</a><a href="/modes/">All Modes &amp; Services</a></div>
+                <div class="grp">Modes</div>
+                <div class="cols"><div class="col"><a href="/modes/scout/">Scout</a><a href="/modes/survey/">Survey</a><a href="/modes/land/">Land</a><a href="/modes/drone/">Drone</a><a href="/modes/gpr/">GPR</a></div><div class="col"><a href="/modes/hunt-fish/">Hunt &amp; Fish</a><a href="/modes/trek/">Trek</a><a href="/modes/tread/">Tread</a><a href="/modes/rescue/">Rescue</a><a href="/modes/games/">Games</a></div></div>
+                <div class="grp">Services</div>
+                <div class="cols"><div class="col"><a href="/modes/drone-processing/">Drone Processing &amp; 3D Models</a><a href="/modes/gpr-processing/">GPR Subsurface Processing</a><a href="/modes/stockpile-mining/">Stockpiles &amp; Mining</a></div><div class="col"><a href="/modes/pilot-services/">Pilot Services</a><a href="/modes/photo-video/">Photo, Video &amp; Audio Studio</a><a href="/modes/consulting/">Consulting</a></div></div>
+            </div>
+        </details>
+        <a href="https://scouttract.com/login" class="btn btn-outline">Sign In</a>
+        <a href="https://scouttract.com/request-access" class="btn btn-fill nav-req">Request Access</a>
+    </div>
+</header>
 
     <section class="hero-split">
         <div class="hero-left">
@@ -224,6 +276,16 @@
         </div>
     </section>
 
+    <section class="explore-modes" id="modes">
+        <div class="sec-head"><h2>Explore Modes</h2><p>Every ScoutTract mode and Scout Mapping Services offering, with its own page showing exactly what it can do.</p></div>
+
+  <h2 class="group-title">Modes</h2>
+  <div class="mode-grid"><a class="mode-card" href="/modes/scout/"><div class="ph"><img src="/img/mode-trek-trail.jpg" alt="Hiker using the Scout app on a remote trail" data-swap-slot="card-scout" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Scout</h3><p>Start your journey with the foundational Scout app. Access essential field navigation tools, share your location…</p><span class="go">Explore Scout &rarr;</span></div></a><a class="mode-card" href="/modes/survey/"><div class="ph"><img src="/img/mode-survey-crew.jpg" alt="Survey crew performing layout tasks on a commercial construction site" data-swap-slot="card-survey" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Survey</h3><p>Keep field crews moving with reliable stakeout workflows, clear mobile readouts, and structured export pipelines…</p><span class="go">Explore Survey &rarr;</span></div></a><a class="mode-card" href="/modes/land/"><div class="ph"><img src="/img/showcase-drone-field.jpg" alt="Professional reviewing parcel overlays on a tablet in the field" data-swap-slot="card-land" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Land</h3><p>See every boundary, access route, and vital property detail in one phone-first workspace. Combine robust field…</p><span class="go">Explore Land &rarr;</span></div></a><a class="mode-card" href="/modes/drone/"><div class="ph"><img src="/img/showcase-3d-inspection.jpg" alt="Interactive 3D model of an industrial facility viewed on a tablet" data-swap-slot="card-drone" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Drone</h3><p>Generate stunning orthomosaics, comprehensive 3D models, and automated stockpile volumes. Effortlessly scale from…</p><span class="go">Explore Drone &rarr;</span></div></a><a class="mode-card" href="/modes/gpr/"><div class="ph"><img src="/img/mode-gpr-scan.jpg" alt="Technician operating a Ground Penetrating Radar scanner on a job site" data-swap-slot="card-gpr" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>GPR</h3><p>Process subsurface radar data to map utilities, rebar, and voids cleanly. Combine depth slices with surface orthos…</p><span class="go">Explore GPR &rarr;</span></div></a><a class="mode-card" href="/modes/hunt-fish/"><div class="ph"><img src="/img/mode-hunt-fish.jpg" alt="Hunter using a mobile device for map navigation in a wooded area" data-swap-slot="card-hunt-fish" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Hunt &amp; Fish</h3><p>Built for cold mornings and single-handed mobile control, giving hunters and anglers instant access to essential…</p><span class="go">Explore Hunt &amp; Fish &rarr;</span></div></a><a class="mode-card" href="/modes/trek/"><div class="ph"><img src="/img/mode-trek-trail.jpg" alt="Hikers navigating a forest trail using a mobile map" data-swap-slot="card-trek" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Trek</h3><p>Combining smart offline corridor map packs with robust navigation, built-in safety features, and a dedicated…</p><span class="go">Explore Trek &rarr;</span></div></a><a class="mode-card" href="/modes/tread/"><div class="ph"><img src="/img/mode-tread-offroad.jpg" alt="Off-road vehicle navigating a dusty backcountry trail" data-swap-slot="card-tread" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Tread</h3><p>Navigate backcountry roads, forest trails, and off-road networks with clear mobile readability, wide corridor…</p><span class="go">Explore Tread &rarr;</span></div></a><a class="mode-card" href="/modes/rescue/"><div class="ph"><img src="/img/mode-rescue-team.jpg" alt="Rescue team coordinating at a forest trailhead" data-swap-slot="card-rescue" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Rescue</h3><p>A highly governed incident-location platform built for accountability and speed, providing EMS, fire, and…</p><span class="go">Explore Rescue &rarr;</span></div></a><a class="mode-card" href="/modes/games/"><div class="ph"><img src="/img/mode-games-event.jpg" alt="Group of people participating in an outdoor mobile adventure game" data-swap-slot="card-games" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Games</h3><p>Event organizers can build thrilling Poker Runs, Road-Trip Bingo, and guided Adventure Games using real-world…</p><span class="go">Explore Games &rarr;</span></div></a></div>
+  <h2 class="group-title">Services</h2>
+  <div class="mode-grid"><a class="mode-card" href="/modes/drone-processing/"><div class="ph"><img src="/img/hero-aerial-mapping.jpg" alt="Drone data processing showing aerial mapping outputs" data-swap-slot="card-drone-processing" loading="lazy"></div><div class="bd"><div class="k">Service</div><h3>Drone Processing &amp; 3D Models</h3><p>Process your drone imagery into georeferenced maps, measurable 3D environments, and comprehensive visual inspection…</p><span class="go">Explore Drone Processing &amp; 3D Models &rarr;</span></div></a><a class="mode-card" href="/modes/gpr-processing/"><div class="ph"><img src="/img/mode-gpr-scan.jpg" alt="GPR processing and subsurface scanning" data-swap-slot="card-gpr-processing" loading="lazy"></div><div class="bd"><div class="k">Service</div><h3>GPR Subsurface Processing</h3><p>Transform complex radar data into clear utility, rebar, and void anomaly maps overlaid on georeferenced site…</p><span class="go">Explore GPR Subsurface Processing &rarr;</span></div></a><a class="mode-card" href="/modes/stockpile-mining/"><div class="ph"><img src="/img/extra-stockpile-site.jpg" alt="Stockpile volume tracking and mining site" data-swap-slot="card-stockpile-mining" loading="lazy"></div><div class="bd"><div class="k">Service</div><h3>Stockpiles &amp; Mining</h3><p>Transform aerial captures into reliable stockpile volume calculations in cubic yards, comprehensive inventory…</p><span class="go">Explore Stockpiles &amp; Mining &rarr;</span></div></a><a class="mode-card" href="/modes/pilot-services/"><div class="ph"><img src="/img/showcase-drone-field.jpg" alt="Professional drone pilot performing site capture" data-swap-slot="card-pilot-services" loading="lazy"></div><div class="bd"><div class="k">Service</div><h3>Pilot Services</h3><p>Deploy our professional pilot services for nadir mapping grids, complex vertical facade flights, and recurring…</p><span class="go">Explore Pilot Services &rarr;</span></div></a><a class="mode-card" href="/modes/photo-video/"><div class="ph"><img src="/img/showcase-drone-field.jpg" alt="Advanced media post-production studio" data-swap-slot="card-photo-video" loading="lazy"></div><div class="bd"><div class="k">Service</div><h3>Photo, Video &amp; Audio Studio</h3><p>Leverage a comprehensive suite featuring RAW/DNG recovery, multi-clip video timelines, calibrated measurements, and…</p><span class="go">Explore Photo, Video &amp; Audio Studio &rarr;</span></div></a><a class="mode-card" href="/modes/consulting/"><div class="ph"><img src="/img/mode-survey-crew.jpg" alt="Consulting team designing workflow architecture" data-swap-slot="card-consulting" loading="lazy"></div><div class="bd"><div class="k">Service</div><h3>Consulting</h3><p>Collaborate with experts to design customized geospatial pipelines, structured volumetric reporting architectures,…</p><span class="go">Explore Consulting &rarr;</span></div></a></div>
+
+    </section>
+
     <section class="closing-cta">
         <h2>Ready to see your site from above?</h2>
         <p>Book a flight with Scout Mapping Services, then explore every detail in your ScoutTract portal.</p>
@@ -265,6 +327,20 @@
             sliderLine.style.left = `${val}%`;
             sliderHandle.style.left = `${val}%`;
         });
+
+        // Modes dropdown: close on outside click or Escape
+        (function () {
+            var menu = document.querySelector('.modes-menu');
+            if (!menu) return;
+            document.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+        })();
+        // Old single-page mode links (/#app-trek) now open the matching mode page
+        (function () {
+            var h = (location.hash || '').replace(/^#/, '');
+            var ids = ['scout','survey','land','drone','gpr','hunt-fish','trek','tread','rescue','games'];
+            if (h.indexOf('app-') === 0 && ids.indexOf(h.slice(4)) !== -1) location.replace('/modes/' + h.slice(4) + '/');
+        })();
     </script>
 </body>
 </html>

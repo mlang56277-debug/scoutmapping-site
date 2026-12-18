@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org%2F2000%2Fsvg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23C85A32%27/%3E%3Ctext x=%2716%27 y=%2722%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Georgia%27 font-weight=%27bold%27 font-size=%2718%27%3ES%3C/text%3E%3C/svg%3E">
+<title>Explore Modes &amp; Services | Scout Mapping Services</title>
+<meta name="description" content="Explore every ScoutTract mode and Scout Mapping Services offering: Survey, Land, Drone, GPR, Hunt &amp; Fish, Trek, Tread, Rescue, Games, and more.">
+<style>
+:root{--brand-dark:#1A1A1A;--brand-cream:#FAF9F6;--brand-terra:#C85A32;--sand:#F3EFE8;--muted:#555;--serif:Georgia,"Times New Roman",Times,serif;--sans:system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:6rem;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--brand-cream);color:var(--brand-dark);overflow-x:hidden;line-height:1.6}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:normal}
+.btn{padding:.6rem 1.2rem;border-radius:30px;font-weight:500;text-decoration:none;font-size:.9rem;transition:background .3s,color .3s;white-space:nowrap;display:inline-block;cursor:pointer;background:none;font-family:var(--sans);line-height:1.3}
+.btn-outline{border:1px solid var(--brand-dark);color:var(--brand-dark)}
+.btn-outline:hover{background:var(--brand-dark);color:#fff}
+.btn-fill{background:var(--brand-terra);color:#fff;border:1px solid var(--brand-terra)}
+.btn-fill:hover{background:#A04727}
+.btn:focus-visible,summary:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--brand-terra);outline-offset:3px}
+
+/* Nav (shared with Design 3 homepage) */
+header.nav{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 4%;position:absolute;top:0;width:100%;z-index:50;gap:1rem}
+.nav-logo{font-family:var(--serif);font-size:1.5rem;font-weight:bold;text-decoration:none;color:var(--brand-dark);white-space:nowrap}
+.nav-right{display:flex;gap:.75rem;align-items:center}
+.modes-menu{position:relative}
+.modes-menu>summary{list-style:none;border:1px solid var(--brand-dark);border-radius:30px;padding:.6rem 1.1rem;font-size:.9rem;font-weight:500;cursor:pointer;white-space:nowrap;user-select:none}
+.modes-menu>summary::-webkit-details-marker{display:none}
+.modes-menu>summary::after{content:" ▾";font-size:.8em}
+.modes-menu[open]>summary{background:var(--brand-dark);color:#fff}
+.modes-panel{position:absolute;right:0;top:calc(100% + .6rem);background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.14);padding:1rem 1.1rem 1.1rem;width:min(440px,calc(100vw - 2rem));z-index:60;max-height:calc(100vh - 6rem);overflow-y:auto}
+.modes-panel .top-links{display:flex;gap:.4rem;flex-wrap:wrap;padding-bottom:.3rem;border-bottom:1px solid #eee8de}
+.modes-panel .top-links a{font-weight:600}
+.modes-panel .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 1.2rem}
+.modes-panel .grp{font-family:var(--serif);font-style:italic;color:var(--brand-terra);font-size:.95rem;margin:.7rem 0 .2rem .5rem}
+.modes-panel a:hover,.modes-panel a[aria-current="page"]{background:var(--sand);color:var(--brand-terra)}
+.modes-panel .col{display:flex;flex-direction:column}
+
+/* Split hero */
+.hero-split{display:flex;min-height:92vh;padding-top:6.5rem}
+.hero-left{flex:1;padding:2rem 5% 4rem;display:flex;flex-direction:column;justify-content:center;background:var(--brand-cream)}
+.hero-right{flex:1.1;position:relative;padding:2rem 4% 3rem 0;display:flex;align-items:center}
+.hero-right img{width:100%;height:min(74vh,680px);object-fit:cover;border-radius:260px 260px 24px 24px;box-shadow:0 30px 60px rgba(0,0,0,.12)}
+.crumb{font-size:.85rem;color:var(--muted);margin-bottom:1.2rem}
+.crumb a{text-decoration:none;border-bottom:1px solid #ccc}
+.eyebrow{display:inline-block;color:var(--brand-terra);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;margin-bottom:1rem}
+.editorial-title{font-family:var(--serif);font-size:clamp(2.5rem,4.6vw,4.2rem);line-height:1.08;margin-bottom:1.4rem}
+.editorial-sub{font-size:1.12rem;color:var(--muted);margin-bottom:1.6rem;max-width:520px;line-height:1.65}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem;list-style:none}
+.chips li{background:var(--sand);border-radius:30px;padding:.35rem .9rem;font-size:.85rem}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-actions .btn{padding:.95rem 1.5rem}
+
+section.block{padding:5.5rem 5%}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 3rem}
+.sec-head h2{font-size:clamp(2rem,3.6vw,2.8rem);margin-bottom:.8rem}
+.sec-head p{color:var(--muted);font-size:1.08rem}
+
+/* Capability explorer tabs */
+.explorer{background:var(--sand)}
+.tabs{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-bottom:2.2rem}
+.tab{border:1px solid #d9d2c6;background:#fff;border-radius:30px;padding:.65rem 1.2rem;font:500 .95rem var(--sans);cursor:pointer;color:var(--brand-dark)}
+.tab[aria-selected="true"]{background:var(--brand-terra);border-color:var(--brand-terra);color:#fff}
+.panel{display:grid;grid-template-columns:1.05fr 1fr;gap:3.5rem;align-items:center;background:#fff;border-radius:24px;padding:2.5rem;max-width:1160px;margin:0 auto;box-shadow:0 20px 40px rgba(0,0,0,.06)}
+.panel[hidden]{display:none}
+.panel h3{font-size:clamp(1.6rem,2.6vw,2.2rem);margin-bottom:1rem}
+.panel p{color:var(--muted);font-size:1.05rem;margin-bottom:1.2rem}
+.panel ul{list-style:none;display:grid;gap:.6rem}
+.panel li{padding-left:1.6rem;position:relative}
+.panel li::before{content:"";position:absolute;left:0;top:.55em;width:.7rem;height:.7rem;border-radius:50%;background:var(--brand-terra);opacity:.85}
+.panel figure{overflow:hidden;border-radius:200px 200px 20px 20px;height:460px}
+.panel figure img{width:100%;height:100%;object-fit:cover}
+.panel figcaption{display:none}
+
+/* Compare slider */
+.compare{background:var(--brand-dark);color:#fff;text-align:center}
+.compare .sec-head p{color:#ccc}
+.cmp{position:relative;max-width:960px;margin:0 auto;height:520px;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5);touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .top{clip-path:polygon(0 0,50% 0,50% 100%,0 100%);z-index:2}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;z-index:10;opacity:0;cursor:ew-resize;margin:0}
+.cmp .line{position:absolute;top:0;left:50%;bottom:0;width:4px;background:#fff;z-index:5;pointer-events:none;transform:translateX(-50%);box-shadow:0 0 10px rgba(0,0,0,.5)}
+.cmp .handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;background:#fff;border-radius:50%;z-index:5;pointer-events:none;display:flex;align-items:center;justify-content:center;color:var(--brand-dark);font-weight:bold}
+.cmp .lbl{position:absolute;bottom:1rem;z-index:6;background:rgba(26,26,26,.72);color:#fff;padding:.35rem .9rem;border-radius:30px;font-size:.85rem;pointer-events:none}
+.cmp .lbl.l{left:1rem}.cmp .lbl.r{right:1rem}
+
+/* Step switcher */
+.steps-int{background:var(--brand-dark);color:#fff}
+.steps-int .sec-head p{color:#ccc}
+.sw{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;max-width:1160px;margin:0 auto;align-items:center}
+.sw-list{display:flex;flex-direction:column;gap:.8rem}
+.sw-btn{text-align:left;background:transparent;border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:16px;padding:1.1rem 1.3rem;cursor:pointer;font-family:var(--sans);display:flex;gap:1rem;align-items:flex-start}
+.sw-btn .n{font-family:var(--serif);font-size:1.8rem;color:var(--brand-terra);line-height:1}
+.sw-btn strong{display:block;font-family:var(--serif);font-weight:normal;font-size:1.25rem;margin-bottom:.25rem}
+.sw-btn span.t{color:#cfcfcf;font-size:.95rem;display:none}
+.sw-btn[aria-selected="true"]{background:rgba(255,255,255,.07);border-color:var(--brand-terra)}
+.sw-btn[aria-selected="true"] span.t{display:block}
+.sw-fig{position:relative;border-radius:24px 24px 24px 0;overflow:hidden;height:480px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.sw-fig img{width:100%;height:100%;object-fit:cover}
+
+/* Journey */
+.journey-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2rem;max-width:1200px;margin:0 auto}
+.jstep{background:#fff;border-radius:20px 20px 20px 0;padding:2.2rem 1.8rem 2rem;box-shadow:0 10px 30px rgba(0,0,0,.05)}
+.jstep .num{font-family:var(--serif);font-size:3.4rem;color:var(--brand-terra);opacity:.4;line-height:1;margin-bottom:.6rem}
+.jstep h3{font-size:1.4rem;margin-bottom:.6rem}
+.jstep p{color:var(--muted)}
+
+/* Capabilities */
+.caps{background:#fff}
+.cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;max-width:1200px;margin:0 auto}
+.cap{border:1px solid #ece7de;border-radius:18px;padding:1.6rem 1.5rem;background:var(--brand-cream)}
+.cap h3{font-size:1.25rem;margin-bottom:.5rem}
+.cap p{color:var(--muted);font-size:.97rem}
+.cap .dot{width:2.2rem;height:2.2rem;border-radius:50%;border:1px solid var(--brand-terra);display:flex;align-items:center;justify-content:center;color:var(--brand-terra);font-family:var(--serif);margin-bottom:.9rem}
+
+/* Gallery crops */
+.gallery{display:flex;gap:3rem;justify-content:center;align-items:flex-end;flex-wrap:wrap;padding:5rem 5%}
+.gallery figure{text-align:center}
+.circle-crop{width:280px;height:280px;border-radius:50%;overflow:hidden}
+.arch-crop{width:280px;height:380px;border-radius:140px 140px 0 0;overflow:hidden}
+.soft-crop{width:280px;height:320px;border-radius:20px 20px 20px 0;overflow:hidden}
+.gallery img{width:100%;height:100%;object-fit:cover}
+.crop-label{margin-top:1rem;font-family:var(--serif);font-style:italic}
+
+/* Related / modes grid */
+.mode-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.6rem;max-width:1240px;margin:0 auto}
+.mode-card{display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 6px 20px rgba(0,0,0,.05);border:1px solid #eee8de;transition:transform .2s,border-color .2s}
+.mode-card:hover{transform:translateY(-5px);border-color:var(--brand-terra)}
+.mode-card .ph{height:190px;overflow:hidden}
+.mode-card img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.mode-card:hover img{transform:scale(1.04)}
+.mode-card .bd{padding:1.2rem 1.3rem 1.4rem}
+.mode-card .k{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--brand-terra);font-weight:600}
+.mode-card h3{font-size:1.45rem;margin:.3rem 0 .4rem}
+.mode-card p{font-size:.95rem;color:var(--muted)}
+.mode-card .go{display:inline-block;margin-top:.8rem;color:var(--brand-terra);font-weight:600;font-size:.9rem}
+.group-title{font-family:var(--serif);font-size:1.8rem;max-width:1240px;margin:2.5rem auto 1.4rem}
+
+.closing-cta{text-align:center;padding:5rem 6% 5.5rem;background:var(--sand)}
+.closing-cta h2{font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);margin:0 0 .75rem}
+.closing-cta p{max-width:600px;margin:0 auto 2rem;color:var(--muted)}
+.closing-cta .cta-row{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
+.closing-cta .btn{padding:1rem 1.5rem}
+footer{text-align:center;padding:4rem 5% 2rem;border-top:1px solid #E5E5E5}
+footer .foot-links{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;justify-content:center;margin-bottom:1.6rem;font-size:.92rem}
+footer .foot-links a{text-decoration:none;color:var(--muted)}
+footer .foot-links a:hover{color:var(--brand-terra)}
+.disclaimer{font-size:.8rem;color:#888;margin-top:1rem}
+
+@media (max-width:1000px){.cap-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){
+ .hero-split{flex-direction:column;min-height:0;padding-top:0}
+ .hero-left{padding:calc(var(--mobile-header-h,84px) + 2.25rem) 6% 2.5rem}
+ .hero-right{padding:0 6% 3rem}
+ .hero-right img{height:380px;border-radius:190px 190px 18px 18px}
+ header.nav{background:var(--brand-cream);position:fixed;box-shadow:0 2px 10px rgba(0,0,0,.05);padding:.85rem 4%;gap:.6rem}
+ .nav-logo{font-size:1.15rem;line-height:1.15}
+ .nav-right{gap:.45rem;flex-shrink:0}
+ header.nav .btn,.modes-menu>summary{padding:.5rem .8rem;font-size:.84rem}
+ .panel{grid-template-columns:1fr;gap:1.8rem;padding:1.5rem}
+ .panel figure{height:300px;border-radius:150px 150px 16px 16px;order:-1}
+ .sw{grid-template-columns:1fr}
+ .sw-fig{height:320px}
+ .cmp{height:340px}
+ section.block{padding:4rem 6%}
+ .gallery{gap:2rem;padding:3.5rem 6%}
+}
+@media (max-width:600px){.cap-grid{grid-template-columns:1fr}.modes-panel{grid-template-columns:1fr 1fr;padding:.9rem}.tabs{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:.5rem;-webkit-overflow-scrolling:touch}.tab{flex:0 0 auto}}
+@media (max-width:480px){header.nav{padding:.75rem 3.5%;gap:.4rem}.nav-logo{font-size:.98rem;white-space:normal}header.nav .btn,.modes-menu>summary{padding:.46rem .62rem;font-size:.8rem}.nav-right{gap:.32rem}
+ .modes-panel{position:fixed;left:.75rem;right:.75rem;top:calc(var(--mobile-header-h,64px) + .4rem);width:auto;max-height:calc(100vh - var(--mobile-header-h,64px) - 1.2rem)}}
+@media (max-width:350px){.nav-logo{font-size:.9rem}header.nav .btn,.modes-menu>summary{padding:.42rem .5rem;font-size:.76rem}}
+</style>
+</head>
+<body>
+<header class="nav">
+    <a href="/" class="nav-logo">Scout Mapping &amp; ScoutTract</a>
+    <div class="nav-right">
+        <details class="modes-menu">
+            <summary aria-label="Modes menu">Modes</summary>
+            <div class="modes-panel">
+                <div class="top-links"><a href="/">Home</a><a href="/modes/" aria-current="page">All Modes &amp; Services</a></div>
+                <div class="grp">Modes</div>
+                <div class="cols"><div class="col"><a href="/modes/scout/">Scout</a><a href="/modes/survey/">Survey</a><a href="/modes/land/">Land</a><a href="/modes/drone/">Drone</a><a href="/modes/gpr/">GPR</a></div><div class="col"><a href="/modes/hunt-fish/">Hunt &amp; Fish</a><a href="/modes/trek/">Trek</a><a href="/modes/tread/">Tread</a><a href="/modes/rescue/">Rescue</a><a href="/modes/games/">Games</a></div></div>
+                <div class="grp">Services</div>
+                <div class="cols"><div class="col"><a href="/modes/drone-processing/">Drone Processing &amp; 3D Models</a><a href="/modes/gpr-processing/">GPR Subsurface Processing</a><a href="/modes/stockpile-mining/">Stockpiles &amp; Mining</a></div><div class="col"><a href="/modes/pilot-services/">Pilot Services</a><a href="/modes/photo-video/">Photo, Video &amp; Audio Studio</a><a href="/modes/consulting/">Consulting</a></div></div>
+            </div>
+        </details>
+        <a href="https://scouttract.com/login" class="btn btn-outline">Sign In</a>
+        <a href="https://scouttract.com/request-access" class="btn btn-fill nav-req">Request Access</a>
+    </div>
+</header>
+<main>
+<section class="hero-split">
+  <div class="hero-left">
+    <p class="crumb"><a href="/">Home</a> / Modes</p>
+    <span class="eyebrow">ScoutTract Modes &amp; Scout Mapping Services</span>
+    <h1 class="editorial-title">One platform. Every way you explore.</h1>
+    <p class="editorial-sub">From survey stakes and stockpile volumes to ridge trails and treasure-hunt games, pick the mode that fits your day, then see what it can do.</p>
+    <div class="hero-actions">
+      <a href="#mode-list" class="btn btn-fill">Browse Modes</a>
+      <a href="https://scouttract.com/request-access" class="btn btn-outline">Request Access</a>
+    </div>
+  </div>
+  <div class="hero-right"><img src="/img/hero-aerial-mapping.jpg" alt="Golden-hour aerial view of a river valley and fields" data-swap-slot="index-hero" fetchpriority="high"></div>
+</section>
+<section class="block" id="mode-list">
+  <h2 class="group-title">Modes</h2>
+  <div class="mode-grid"><a class="mode-card" href="/modes/scout/"><div class="ph"><img src="/img/mode-trek-trail.jpg" alt="Hiker using the Scout app on a remote trail" data-swap-slot="card-scout" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Scout</h3><p>Start your journey with the foundational Scout app. Access essential field navigation tools, share your location…</p><span class="go">Explore Scout &rarr;</span></div></a><a class="mode-card" href="/modes/survey/"><div class="ph"><img src="/img/mode-survey-crew.jpg" alt="Survey crew performing layout tasks on a commercial construction site" data-swap-slot="card-survey" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Survey</h3><p>Keep field crews moving with reliable stakeout workflows, clear mobile readouts, and structured export pipelines…</p><span class="go">Explore Survey &rarr;</span></div></a><a class="mode-card" href="/modes/land/"><div class="ph"><img src="/img/showcase-drone-field.jpg" alt="Professional reviewing parcel overlays on a tablet in the field" data-swap-slot="card-land" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Land</h3><p>See every boundary, access route, and vital property detail in one phone-first workspace. Combine robust field…</p><span class="go">Explore Land &rarr;</span></div></a><a class="mode-card" href="/modes/drone/"><div class="ph"><img src="/img/showcase-3d-inspection.jpg" alt="Interactive 3D model of an industrial facility viewed on a tablet" data-swap-slot="card-drone" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Drone</h3><p>Generate stunning orthomosaics, comprehensive 3D models, and automated stockpile volumes. Effortlessly scale from…</p><span class="go">Explore Drone &rarr;</span></div></a><a class="mode-card" href="/modes/gpr/"><div class="ph"><img src="/img/mode-gpr-scan.jpg" alt="Technician operating a Ground Penetrating Radar scanner on a job site" data-swap-slot="card-gpr" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>GPR</h3><p>Process subsurface radar data to map utilities, rebar, and voids cleanly. Combine depth slices with surface orthos…</p><span class="go">Explore GPR &rarr;</span></div></a><a class="mode-card" href="/modes/hunt-fish/"><div class="ph"><img src="/img/mode-hunt-fish.jpg" alt="Hunter using a mobile device for map navigation in a wooded area" data-swap-slot="card-hunt-fish" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Hunt &amp; Fish</h3><p>Built for cold mornings and single-handed mobile control, giving hunters and anglers instant access to essential…</p><span class="go">Explore Hunt &amp; Fish &rarr;</span></div></a><a class="mode-card" href="/modes/trek/"><div class="ph"><img src="/img/mode-trek-trail.jpg" alt="Hikers navigating a forest trail using a mobile map" data-swap-slot="card-trek" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Trek</h3><p>Combining smart offline corridor map packs with robust navigation, built-in safety features, and a dedicated…</p><span class="go">Explore Trek &rarr;</span></div></a><a class="mode-card" href="/modes/tread/"><div class="ph"><img src="/img/mode-tread-offroad.jpg" alt="Off-road vehicle navigating a dusty backcountry trail" data-swap-slot="card-tread" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Tread</h3><p>Navigate backcountry roads, forest trails, and off-road networks with clear mobile readability, wide corridor…</p><span class="go">Explore Tread &rarr;</span></div></a><a class="mode-card" href="/modes/rescue/"><div class="ph"><img src="/img/mode-rescue-team.jpg" alt="Rescue team coordinating at a forest trailhead" data-swap-slot="card-rescue" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Rescue</h3><p>A highly governed incident-location platform built for accountability and speed, providing EMS, fire, and…</p><span class="go">Explore Rescue &rarr;</span></div></a><a class="mode-card" href="/modes/games/"><div class="ph"><img src="/img/mode-games-event.jpg" alt="Group of people participating in an outdoor mobile adventure game" data-swap-slot="card-games" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Games</h3><p>Event organizers can build thrilling Poker Runs, Road-Trip Bingo, and guided Adventure Games using real-world…</p><span class="go">Explore Games &rarr;</span></div></a></div>
+  <h2 class="group-title">Services</h2>
+  <div class="mode-grid"><a class="mode-card" href="/modes/drone-processing/"><div class="ph"><img src="/img/hero-aerial-mapping.jpg" alt="Drone data processing showing aerial mapping outputs" data-swap-slot="card-drone-processing" loading="lazy"></div><div class="bd"><div class="k">Service</div><h3>Drone Processing &amp; 3D Models</h3><p>Process your drone imagery into georeferenced maps, measurable 3D environments, and comprehensive visual inspection…</p><span class="go">Explore Drone Processing &amp; 3D Models &rarr;</span></div></a><a class="mode-card" href="/modes/gpr-processing/"><div class="ph"><img src="/img/mode-gpr-scan.jpg" alt="GPR processing and subsurface scanning" data-swap-slot="card-gpr-processing" loading="lazy"></div><div class="bd"><div class="k">Service</div><h3>GPR Subsurface Processing</h3><p>Transform complex radar data into clear utility, rebar, and void anomaly maps overlaid on georeferenced site…</p><span class="go">Explore GPR Subsurface Processing &rarr;</span></div></a><a class="mode-card" href="/modes/stockpile-mining/"><div class="ph"><img src="/img/extra-stockpile-site.jpg" alt="Stockpile volume tracking and mining site" data-swap-slot="card-stockpile-mining" loading="lazy"></div><div class="bd"><div class="k">Service</div><h3>Stockpiles &amp; Mining</h3><p>Transform aerial captures into reliable stockpile volume calculations in cubic yards, comprehensive inventory…</p><span class="go">Explore Stockpiles &amp; Mining &rarr;</span></div></a><a class="mode-card" href="/modes/pilot-services/"><div class="ph"><img src="/img/showcase-drone-field.jpg" alt="Professional drone pilot performing site capture" data-swap-slot="card-pilot-services" loading="lazy"></div><div class="bd"><div class="k">Service</div><h3>Pilot Services</h3><p>Deploy our professional pilot services for nadir mapping grids, complex vertical facade flights, and recurring…</p><span class="go">Explore Pilot Services &rarr;</span></div></a><a class="mode-card" href="/modes/photo-video/"><div class="ph"><img src="/img/showcase-drone-field.jpg" alt="Advanced media post-production studio" data-swap-slot="card-photo-video" loading="lazy"></div><div class="bd"><div class="k">Service</div><h3>Photo, Video &amp; Audio Studio</h3><p>Leverage a comprehensive suite featuring RAW/DNG recovery, multi-clip video timelines, calibrated measurements, and…</p><span class="go">Explore Photo, Video &amp; Audio Studio &rarr;</span></div></a><a class="mode-card" href="/modes/consulting/"><div class="ph"><img src="/img/mode-survey-crew.jpg" alt="Consulting team designing workflow architecture" data-swap-slot="card-consulting" loading="lazy"></div><div class="bd"><div class="k">Service</div><h3>Consulting</h3><p>Collaborate with experts to design customized geospatial pipelines, structured volumetric reporting architectures,…</p><span class="go">Explore Consulting &rarr;</span></div></a></div>
+</section>
+<section class="closing-cta">
+  <h2>Not sure where to start?</h2>
+  <p>Tell us what you want to map, inspect, or explore, and we will point you to the right mode.</p>
+  <div class="cta-row">
+    <a href="https://scouttract.com/request-access" class="btn btn-fill">Request Access</a>
+    <a href="https://scouttract.com/login" class="btn btn-outline">Sign In</a>
+  </div>
+</section>
+</main>
+<footer>
+    <nav class="foot-links" aria-label="Footer"><a href="/">Home</a><a href="/modes/">All Modes</a><a href="/modes/scout/">Scout</a><a href="/modes/survey/">Survey</a><a href="/modes/land/">Land</a><a href="/modes/drone/">Drone</a><a href="/modes/gpr/">GPR</a><a href="/modes/hunt-fish/">Hunt &amp; Fish</a><a href="/modes/trek/">Trek</a><a href="/modes/tread/">Tread</a><a href="/modes/rescue/">Rescue</a><a href="/modes/games/">Games</a></nav>
+    <p class="disclaimer">Deliverables are not survey-grade unless stamped by a licensed surveyor.<br>
+    &copy; <span id="yr"></span> Scout Mapping Services, LLC. All rights reserved.</p>
+</footer>
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear() || 2026;
+(function () {
+  var nav = document.querySelector('header.nav');
+  function syncHeader() { if (nav) document.documentElement.style.setProperty('--mobile-header-h', nav.offsetHeight + 'px'); }
+  syncHeader(); window.addEventListener('resize', syncHeader); window.addEventListener('load', syncHeader);
+  if (window.ResizeObserver && nav) new ResizeObserver(syncHeader).observe(nav);
+  var menu = document.querySelector('.modes-menu');
+  if (menu) {
+    document.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+  }
+})();
+</script>
+</body>
+</html>
