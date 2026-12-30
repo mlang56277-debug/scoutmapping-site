@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org%2F2000%2Fsvg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23C85A32%27/%3E%3Ctext x=%2716%27 y=%2722%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Georgia%27 font-weight=%27bold%27 font-size=%2718%27%3ES%3C/text%3E%3C/svg%3E">
+<title>Pilot Portal | Scout Mapping</title>
+<meta name="description" content="A secure environment for field operators to manage jobs, upload raw datasets, log flights, and monitor the processing pipeline.">
+<style>
+:root{--brand-dark:#1A1A1A;--brand-cream:#FAF9F6;--brand-terra:#C85A32;--sand:#F3EFE8;--muted:#555;--serif:Georgia,"Times New Roman",Times,serif;--sans:system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:6rem;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--brand-cream);color:var(--brand-dark);overflow-x:hidden;line-height:1.6}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:normal}
+.btn{padding:.6rem 1.2rem;border-radius:30px;font-weight:500;text-decoration:none;font-size:.9rem;transition:background .3s,color .3s;white-space:nowrap;display:inline-block;cursor:pointer;background:none;font-family:var(--sans);line-height:1.3}
+.btn-outline{border:1px solid var(--brand-dark);color:var(--brand-dark)}
+.btn-outline:hover{background:var(--brand-dark);color:#fff}
+.btn-fill{background:var(--brand-terra);color:#fff;border:1px solid var(--brand-terra)}
+.btn-fill:hover{background:#A04727}
+.btn:focus-visible,summary:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--brand-terra);outline-offset:3px}
+
+/* SHARED ADDITIONS FOR PREVIEW JOB gb663 */
+/* Status Badges */
+.badge-testing { display: inline-block; background: #555; color: #fff; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.15rem 0.5rem; border-radius: 12px; margin-left: 0.5rem; vertical-align: middle; font-family: var(--sans); }
+.badge-soon { display: inline-block; background: var(--brand-terra); color: #fff; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.15rem 0.5rem; border-radius: 12px; margin-left: 0.5rem; vertical-align: middle; font-family: var(--sans); }
+
+/* Nav (shared with Design 3 homepage) */
+header.nav{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 4%;position:absolute;top:0;width:100%;z-index:50;gap:1rem}
+.nav-logo{font-family:var(--serif);font-size:1.5rem;font-weight:bold;text-decoration:none;color:var(--brand-dark);white-space:nowrap}
+.nav-right{display:flex;gap:.75rem;align-items:center}
+.modes-menu{position:relative}
+.modes-menu>summary{list-style:none;border:1px solid var(--brand-dark);border-radius:30px;padding:.6rem 1.1rem;font-size:.9rem;font-weight:500;cursor:pointer;white-space:nowrap;user-select:none}
+.modes-menu>summary::-webkit-details-marker{display:none}
+.modes-menu>summary::after{content:" ▾";font-size:.8em}
+.modes-menu[open]>summary{background:var(--brand-dark);color:#fff}
+.modes-panel{position:absolute;right:0;top:calc(100% + .6rem);background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.14);padding:1rem 1.1rem 1.1rem;width:min(440px,calc(100vw - 2rem));z-index:60;max-height:calc(100vh - 6rem);overflow-y:auto}
+.modes-panel .top-links{display:flex;gap:.4rem;flex-wrap:wrap;padding-bottom:.3rem;border-bottom:1px solid #eee8de}
+.modes-panel .top-links a{font-weight:600}
+.modes-panel .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 1.2rem}
+.modes-panel .grp{font-family:var(--serif);font-style:italic;color:var(--brand-terra);font-size:.95rem;margin:.7rem 0 .2rem .5rem}
+.modes-panel a:hover,.modes-panel a[aria-current="page"]{background:var(--sand);color:var(--brand-terra)}
+.modes-panel .col{display:flex;flex-direction:column}
+
+/* Split hero */
+.hero-split{display:flex;min-height:92vh;padding-top:6.5rem}
+.hero-left{flex:1;padding:2rem 5% 4rem;display:flex;flex-direction:column;justify-content:center;background:var(--brand-cream)}
+.hero-right{flex:1.1;position:relative;padding:2rem 4% 3rem 0;display:flex;align-items:center}
+.hero-right img{width:100%;height:min(74vh,680px);object-fit:cover;border-radius:260px 260px 24px 24px;box-shadow:0 30px 60px rgba(0,0,0,.12)}
+.crumb{font-size:.85rem;color:var(--muted);margin-bottom:1.2rem}
+.crumb a{text-decoration:none;border-bottom:1px solid #ccc}
+.eyebrow{display:inline-block;color:var(--brand-terra);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;margin-bottom:1rem}
+.editorial-title{font-family:var(--serif);font-size:clamp(2.5rem,4.6vw,4.2rem);line-height:1.08;margin-bottom:1.4rem}
+.editorial-sub{font-size:1.12rem;color:var(--muted);margin-bottom:1.6rem;max-width:520px;line-height:1.65}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem;list-style:none}
+.chips li{background:var(--sand);border-radius:30px;padding:.35rem .9rem;font-size:.85rem}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-actions .btn{padding:.95rem 1.5rem}
+
+section.block{padding:5.5rem 5%}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 3rem}
+.sec-head h2{font-size:clamp(2rem,3.6vw,2.8rem);margin-bottom:.8rem}
+.sec-head p{color:var(--muted);font-size:1.08rem}
+
+/* Capability explorer tabs */
+.explorer{background:var(--sand)}
+.tabs{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-bottom:2.2rem}
+.tab{border:1px solid #d9d2c6;background:#fff;border-radius:30px;padding:.65rem 1.2rem;font:500 .95rem var(--sans);cursor:pointer;color:var(--brand-dark)}
+.tab[aria-selected="true"]{background:var(--brand-terra);border-color:var(--brand-terra);color:#fff}
+.panel{display:grid;grid-template-columns:1.05fr 1fr;gap:3.5rem;align-items:center;background:#fff;border-radius:24px;padding:2.5rem;max-width:1160px;margin:0 auto;box-shadow:0 20px 40px rgba(0,0,0,.06)}
+.panel[hidden]{display:none}
+.panel h3{font-size:clamp(1.6rem,2.6vw,2.2rem);margin-bottom:1rem}
+.panel p{color:var(--muted);font-size:1.05rem;margin-bottom:1.2rem}
+.panel ul{list-style:none;display:grid;gap:.6rem}
+.panel li{padding-left:1.6rem;position:relative}
+.panel li::before{content:"";position:absolute;left:0;top:.55em;width:.7rem;height:.7rem;border-radius:50%;background:var(--brand-terra);opacity:.85}
+.panel figure{overflow:hidden;border-radius:200px 200px 20px 20px;height:460px;background:#1A1A1A;}
+.panel figure img{width:100%;height:100%;object-fit:cover;object-position:center;}
+
+/* Capabilities */
+.caps{background:#fff}
+.cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;max-width:1200px;margin:0 auto}
+.cap{border:1px solid #ece7de;border-radius:18px;padding:1.6rem 1.5rem;background:var(--brand-cream)}
+.cap h3{font-size:1.25rem;margin-bottom:.5rem}
+.cap p{color:var(--muted);font-size:.97rem}
+.cap .dot{width:2.2rem;height:2.2rem;border-radius:50%;border:1px solid var(--brand-terra);display:flex;align-items:center;justify-content:center;color:var(--brand-terra);font-family:var(--serif);margin-bottom:.9rem}
+
+.closing-cta{text-align:center;padding:5rem 6% 5.5rem;background:var(--sand)}
+.closing-cta h2{font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);margin:0 0 .75rem}
+.closing-cta p{max-width:600px;margin:0 auto 2rem;color:var(--muted)}
+.closing-cta .cta-row{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
+.closing-cta .btn{padding:1rem 1.5rem}
+footer{text-align:center;padding:4rem 5% 2rem;border-top:1px solid #E5E5E5}
+footer .foot-links{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;justify-content:center;margin-bottom:1.6rem;font-size:.92rem}
+footer .foot-links a{text-decoration:none;color:var(--muted)}
+footer .foot-links a:hover{color:var(--brand-terra)}
+.disclaimer{font-size:.8rem;color:#888;margin-top:1rem}
+
+@media (max-width:1000px){.cap-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){
+ .hero-split{flex-direction:column;min-height:0;padding-top:0}
+ .hero-left{padding:calc(var(--mobile-header-h,84px) + 2.25rem) 6% 2.5rem}
+ .hero-right{padding:0 6% 3rem}
+ .hero-right img{height:380px;border-radius:190px 190px 18px 18px}
+ header.nav{background:var(--brand-cream);position:fixed;box-shadow:0 2px 10px rgba(0,0,0,.05);padding:.85rem 4%;gap:.6rem}
+ .nav-logo{font-size:1.15rem;line-height:1.15}
+ .nav-right{gap:.45rem;flex-shrink:0}
+ header.nav .btn,.modes-menu>summary{padding:.5rem .8rem;font-size:.84rem}
+ .panel{grid-template-columns:1fr;gap:1.8rem;padding:1.5rem}
+ .panel figure{height:300px;border-radius:150px 150px 16px 16px;order:-1}
+ section.block{padding:4rem 6%}
+}
+@media (max-width:600px){.cap-grid{grid-template-columns:1fr}.modes-panel{grid-template-columns:1fr 1fr;padding:.9rem}.tabs{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:.5rem;-webkit-overflow-scrolling:touch}.tab{flex:0 0 auto}}
+@media (max-width:480px){header.nav{padding:.75rem 3.5%;gap:.4rem}.nav-logo{font-size:.98rem;white-space:normal}header.nav .btn,.modes-menu>summary{padding:.46rem .62rem;font-size:.8rem}.nav-right{gap:.32rem}
+ .modes-panel{position:fixed;left:.75rem;right:.75rem;top:calc(var(--mobile-header-h,64px) + .4rem);width:auto;max-height:calc(100vh - var(--mobile-header-h,64px) - 1.2rem)}}
+@media (max-width:350px){.nav-logo{font-size:.9rem}header.nav .btn,.modes-menu>summary{padding:.42rem .5rem;font-size:.76rem}}
+</style>
+<style id="screenshot-display-fix">.panel figure.shot{height:auto;max-height:none;border-radius:12px;overflow:visible;padding:0;order:0}.panel figure.shot img{width:100%;height:auto;max-height:640px;object-fit:contain;object-position:center}</style>
+</head>
+<body>
+<header class="nav">
+        <a href="/" class="nav-logo">Scout Mapping &amp; ScoutTract</a>
+        <div class="nav-right">
+            <details class="modes-menu">
+                <summary aria-label="Modes menu">Modes</summary>
+                <div class="modes-panel">
+                    <div class="top-links"><a href="/">Home</a><a href="/modes/">All Modes &amp; Services</a></div>
+                    <div class="grp">Modes</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/drone/">Drone</a>
+                            <a href="/modes/games/">Games</a>
+                            <a href="/modes/geocaching/">Geocaching <span class="badge-testing">In testing</span></a>
+                            <a href="/modes/gpr/">GPR</a>
+                            <a href="/modes/hunt-fish/">Hunt &amp; Fish</a>
+                            <a href="/modes/land/">Land</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/rescue/">Rescue</a>
+                            <a href="/modes/scout/">Scout</a>
+                            <a href="/modes/survey/">Survey</a>
+                            <a href="/modes/tread/">Tread</a>
+                            <a href="/modes/trek/">Trek</a>
+                        </div>
+                    </div>
+                    <div class="grp">Portals</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/av-portal/">A/V Media Portal</a>
+                            <a href="/modes/client-portal/">Client Portal</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/pilot-portal/">Pilot Portal</a>
+                        </div>
+                    </div>
+                    <div class="grp">Services &amp; Corporate</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/consulting/">Consulting</a>
+                            <a href="/corporate/">Corporate Licensing</a>
+                            <a href="/modes/drone-processing/">Drone Processing</a>
+                            <a href="/modes/gpr-processing/">GPR Subsurface</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/pilot-services/">Pilot Services</a>
+                            <a href="/reports/">Reports &amp; Analysis</a>
+                            <a href="/modes/stockpile-mining/">Stockpiles &amp; Mining</a>
+                        </div>
+                    </div>
+                </div>
+            </details>
+            <a href="https://scouttract.com/login" class="btn btn-outline">Sign In</a>
+            <a href="https://scouttract.com/request-access" class="btn btn-fill nav-req">Request Access</a>
+        </div>
+    </header>
+
+<main>
+<section class="hero-split">
+  <div class="hero-left">
+    <p class="crumb"><a href="/">Home</a> / <a href="/modes/">Portals</a> / Pilot Portal</p>
+    <span class="eyebrow">Operator Dashboard</span>
+    <h1 class="editorial-title">Command Central for Field Pilots</h1>
+    <p class="editorial-sub">A secure environment for operators to manage jobs, safely upload raw datasets, log flights, and monitor the processing pipeline from capture to client delivery.</p>
+    <ul class="chips" aria-label="Who it's for"><li>Drone Pilots</li><li>Survey Operators</li><li>Field Techs</li><li>GPR Specialists</li></ul>
+    <div class="hero-actions">
+      <a href="https://scouttract.com/login" class="btn btn-fill">Pilot Login</a>
+      <a href="#capabilities" class="btn btn-outline">Explore Tools</a>
+    </div>
+  </div>
+  <div class="hero-right"><img src="/img/showcase-drone-field.jpg" alt="Drone pilot operating equipment in the field" fetchpriority="high"></div>
+</section>
+
+<section class="block explorer" id="capabilities">
+  <div class="sec-head"><h2>Streamline Your Workflow</h2><p>The Pilot Portal bridges the gap between field collection and cloud processing, ensuring data integrity every step of the way.</p></div>
+  <div class="tabs" role="tablist" aria-label="Pilot Portal capabilities">
+    <button class="tab" role="tab" data-tabs id="tab-pilot-0" aria-controls="panel-pilot-0" aria-selected="true" tabindex="0">Secure Uploads</button>
+    <button class="tab" role="tab" data-tabs id="tab-pilot-1" aria-controls="panel-pilot-1" aria-selected="false" tabindex="-1">Job Management</button>
+    <button class="tab" role="tab" data-tabs id="tab-pilot-2" aria-controls="panel-pilot-2" aria-selected="false" tabindex="-1">Processing Tracking</button>
+  </div>
+  
+  <div class="panel" role="tabpanel" id="panel-pilot-0" aria-labelledby="tab-pilot-0">
+      <div><h3>Secure Data Transfer</h3><p>Upload massive datasets directly from your field laptop. All files go straight to secure cloud storage and are automatically malware-scanned to protect the processing pipeline.</p>
+      <ul>
+        <li>Encrypted cloud storage uploads</li>
+        <li>Automated malware scanning on ingress</li>
+        <li>Support for high-volume gigabyte transfers</li>
+        <li>Upload choices for photo type (JPEG only, DNG only, JPEG and DNG, all file types) <span class="badge-testing">In testing</span></li>
+      </ul></div>
+      <figure><img src="/img/extra-facade-inspection.jpg" alt="Operator uploading data securely from the field" loading="lazy"></figure>
+  </div>
+  
+  <div class="panel" role="tabpanel" id="panel-pilot-1" aria-labelledby="tab-pilot-1" hidden>
+      <div><h3>Client &amp; Job Management</h3><p>Keep your fieldwork organized. Assign captures to specific client accounts, structure jobs by phase, and manage ground control points (GCPs) alongside your imagery.</p>
+      <ul>
+        <li>Link uploads directly to client accounts</li>
+        <li>Mission planning and site boundary coordination</li>
+        <li>Digital pilot logbook for flight hours</li>
+        <li>GCP coordinate file management</li>
+      </ul>
+      <div class="shot-grid">
+        <figure class="shot">
+          <img src="/img/screens/pilot-model-viewer-desktop.webp" alt="Model viewer showing a synthetic demo terrain model" loading="lazy" style="width:100%;height:auto;max-height:640px;object-fit:contain">
+          <figcaption>Reviewing a demo terrain model in the Model Viewer</figcaption>
+        </figure>
+      </div>
+      </div>
+      <figure><img src="/img/showcase-3d-inspection.jpg" alt="Pilot reviewing job requirements on a tablet" loading="lazy"></figure>
+  </div>
+  
+  <div class="panel" role="tabpanel" id="panel-pilot-2" aria-labelledby="tab-pilot-2" hidden>
+      <div><h3>Pipeline Tracking</h3><p>Never leave a client guessing. Monitor exactly where your dataset is within our photogrammetry or GPR processing pipeline, from initial alignment to final mesh generation.</p>
+      <ul>
+        <li>Track processing jobs</li>
+        <li>Release controls to the Client Portal</li>
+      </ul></div>
+      <figure><img src="/img/extra-3d-terrain-model.jpg" alt="Data processing interface and 3D mapping" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="block caps" id="features">
+  <div class="sec-head"><h2>Pilot Tools &amp; Suite Additions</h2></div>
+  <div class="cap-grid">
+    <div class="cap"><div class="dot" aria-hidden="true">1</div><h3>Flight Logging</h3><p>Built-in pilot logbook for recording flights.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">2</div><h3>Malware Defense</h3><p>Rigorous security checks on all uploaded SD card data before it reaches our processing cores.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">3</div><h3>Auto-Sorting <span class="badge-testing">In testing</span></h3><p>Upload choices for photo type (JPEG only, DNG only, JPEG and DNG, all file types). Automatic sorting organizes uploaded photos into folders by file type, category and side.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">4</div><h3>Ice &amp; Lakes Suite <span class="badge-testing">In testing</span></h3><p>Specialized pilot tools for winter operations, lake depth mapping, and cold-weather hardware tracking.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">5</div><h3>Trail/Stand Cameras <span class="badge-testing">In testing</span></h3><p>Manage deployment locations and coordinate field camera retrieval schedules.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">6</div><h3>Job Review</h3><p>Approve the final 3D models and quality-control reports before officially releasing them to your clients.</p></div>
+  </div>
+</section>
+
+<section class="closing-cta">
+  <h2>Manage Your Fleet's Data</h2>
+  <p>Log in to upload new captures or check the status of your processing jobs.</p>
+  <div class="cta-row">
+    <a href="https://scouttract.com/login" class="btn btn-fill">Sign In to Portal</a>
+  </div>
+</section>
+</main>
+<footer>
+        <nav class="foot-links" aria-label="Footer">
+            <a href="/">Home</a>
+            <a href="/modes/">All Modes</a>
+            <a href="/modes/drone/">Drone</a>
+            <a href="/modes/games/">Games</a>
+            <a href="/modes/geocaching/">Geocaching</a>
+            <a href="/modes/gpr/">GPR</a>
+            <a href="/modes/hunt-fish/">Hunt &amp; Fish</a>
+            <a href="/modes/land/">Land</a>
+            <a href="/modes/rescue/">Rescue</a>
+            <a href="/modes/scout/">Scout</a>
+            <a href="/modes/survey/">Survey</a>
+            <a href="/modes/tread/">Tread</a>
+            <a href="/modes/trek/">Trek</a>
+            <a href="/modes/client-portal/">Client Portal</a>
+            <a href="/modes/pilot-portal/">Pilot Portal</a>
+            <a href="/modes/av-portal/">A/V Portal</a>
+            <a href="/reports/">Reports</a>
+            <a href="/corporate/">Corporate</a>
+        </nav>
+        <p class="disclaimer">Deliverables are not survey-grade unless stamped by a licensed surveyor.<br>
+        © <span id="yr"></span> Scout Mapping Services, LLC. All rights reserved.</p>
+    </footer>
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear() || 2026;
+(function () {
+  var nav = document.querySelector('header.nav');
+  function syncHeader() { if (nav) document.documentElement.style.setProperty('--mobile-header-h', nav.offsetHeight + 'px'); }
+  syncHeader(); window.addEventListener('resize', syncHeader); window.addEventListener('load', syncHeader);
+  if (window.ResizeObserver && nav) new ResizeObserver(syncHeader).observe(nav);
+  var menu = document.querySelector('.modes-menu');
+  if (menu) {
+    document.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+  }
+})();
+
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab][data-tabs]'));
+  function sel(t){ tabs.forEach(function(x){ var on=x===t; x.setAttribute('aria-selected', on?'true':'false'); x.tabIndex=on?0:-1; var p=document.getElementById(x.getAttribute('aria-controls')); if(p) p.hidden=!on; }); }
+  tabs.forEach(function(t,i){ t.addEventListener('click', function(){ sel(t); }); t.addEventListener('keydown', function(e){ var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(d){ e.preventDefault(); var n=tabs[(i+d+tabs.length)%tabs.length]; n.focus(); sel(n);} }); });
+})();
+</script>
+</body>
+</html>

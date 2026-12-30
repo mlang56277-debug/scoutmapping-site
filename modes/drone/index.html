@@ -171,33 +171,137 @@ footer .foot-links a:hover{color:var(--brand-terra)}
 @media (max-width:480px){header.nav{padding:.75rem 3.5%;gap:.4rem}.nav-logo{font-size:.98rem;white-space:normal}header.nav .btn,.modes-menu>summary{padding:.46rem .62rem;font-size:.8rem}.nav-right{gap:.32rem}
  .modes-panel{position:fixed;left:.75rem;right:.75rem;top:calc(var(--mobile-header-h,64px) + .4rem);width:auto;max-height:calc(100vh - var(--mobile-header-h,64px) - 1.2rem)}}
 @media (max-width:350px){.nav-logo{font-size:.9rem}header.nav .btn,.modes-menu>summary{padding:.42rem .5rem;font-size:.76rem}}
+</style><style>
+/* Status Badges */
+.badge-testing {
+    display: inline-block;
+    background: #555;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 12px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    font-family: var(--sans);
+}
+.badge-soon {
+    display: inline-block;
+    background: var(--brand-terra);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 12px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    font-family: var(--sans);
+}
+
+/* Screenshot Figures & Galleries */
+.shot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+.shot {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+.shot img {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 1px solid #ece7de;
+    object-fit: cover;
+}
+.shot figcaption {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.75rem;
+    font-style: italic;
+    font-family: var(--serif);
+}
+@media (max-width: 600px) {
+    .shot-grid {
+        grid-template-columns: 1fr;
+    }
+}
 </style>
+<style id="screenshot-display-fix">.panel figure.shot{height:auto;max-height:none;border-radius:12px;overflow:visible;padding:0;order:0}.panel figure.shot img{width:100%;height:auto;max-height:640px;object-fit:contain;object-position:center}</style>
 </head>
 <body>
 <header class="nav">
-    <a href="/" class="nav-logo">Scout Mapping &amp; ScoutTract</a>
-    <div class="nav-right">
-        <details class="modes-menu">
-            <summary aria-label="Modes menu">Modes</summary>
-            <div class="modes-panel">
-                <div class="top-links"><a href="/">Home</a><a href="/modes/">All Modes &amp; Services</a></div>
-                <div class="grp">Modes</div>
-                <div class="cols"><div class="col"><a href="/modes/scout/">Scout</a><a href="/modes/survey/">Survey</a><a href="/modes/land/">Land</a><a href="/modes/drone/" aria-current="page">Drone</a><a href="/modes/gpr/">GPR</a></div><div class="col"><a href="/modes/hunt-fish/">Hunt &amp; Fish</a><a href="/modes/trek/">Trek</a><a href="/modes/tread/">Tread</a><a href="/modes/rescue/">Rescue</a><a href="/modes/games/">Games</a></div></div>
-                <div class="grp">Services</div>
-                <div class="cols"><div class="col"><a href="/modes/drone-processing/">Drone Processing &amp; 3D Models</a><a href="/modes/gpr-processing/">GPR Subsurface Processing</a><a href="/modes/stockpile-mining/">Stockpiles &amp; Mining</a></div><div class="col"><a href="/modes/pilot-services/">Pilot Services</a><a href="/modes/photo-video/">Photo, Video &amp; Audio Studio</a><a href="/modes/consulting/">Consulting</a></div></div>
-            </div>
-        </details>
-        <a href="https://scouttract.com/login" class="btn btn-outline">Sign In</a>
-        <a href="https://scouttract.com/request-access" class="btn btn-fill nav-req">Request Access</a>
-    </div>
-</header>
+        <a href="/" class="nav-logo">Scout Mapping &amp; ScoutTract</a>
+        <div class="nav-right">
+            <details class="modes-menu">
+                <summary aria-label="Modes menu">Modes</summary>
+                <div class="modes-panel">
+                    <div class="top-links"><a href="/">Home</a><a href="/modes/">All Modes &amp; Services</a></div>
+                    <div class="grp">Modes</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/drone/">Drone</a>
+                            <a href="/modes/games/">Games</a>
+                            <a href="/modes/geocaching/">Geocaching <span class="badge-testing">In testing</span></a>
+                            <a href="/modes/gpr/">GPR</a>
+                            <a href="/modes/hunt-fish/">Hunt &amp; Fish</a>
+                            <a href="/modes/land/">Land</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/rescue/">Rescue</a>
+                            <a href="/modes/scout/">Scout</a>
+                            <a href="/modes/survey/">Survey</a>
+                            <a href="/modes/tread/">Tread</a>
+                            <a href="/modes/trek/">Trek</a>
+                        </div>
+                    </div>
+                    <div class="grp">Portals</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/av-portal/">A/V Media Portal</a>
+                            <a href="/modes/client-portal/">Client Portal</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/pilot-portal/">Pilot Portal</a>
+                        </div>
+                    </div>
+                    <div class="grp">Services &amp; Corporate</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/consulting/">Consulting</a>
+                            <a href="/corporate/">Corporate Licensing</a>
+                            <a href="/modes/drone-processing/">Drone Processing</a>
+                            <a href="/modes/gpr-processing/">GPR Subsurface</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/pilot-services/">Pilot Services</a>
+                            <a href="/reports/">Reports &amp; Analysis</a>
+                            <a href="/modes/stockpile-mining/">Stockpiles &amp; Mining</a>
+                        </div>
+                    </div>
+                </div>
+            </details>
+            <a href="https://scouttract.com/login" class="btn btn-outline">Sign In</a>
+            <a href="https://scouttract.com/request-access" class="btn btn-fill nav-req">Request Access</a>
+        </div>
+    </header>
+
 <main>
 <section class="hero-split">
   <div class="hero-left">
     <p class="crumb"><a href="/">Home</a> / <a href="/modes/">Modes</a> / Drone</p>
     <span class="eyebrow">COMMERCIAL AERIAL &amp; PROCESSING APP</span>
     <h1 class="editorial-title">Transform aerial imagery into decision-ready site data.</h1>
-    <p class="editorial-sub">Generate stunning orthomosaics, comprehensive 3D models, and automated stockpile volumes. Effortlessly scale from routine site flights to massive, high-resolution datasets with our robust processing architecture.</p>
+    <p class="editorial-sub">Generate stunning orthomosaics, comprehensive 3D models, and automated stockpile volumes. Effortlessly scale from routine site flights to massive datasets with our robust processing architecture, and securely deliver results via our intuitive Client Portal.</p>
     <ul class="chips" aria-label="Who it's for"><li>Drone operators</li><li>Aggregate/mining sites</li><li>Engineers</li><li>Inspection teams</li></ul>
     <div class="hero-actions">
       <a href="https://scouttract.com/request-access" class="btn btn-fill">Book a Flight</a>
@@ -206,26 +310,89 @@ footer .foot-links a:hover{color:var(--brand-terra)}
   </div>
   <div class="hero-right"><img src="/img/showcase-3d-inspection.jpg" alt="Interactive 3D model of an industrial facility viewed on a tablet" data-swap-slot="drone-hero" fetchpriority="high"></div>
 </section>
+
 <section class="block explorer" id="capabilities">
-  <div class="sec-head"><h2>Powerful processing for every flight operation.</h2><p>Turn your raw drone photos into actionable intelligence. Whether you are inspecting vertical infrastructure, tracking cubic yards of aggregate, or mapping a massive new development, our processing pipelines deliver reliable, structured outputs.</p></div>
-  <div class="tabs" role="tablist" aria-label="Drone capabilities"><button class="tab" role="tab" data-tabs id="tab-drone-0" aria-controls="panel-drone-0" aria-selected="true" tabindex="0">Aerial Orthomosaics</button><button class="tab" role="tab" data-tabs id="tab-drone-1" aria-controls="panel-drone-1" aria-selected="false" tabindex="-1">3D Site Models</button><button class="tab" role="tab" data-tabs id="tab-drone-2" aria-controls="panel-drone-2" aria-selected="false" tabindex="-1">Stockpile Inventories</button><button class="tab" role="tab" data-tabs id="tab-drone-3" aria-controls="panel-drone-3" aria-selected="false" tabindex="-1">Facade Inspections</button><button class="tab" role="tab" data-tabs id="tab-drone-4" aria-controls="panel-drone-4" aria-selected="false" tabindex="-1">Pilot Services</button></div>
+  <div class="sec-head"><h2>Powerful processing for every flight operation.</h2><p>Turn your raw drone photos into actionable intelligence. Capture data using our Pilot Portal, and deliver pristine interactive models through the Client Portal.</p></div>
+  <div class="tabs" role="tablist" aria-label="Drone capabilities">
+    <button class="tab" role="tab" data-tabs id="tab-drone-0" aria-controls="panel-drone-0" aria-selected="true" tabindex="0">2D &amp; 3D Deliverables</button>
+    <button class="tab" role="tab" data-tabs id="tab-drone-1" aria-controls="panel-drone-1" aria-selected="false" tabindex="-1">Client Portal</button>
+    <button class="tab" role="tab" data-tabs id="tab-drone-2" aria-controls="panel-drone-2" aria-selected="false" tabindex="-1">Stockpiles &amp; Facades</button>
+    <button class="tab" role="tab" data-tabs id="tab-drone-3" aria-controls="panel-drone-3" aria-selected="false" tabindex="-1">Pilot &amp; A/V Portals</button>
+  </div>
+  
   <div class="panel" role="tabpanel" id="panel-drone-0" aria-labelledby="tab-drone-0">
-      <div><h3>High-Resolution 2D Mapping</h3><p>Generate exceptionally clear, high-resolution 2D orthomosaics and detailed surface models from your flight data. These interactive maps provide project managers with an undeniable, up-to-date visual record of site progress, empowering better planning and immediate spatial context for teams.</p><ul><li>Stunningly clear, up-to-date 2D orthomosaic maps</li><li>Detailed digital surface and terrain elevation models</li><li>Provides an undeniable visual record of site progress</li><li>Empowers spatial planning across large developments</li></ul></div>
-      <figure><img src="/img/hero-aerial-mapping.jpg" alt="High-resolution 2D aerial orthomosaic of a construction site" data-swap-slot="drone-tab-1" loading="lazy"></figure>
-    </div><div class="panel" role="tabpanel" id="panel-drone-1" aria-labelledby="tab-drone-1" hidden>
-      <div><h3>Interactive 3D Environments</h3><p>Bring the entire job site into the office with fully interactive 3D meshes and point clouds. This immersive data allows engineers and stakeholders to navigate complex topography virtually, measure structural clearances, and understand spatial relationships without a site visit.</p><ul><li>Fully interactive 3D meshes and dense point clouds</li><li>Virtually navigate complex topography and structures</li><li>Measure physical clearances and spatial relationships</li><li>Reduces the need for continuous physical site visits</li></ul></div>
-      <figure><img src="/img/extra-3d-terrain-model.jpg" alt="Detailed 3D terrain model of a complex earthwork project" data-swap-slot="drone-tab-2" loading="lazy"></figure>
-    </div><div class="panel" role="tabpanel" id="panel-drone-2" aria-labelledby="tab-drone-2" hidden>
-      <div><h3>Automated Volume Tracking</h3><p>Streamline your material management with automated volumetric calculations. Confidently track inventories in cubic yards or feet, schedule recurring measurements from nadir grids, and generate structured inventory reports that provide rigorous accountability for aggregate and mining operations.</p><ul><li>Automated volume calculations in cubic yards and feet</li><li>Schedule recurring tracking for dynamic stockpiles</li><li>Generate rigorous, structured material inventory reports</li><li>Enhances accountability for mining and aggregate sites</li></ul></div>
-      <figure><img src="/img/extra-stockpile-site.jpg" alt="Large aggregate site with numerous stockpiles being measured" data-swap-slot="drone-tab-3" loading="lazy"></figure>
-    </div><div class="panel" role="tabpanel" id="panel-drone-3" aria-labelledby="tab-drone-3" hidden>
-      <div><h3>Vertical Structure Orthos</h3><p>Inspect buildings, retaining walls, and infrastructure with precision using detailed vertical facade orthophotos. This specialized processing workflow transforms oblique imagery into flat, measurable vertical plans, enabling structural engineers to assess conditions safely and thoroughly from the ground.</p><ul><li>Detailed orthophotos of vertical buildings and walls</li><li>Transforms oblique photos into measurable vertical plans</li><li>Enables thorough, safe structural condition assessments</li><li>Perfect for infrastructure and facade inspection teams</li></ul></div>
-      <figure><img src="/img/extra-facade-inspection.jpg" alt="Vertical facade orthophoto used for structural building inspection" data-swap-slot="drone-tab-4" loading="lazy"></figure>
-    </div><div class="panel" role="tabpanel" id="panel-drone-4" aria-labelledby="tab-drone-4" hidden>
-      <div><h3>Turnkey Flight Operations</h3><p>Require professional data collection but lack an in-house flight team? Book our experienced pilot services to execute complex nadir grids, oblique orbits, and vertical facade patterns, ensuring you receive perfectly captured data ready for advanced processing.</p><ul><li>Professional execution of complex drone flight patterns</li><li>Turnkey data collection for grids, orbits, and facades</li><li>Ensures perfectly captured imagery for optimal processing</li><li>Eliminates the need for an in-house aviation department</li></ul></div>
-      <figure><img src="/img/showcase-drone-field.jpg" alt="Professional drone pilot operating equipment in the field" data-swap-slot="drone-tab-5" loading="lazy"></figure>
+    <div>
+      <h3>High-Resolution 2D Mapping &amp; 3D Models</h3>
+      <p>Generate exceptionally clear 2D orthomosaics, digital elevation models, and fully interactive 3D meshes. Provide project managers with an undeniable visual record of site progress. Use dense point clouds and textured meshes to navigate projects virtually, measure structural clearances, and understand spatial relationships without continuous site visits.</p>
+      <ul>
+        <li>Stunningly clear 2D orthomosaic maps and DSM/DTM elevation</li>
+        <li>Interactive 3D meshes and dense point clouds</li>
+        <li>Provides an undeniable visual record of site progress</li>
+        <li>Virtually navigate complex topography and structures</li>
+      </ul>
     </div>
+    <div class="shot-grid">
+      <figure class="shot">
+        <img src="/img/screens/drone-map-mobile.webp" alt="Mobile device showing the drone mode map and access to processing tools" loading="lazy" width="390" style="max-height:640px;object-fit:contain">
+        <figcaption>Drone map and processing access</figcaption>
+      </figure>
+    </div>
+    <figure><img src="/img/hero-aerial-mapping.jpg" alt="High-resolution 2D aerial orthomosaic of a construction site" data-swap-slot="drone-tab-1" loading="lazy"></figure>
+  </div>
+  
+  <div class="panel" role="tabpanel" id="panel-drone-1" aria-labelledby="tab-drone-1" hidden>
+    <div>
+      <h3>Client Portal &amp; Model Viewer</h3>
+      <p>Deliver approved projects to your clients through a secure portal, with white-label branding <span class="badge-testing">In testing</span>. Clients view 2D orthos, 3D point clouds, and meshes directly in the browser, measure distance/area, and compare dates. A unified download cart bundles permitted deliverables (GeoTIFFs, point clouds, meshes) into a single ZIP in the background.</p>
+      <ul>
+        <li>Interactive Model Viewer with measure and date compare tools</li>
+        <li>Clients see only projects released to them after review</li>
+        <li>Download cart builds large ZIP deliverables in the background</li>
+        <li>Quality-control reports and expiring share links for teams</li>
+      </ul>
+    </div>
+    <div class="shot-grid">
+      <figure class="shot">
+        <img src="/img/screens/model-viewer-demo-mobile.png" alt="Model viewer showing synthetic 3D terrain" loading="lazy" width="390" style="max-height:640px;object-fit:contain">
+        <figcaption>Interactive Model Viewer</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="panel-drone-2" aria-labelledby="tab-drone-2" hidden>
+    <div>
+      <h3>Automated Volume Tracking &amp; Facade Inspection</h3>
+      <p>Streamline material management with automated volumetric calculations in cubic yards. Generate structured inventory reports for aggregate sites. For infrastructure, generate detailed vertical facade orthophotos that transform oblique imagery into flat, measurable plans for safe structural assessment.</p>
+      <ul>
+        <li>Automated stockpile volumes and site progress chronology</li>
+        <li>Detailed orthophotos of vertical buildings and retaining walls</li>
+        <li>Enhances accountability for mining and aggregate sites</li>
+        <li>Enables thorough structural condition assessments safely</li>
+      </ul>
+    </div>
+    <figure><img src="/img/extra-stockpile-site.jpg" alt="Large aggregate site with numerous stockpiles being measured" data-swap-slot="drone-tab-3" loading="lazy"></figure>
+  </div>
+
+  <div class="panel" role="tabpanel" id="panel-drone-3" aria-labelledby="tab-drone-3" hidden>
+    <div>
+      <h3>Pilot &amp; A/V Media Portals</h3>
+      <p>Manage jobs, clients, and mission planning in the Pilot Portal. Upload securely, where automatic sorting organizes uploaded photos into folders by file type, category and side <span class="badge-testing">In testing</span>. Browse, edit, and organize raw assets, 360 media, and videos in the browser-based A/V Media Portal studio.</p>
+      <ul>
+        <li>Pilot Portal: manage processing jobs and upload DNG/JPEG to secure cloud</li>
+        <li>A/V Portal: private gallery for 360 media, flythroughs, and recorded video</li>
+        <li>Browser media studio for multi-clip timelines and RAW/DNG recovery</li>
+        <li>Resumable large uploads and duplicate detection <span class="badge-testing">In testing</span></li>
+      </ul>
+    </div>
+    <div class="shot-grid">
+      <figure class="shot">
+        <img src="/img/screens/av-media-portal-mobile.png" alt="A/V Media Portal mobile interface" loading="lazy" width="390" style="max-height:640px;object-fit:contain">
+        <figcaption>A/V Media Portal Mobile View</figcaption>
+      </figure>
+    </div>
+  </div>
 </section>
+
 <section class="block compare" id="interactive">
   <div class="sec-head"><h2>From raw imagery to immersive 3D.</h2><p>Experience the transformation from a standard aerial photograph into a fully interactive, measurable 3D site model.</p></div>
   <div class="cmp">
@@ -236,19 +403,64 @@ footer .foot-links a:hover{color:var(--brand-terra)}
     <input type="range" min="0" max="100" value="50" id="cmp-range" aria-label="Drag to compare Raw Aerial Photography and Interactive 3D Mesh Model">
   </div>
 </section>
+
 <section class="block" id="how">
   <div class="sec-head"><h2>End-to-end aerial processing workflow.</h2></div>
-  <div class="journey-grid"><div class="jstep"><div class="num">01</div><h3>Capture Imagery</h3><p>Fly nadir grids or complex vertical patterns yourself, or easily dispatch our professional Pilot Services team.</p></div><div class="jstep"><div class="num">02</div><h3>Upload to ScoutTract workspace</h3><p>Submit your datasets to our robust architecture, which scales effortlessly to handle massive high-resolution imagery.</p></div><div class="jstep"><div class="num">03</div><h3>Model and Reconcile</h3><p>Generate precise 2D orthos, intricate 3D models, vertical facades, and automated inventory volumes in cubic yards.</p></div><div class="jstep"><div class="num">04</div><h3>Deliver in ScoutTract portal</h3><p>Access dynamic maps, actionable mining reports, and structured inventory schedules directly in your centralized portal.</p></div></div>
+  <div class="journey-grid">
+    <div class="jstep"><div class="num">01</div><h3>Capture Imagery</h3><p>Manage flights and upload datasets securely through the Pilot Portal.</p></div>
+    <div class="jstep"><div class="num">02</div><h3>Process &amp; Reconcile</h3><p>Generate precise 2D orthos, intricate 3D models, vertical facades, and volume calculations via our robust architecture.</p></div>
+    <div class="jstep"><div class="num">03</div><h3>Review &amp; QC</h3><p>Audit processing outputs, review quality-control reports, and approve assets for client release.</p></div>
+    <div class="jstep"><div class="num">04</div><h3>Deliver to Client Portal</h3><p>Clients access interactive maps, viewer tools, and organized download carts via expiring share links.</p></div>
+  </div>
 </section>
+
 <section class="block caps" id="features">
-  <div class="sec-head"><h2>Deliverables that drive commercial decisions.</h2></div>
-  <div class="cap-grid"><div class="cap"><div class="dot" aria-hidden="true">1</div><h3>High-Resolution Orthomosaics</h3><p>Produce incredibly detailed, up-to-date 2D aerial maps that provide clear spatial context for site planning.</p></div><div class="cap"><div class="dot" aria-hidden="true">2</div><h3>Immersive 3D Site Models</h3><p>Generate dense point clouds and textured meshes that allow stakeholders to navigate projects virtually.</p></div><div class="cap"><div class="dot" aria-hidden="true">3</div><h3>Vertical Facade Mapping</h3><p>Create measurable, flat vertical orthophotos specifically designed for safe, detailed structural inspections.</p></div><div class="cap"><div class="dot" aria-hidden="true">4</div><h3>Automated Volumetric Tracking</h3><p>Calculate material piles rapidly in cubic yards or feet to maintain strict control over site inventories.</p></div><div class="cap"><div class="dot" aria-hidden="true">5</div><h3>Structured Inventory Reporting</h3><p>Produce reliable accounting packages that document material movement and reconcile stockpiles systematically.</p></div><div class="cap"><div class="dot" aria-hidden="true">6</div><h3>Scalable Processing Power</h3><p>Rely on an architecture that effortlessly handles routine flights and scales to process massive dataset volumes.</p></div><div class="cap"><div class="dot" aria-hidden="true">7</div><h3>Turnkey Pilot Dispatch</h3><p>Access professional flight crews to capture complex site data without managing an in-house drone program.</p></div></div>
+  <div class="sec-head"><h2>Comprehensive Reports &amp; Deliverables</h2><p>Our processing pipeline supports a vast array of commercial outputs. From basic mapping to advanced structural analysis.</p></div>
+  
+  <div class="cap-grid">
+    <div class="cap">
+      <h3>Live Deliverables</h3>
+      <p>Available now: 2D orthomosaics, DSM/DTM elevation and contours, 3D point clouds, 3D meshes, vertical facade orthos, quality-control reports, stockpile volumes, site progress chronologies, before/after comparisons, and inspection findings with categories.</p>
+    </div>
+    <div class="cap">
+      <h3>Reports In Testing</h3>
+      <p>Undergoing validation: Stockpile Inventory &amp; Tonnage, Subsurface Stratigraphy &amp; Radargram, Utility Locating Overlays, Cut/Fill Volumetric Analysis, Topographic Contour, Line of Sight/Viewshed, Water Pooling &amp; Drainage, Canopy Height, Roof Damage, Pavement Condition, Trail Network Grades, and Highwall Safety Inspections. <span class="badge-testing">In testing</span></p>
+    </div>
+    <div class="cap">
+      <h3>Facade &amp; Structural</h3>
+      <p>Building facade conditions, Structural Defect &amp; Corrosion Audits, Bridge Underside Rebar Exposure, Retaining Wall Deflection, Cell/Radio Tower Asset Inventories, Dam Spillway Crack Detection, Vessel Hull Inspection, Rebar Spacing Pre-Pour, and Concrete Slab Flatness. <span class="badge-testing">In testing</span></p>
+    </div>
+    <div class="cap">
+      <h3>Advanced Viewing &amp; Future Tech</h3>
+      <p>360 walkthrough viewer <span class="badge-testing">In testing</span>. Coming additions: Thermal reports (solar, heat loss, crop stress, etc.) <span class="badge-soon">Coming soon</span>, Mobile 3D Scanning (Scout Scan) <span class="badge-soon">Coming soon</span>, and an extensive catalog of agricultural, event security, and disaster management overlays <span class="badge-soon">Coming soon</span>.</p>
+    </div>
+  </div>
 </section>
-<section class="gallery" aria-label="Drone gallery"><figure><div class="circle-crop"><img src="/img/showcase-3d-inspection.jpg" alt="Drone" data-swap-slot="drone-gallery-1" loading="lazy"></div><figcaption class="crop-label">Drone</figcaption></figure><figure><div class="arch-crop"><img src="/img/hero-aerial-mapping.jpg" alt="Aerial Orthomosaics" data-swap-slot="drone-gallery-2" loading="lazy"></div><figcaption class="crop-label">Aerial Orthomosaics</figcaption></figure><figure><div class="soft-crop"><img src="/img/extra-3d-terrain-model.jpg" alt="3D Site Models" data-swap-slot="drone-gallery-3" loading="lazy"></div><figcaption class="crop-label">3D Site Models</figcaption></figure></section>
+
+<section class="gallery" aria-label="Drone gallery">
+  <figure><div class="circle-crop"><img src="/img/showcase-3d-inspection.jpg" alt="Drone" data-swap-slot="drone-gallery-1" loading="lazy"></div><figcaption class="crop-label">Drone</figcaption></figure>
+  <figure><div class="arch-crop"><img src="/img/hero-aerial-mapping.jpg" alt="Aerial Orthomosaics" data-swap-slot="drone-gallery-2" loading="lazy"></div><figcaption class="crop-label">Aerial Orthomosaics</figcaption></figure>
+  <figure><div class="soft-crop"><img src="/img/extra-3d-terrain-model.jpg" alt="3D Site Models" data-swap-slot="drone-gallery-3" loading="lazy"></div><figcaption class="crop-label">3D Site Models</figcaption></figure>
+</section>
+
 <section class="block" id="related" style="background:var(--brand-cream)">
-  <div class="sec-head"><h2>Explore related modes</h2></div>
-  <div class="mode-grid"><a class="mode-card" href="/modes/gpr/"><div class="ph"><img src="/img/mode-gpr-scan.jpg" alt="Technician operating a Ground Penetrating Radar scanner on a job site" data-swap-slot="card-gpr" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>GPR</h3><p>Process subsurface radar data to map utilities, rebar, and voids cleanly. Combine depth slices with surface orthos…</p><span class="go">Explore GPR &rarr;</span></div></a><a class="mode-card" href="/modes/survey/"><div class="ph"><img src="/img/mode-survey-crew.jpg" alt="Survey crew performing layout tasks on a commercial construction site" data-swap-slot="card-survey" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Survey</h3><p>Keep field crews moving with reliable stakeout workflows, clear mobile readouts, and structured export pipelines…</p><span class="go">Explore Survey &rarr;</span></div></a><a class="mode-card" href="/modes/land/"><div class="ph"><img src="/img/showcase-drone-field.jpg" alt="Professional reviewing parcel overlays on a tablet in the field" data-swap-slot="card-land" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Land</h3><p>See every boundary, access route, and vital property detail in one phone-first workspace. Combine robust field…</p><span class="go">Explore Land &rarr;</span></div></a></div>
+  <div class="sec-head"><h2>Explore related modes &amp; services</h2></div>
+  <div class="mode-grid">
+    <a class="mode-card" href="/modes/client-portal/">
+      <div class="ph"><img src="/img/showcase-outdoor-field.jpg" alt="Client Portal overview" data-swap-slot="card-client-portal" loading="lazy"></div>
+      <div class="bd"><div class="k">Portal</div><h3>Client Portal</h3><p>Deliver approved models, customized reports, and structured downloads to your clients seamlessly…</p><span class="go">Explore Client Portal &rarr;</span></div>
+    </a>
+    <a class="mode-card" href="/reports/">
+      <div class="ph"><img src="/img/extra-facade-inspection.jpg" alt="Reports and analytical outputs" data-swap-slot="card-reports" loading="lazy"></div>
+      <div class="bd"><div class="k">Capabilities</div><h3>Analysis &amp; Reports</h3><p>Browse our full catalog of structural, topographic, and asset inventory reporting tools…</p><span class="go">View Reports &rarr;</span></div>
+    </a>
+    <a class="mode-card" href="/corporate/">
+      <div class="ph"><img src="/img/showcase-drone-field.jpg" alt="Corporate licensing" data-swap-slot="card-corporate" loading="lazy"></div>
+      <div class="bd"><div class="k">Business</div><h3>Corporate Engine</h3><p>Available by arrangement: License ScoutTract for internal company use. Includes organization roles and private cloud storage of company data. White-label tools <span class="badge-testing">In testing</span>…</p><span class="go">Explore Corporate &rarr;</span></div>
+    </a>
+  </div>
 </section>
+
 <section class="closing-cta">
   <h2>Ready to map your site from above?</h2>
   <p>Unlock powerful aerial processing, 3D modeling, and automated inventory tracking to elevate your project oversight.</p>
@@ -257,13 +469,33 @@ footer .foot-links a:hover{color:var(--brand-terra)}
     <a href="https://scouttract.com/request-access" class="btn btn-outline">Request Access</a>
     <a href="https://scouttract.com/login" class="btn btn-outline">Sign In</a>
   </div>
+  <p style="margin-top:2rem; font-size:0.85rem; color:#666;">Deliverables are not survey-grade unless stamped by a licensed surveyor.</p>
 </section>
 </main>
 <footer>
-    <nav class="foot-links" aria-label="Footer"><a href="/">Home</a><a href="/modes/">All Modes</a><a href="/modes/scout/">Scout</a><a href="/modes/survey/">Survey</a><a href="/modes/land/">Land</a><a href="/modes/drone/">Drone</a><a href="/modes/gpr/">GPR</a><a href="/modes/hunt-fish/">Hunt &amp; Fish</a><a href="/modes/trek/">Trek</a><a href="/modes/tread/">Tread</a><a href="/modes/rescue/">Rescue</a><a href="/modes/games/">Games</a></nav>
-    <p class="disclaimer">Deliverables are not survey-grade unless stamped by a licensed surveyor.<br>
-    &copy; <span id="yr"></span> Scout Mapping Services, LLC. All rights reserved.</p>
-</footer>
+        <nav class="foot-links" aria-label="Footer">
+            <a href="/">Home</a>
+            <a href="/modes/">All Modes</a>
+            <a href="/modes/drone/">Drone</a>
+            <a href="/modes/games/">Games</a>
+            <a href="/modes/geocaching/">Geocaching</a>
+            <a href="/modes/gpr/">GPR</a>
+            <a href="/modes/hunt-fish/">Hunt &amp; Fish</a>
+            <a href="/modes/land/">Land</a>
+            <a href="/modes/rescue/">Rescue</a>
+            <a href="/modes/scout/">Scout</a>
+            <a href="/modes/survey/">Survey</a>
+            <a href="/modes/tread/">Tread</a>
+            <a href="/modes/trek/">Trek</a>
+            <a href="/modes/client-portal/">Client Portal</a>
+            <a href="/modes/pilot-portal/">Pilot Portal</a>
+            <a href="/modes/av-portal/">A/V Portal</a>
+            <a href="/reports/">Reports</a>
+            <a href="/corporate/">Corporate</a>
+        </nav>
+        <p class="disclaimer">Deliverables are not survey-grade unless stamped by a licensed surveyor.<br>
+        © <span id="yr"></span> Scout Mapping Services, LLC. All rights reserved.</p>
+    </footer>
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear() || 2026;
 (function () {

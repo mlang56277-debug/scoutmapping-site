@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org%2F2000%2Fsvg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23C85A32%27/%3E%3Ctext x=%2716%27 y=%2722%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Georgia%27 font-weight=%27bold%27 font-size=%2718%27%3ES%3C/text%3E%3C/svg%3E">
-<title>GPR Application | Subsurface Radar Processing | Scout Mapping Services</title>
-<meta name="description" content="Reveal what lies beneath with georeferenced Ground Penetrating Radar processing, anomaly mapping, and utility detection for engineers and locators.">
+<title>Commercial Subsurface GPR Processing | Scout Mapping</title>
+<meta name="description" content="Process subsurface radar data to map utilities, rebar, and voids cleanly. Combine depth slices with surface orthos and survey overlays for comprehensive CAD and GIS exports.">
 <style>
 :root{--brand-dark:#1A1A1A;--brand-cream:#FAF9F6;--brand-terra:#C85A32;--sand:#F3EFE8;--muted:#555;--serif:Georgia,"Times New Roman",Times,serif;--sans:system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -171,26 +171,130 @@ footer .foot-links a:hover{color:var(--brand-terra)}
 @media (max-width:480px){header.nav{padding:.75rem 3.5%;gap:.4rem}.nav-logo{font-size:.98rem;white-space:normal}header.nav .btn,.modes-menu>summary{padding:.46rem .62rem;font-size:.8rem}.nav-right{gap:.32rem}
  .modes-panel{position:fixed;left:.75rem;right:.75rem;top:calc(var(--mobile-header-h,64px) + .4rem);width:auto;max-height:calc(100vh - var(--mobile-header-h,64px) - 1.2rem)}}
 @media (max-width:350px){.nav-logo{font-size:.9rem}header.nav .btn,.modes-menu>summary{padding:.42rem .5rem;font-size:.76rem}}
+</style><style>
+/* Status Badges */
+.badge-testing {
+    display: inline-block;
+    background: #555;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 12px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    font-family: var(--sans);
+}
+.badge-soon {
+    display: inline-block;
+    background: var(--brand-terra);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 12px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    font-family: var(--sans);
+}
+
+/* Screenshot Figures & Galleries */
+.shot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+.shot {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+.shot img {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 1px solid #ece7de;
+    object-fit: cover;
+}
+.shot figcaption {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.75rem;
+    font-style: italic;
+    font-family: var(--serif);
+}
+@media (max-width: 600px) {
+    .shot-grid {
+        grid-template-columns: 1fr;
+    }
+}
 </style>
+<style id="screenshot-display-fix">.panel figure.shot{height:auto;max-height:none;border-radius:12px;overflow:visible;padding:0;order:0}.panel figure.shot img{width:100%;height:auto;max-height:640px;object-fit:contain;object-position:center}</style>
 </head>
 <body>
 <header class="nav">
-    <a href="/" class="nav-logo">Scout Mapping &amp; ScoutTract</a>
-    <div class="nav-right">
-        <details class="modes-menu">
-            <summary aria-label="Modes menu">Modes</summary>
-            <div class="modes-panel">
-                <div class="top-links"><a href="/">Home</a><a href="/modes/">All Modes &amp; Services</a></div>
-                <div class="grp">Modes</div>
-                <div class="cols"><div class="col"><a href="/modes/scout/">Scout</a><a href="/modes/survey/">Survey</a><a href="/modes/land/">Land</a><a href="/modes/drone/">Drone</a><a href="/modes/gpr/" aria-current="page">GPR</a></div><div class="col"><a href="/modes/hunt-fish/">Hunt &amp; Fish</a><a href="/modes/trek/">Trek</a><a href="/modes/tread/">Tread</a><a href="/modes/rescue/">Rescue</a><a href="/modes/games/">Games</a></div></div>
-                <div class="grp">Services</div>
-                <div class="cols"><div class="col"><a href="/modes/drone-processing/">Drone Processing &amp; 3D Models</a><a href="/modes/gpr-processing/">GPR Subsurface Processing</a><a href="/modes/stockpile-mining/">Stockpiles &amp; Mining</a></div><div class="col"><a href="/modes/pilot-services/">Pilot Services</a><a href="/modes/photo-video/">Photo, Video &amp; Audio Studio</a><a href="/modes/consulting/">Consulting</a></div></div>
-            </div>
-        </details>
-        <a href="https://scouttract.com/login" class="btn btn-outline">Sign In</a>
-        <a href="https://scouttract.com/request-access" class="btn btn-fill nav-req">Request Access</a>
-    </div>
-</header>
+        <a href="/" class="nav-logo">Scout Mapping &amp; ScoutTract</a>
+        <div class="nav-right">
+            <details class="modes-menu">
+                <summary aria-label="Modes menu">Modes</summary>
+                <div class="modes-panel">
+                    <div class="top-links"><a href="/">Home</a><a href="/modes/">All Modes &amp; Services</a></div>
+                    <div class="grp">Modes</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/drone/">Drone</a>
+                            <a href="/modes/games/">Games</a>
+                            <a href="/modes/geocaching/">Geocaching <span class="badge-testing">In testing</span></a>
+                            <a href="/modes/gpr/">GPR</a>
+                            <a href="/modes/hunt-fish/">Hunt &amp; Fish</a>
+                            <a href="/modes/land/">Land</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/rescue/">Rescue</a>
+                            <a href="/modes/scout/">Scout</a>
+                            <a href="/modes/survey/">Survey</a>
+                            <a href="/modes/tread/">Tread</a>
+                            <a href="/modes/trek/">Trek</a>
+                        </div>
+                    </div>
+                    <div class="grp">Portals</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/av-portal/">A/V Media Portal</a>
+                            <a href="/modes/client-portal/">Client Portal</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/pilot-portal/">Pilot Portal</a>
+                        </div>
+                    </div>
+                    <div class="grp">Services &amp; Corporate</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/consulting/">Consulting</a>
+                            <a href="/corporate/">Corporate Licensing</a>
+                            <a href="/modes/drone-processing/">Drone Processing</a>
+                            <a href="/modes/gpr-processing/">GPR Subsurface</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/pilot-services/">Pilot Services</a>
+                            <a href="/reports/">Reports &amp; Analysis</a>
+                            <a href="/modes/stockpile-mining/">Stockpiles &amp; Mining</a>
+                        </div>
+                    </div>
+                </div>
+            </details>
+            <a href="https://scouttract.com/login" class="btn btn-outline">Sign In</a>
+            <a href="https://scouttract.com/request-access" class="btn btn-fill nav-req">Request Access</a>
+        </div>
+    </header>
+
 <main>
 <section class="hero-split">
   <div class="hero-left">
@@ -200,67 +304,205 @@ footer .foot-links a:hover{color:var(--brand-terra)}
     <p class="editorial-sub">Process subsurface radar data to map utilities, rebar, and voids cleanly. Combine depth slices with surface orthos and survey overlays to deliver comprehensive, georeferenced CAD and GIS exports.</p>
     <ul class="chips" aria-label="Who it's for"><li>Utility locators</li><li>Concrete/structural inspectors</li><li>Geotechnical engineers</li><li>Contractors</li></ul>
     <div class="hero-actions">
-      <a href="https://scouttract.com/request-access" class="btn btn-fill">Request Access</a>
+      <a href="/corporate/" class="btn btn-fill">Corporate Licensing</a>
       <a href="#capabilities" class="btn btn-outline">Explore Features</a>
     </div>
   </div>
   <div class="hero-right"><img src="/img/mode-gpr-scan.jpg" alt="Technician operating a Ground Penetrating Radar scanner on a job site" data-swap-slot="gpr-hero" fetchpriority="high"></div>
 </section>
+
 <section class="block explorer" id="capabilities">
-  <div class="sec-head"><h2>Clear answers from complex subsurface data.</h2><p>Transform raw radar signals into interpretable anomaly maps. By applying advanced signal processing and tying subsurface targets to real-world coordinates, we deliver CAD-ready insights that prevent costly strikes and structural failures.</p></div>
-  <div class="tabs" role="tablist" aria-label="GPR capabilities"><button class="tab" role="tab" data-tabs id="tab-gpr-0" aria-controls="panel-gpr-0" aria-selected="true" tabindex="0">Subsurface Processing</button><button class="tab" role="tab" data-tabs id="tab-gpr-1" aria-controls="panel-gpr-1" aria-selected="false" tabindex="-1">Utility Mapping</button><button class="tab" role="tab" data-tabs id="tab-gpr-2" aria-controls="panel-gpr-2" aria-selected="false" tabindex="-1">Void Detection</button><button class="tab" role="tab" data-tabs id="tab-gpr-3" aria-controls="panel-gpr-3" aria-selected="false" tabindex="-1">CAD/GIS Overlays</button><button class="tab" role="tab" data-tabs id="tab-gpr-4" aria-controls="panel-gpr-4" aria-selected="false" tabindex="-1">Expert Consultation</button></div>
+  <div class="sec-head">
+    <h2>Clear answers from complex subsurface data.</h2>
+    <p>Transform raw radar signals into interpretable anomaly maps. By applying advanced signal processing and tying subsurface targets to real-world coordinates, we deliver CAD-ready insights that prevent costly strikes and structural failures.</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="GPR capabilities">
+    <button class="tab" role="tab" data-tabs id="tab-gpr-0" aria-controls="panel-gpr-0" aria-selected="true" tabindex="0">Subsurface Processing</button>
+    <button class="tab" role="tab" data-tabs id="tab-gpr-1" aria-controls="panel-gpr-1" aria-selected="false" tabindex="-1">Utility & Stratigraphy</button>
+    <button class="tab" role="tab" data-tabs id="tab-gpr-2" aria-controls="panel-gpr-2" aria-selected="false" tabindex="-1">Client Portal</button>
+    <button class="tab" role="tab" data-tabs id="tab-gpr-3" aria-controls="panel-gpr-3" aria-selected="false" tabindex="-1">CAD/GIS Overlays</button>
+    <button class="tab" role="tab" data-tabs id="tab-gpr-4" aria-controls="panel-gpr-4" aria-selected="false" tabindex="-1">Enterprise Tools</button>
+  </div>
+  
   <div class="panel" role="tabpanel" id="panel-gpr-0" aria-labelledby="tab-gpr-0">
-      <div><h3>Refine Radar Signals</h3><p>Turn complex, noisy radar data into crisp, interpretable radargrams. Advanced processing techniques like filtering, migration, and precise time-to-depth conversion clarify the data, allowing engineers to confidently identify critical subsurface features and structural boundaries.</p><ul><li>Advanced filtering and signal migration techniques</li><li>Precise time-to-depth conversions for accurate location</li><li>Transforms noisy data into crisp, readable radargrams</li><li>Provides confidence in subsurface structural interpretations</li></ul></div>
+      <div>
+        <h3>Refine Radar Signals</h3>
+        <p>Turn complex, noisy radar data into crisp, interpretable radargrams. Advanced processing techniques clarify the data, allowing engineers to confidently identify critical subsurface features and structural boundaries.</p>
+        <ul>
+          <li>Advanced filtering and signal migration techniques</li>
+          <li>Precise time-to-depth conversions for accurate location</li>
+          <li>Transforms noisy data into crisp, readable radargrams</li>
+          <li>Provides confidence in subsurface structural interpretations</li>
+        </ul>
+      </div>
       <figure><img src="/img/mode-gpr-scan.jpg" alt="GPR technician analyzing radargram signals on a field display" data-swap-slot="gpr-tab-1" loading="lazy"></figure>
-    </div><div class="panel" role="tabpanel" id="panel-gpr-1" aria-labelledby="tab-gpr-1" hidden>
-      <div><h3>Identify Buried Targets</h3><p>Safeguard your excavation and construction projects by accurately mapping buried conduits and anomalies. Identifying hidden utilities and structural rebar grids before breaking ground significantly reduces the risk of costly strikes and dangerous accidents.</p><ul><li>Accurately locate buried conduits and utility lines</li><li>Map intricate structural rebar grids within concrete</li><li>Identify potentially hazardous subsurface anomalies</li><li>Drastically reduce the risk of excavation strikes</li></ul></div>
+  </div>
+  
+  <div class="panel" role="tabpanel" id="panel-gpr-1" aria-labelledby="tab-gpr-1" hidden>
+      <div>
+        <h3>Identify Buried Targets <span class="badge-testing">In testing</span></h3>
+        <p>Safeguard your excavation projects by mapping buried conduits. We are actively validating Subsurface Stratigraphy & Radargram reports and Subsurface GPR / Utility Locating Overlays to reduce the risk of costly strikes.</p>
+        <ul>
+          <li>Accurately locate buried conduits and utility lines</li>
+          <li>Map intricate structural rebar grids within concrete</li>
+          <li>Identify potentially hazardous subsurface anomalies</li>
+          <li>View integrated quality-control reports <a href="/reports/">(See Reports)</a></li>
+        </ul>
+      </div>
       <figure><img src="/img/showcase-3d-inspection.jpg" alt="3D visualization showing mapped utility lines beneath a site" data-swap-slot="gpr-tab-2" loading="lazy"></figure>
-    </div><div class="panel" role="tabpanel" id="panel-gpr-2" aria-labelledby="tab-gpr-2" hidden>
-      <div><h3>Locate Structural Voids</h3><p>Detect hidden deterioration before it causes catastrophic failure. Our processing helps geotechnical engineers pinpoint subsurface voids beneath critical slabs and roadways, providing the crucial intelligence needed to authorize targeted repairs and ensure long-term stability.</p><ul><li>Pinpoint hidden subsurface voids and deterioration</li><li>Evaluate the integrity of concrete slabs and roadways</li><li>Provide crucial intelligence for targeted structural repairs</li><li>Ensure the long-term stability of vital infrastructure</li></ul></div>
+  </div>
+  
+  <div class="panel" role="tabpanel" id="panel-gpr-2" aria-labelledby="tab-gpr-2" hidden>
+      <div>
+        <h3>Seamless Deliverables Delivery</h3>
+        <p>Deliver finalized project data directly to your customers through the secure <a href="/modes/client-portal/">Client Portal</a>. Clients see only approved projects, complete with a Model Viewer for 2D Orthos and 3D overlays.</p>
+        <ul>
+          <li>Clients view 2D/3D deliverables directly in the browser</li>
+          <li>Measure distances and compare dates in the Model Viewer</li>
+          <li>Automated background ZIP generation for large download carts</li>
+          <li>Generate expiring share links for external stakeholders</li>
+        </ul>
+      </div>
       <figure><img src="/img/extra-facade-inspection.jpg" alt="Inspection imagery indicating structural anomalies and void locations" data-swap-slot="gpr-tab-3" loading="lazy"></figure>
-    </div><div class="panel" role="tabpanel" id="panel-gpr-3" aria-labelledby="tab-gpr-3" hidden>
-      <div><h3>Georeferenced Deliverables</h3><p>Align your subsurface findings perfectly with the real world. By tying radar anomalies to exact site coordinates and aerial orthomosaics, we deliver structured layers that import cleanly into your existing CAD and GIS workflows.</p><ul><li>Tie subsurface anomalies directly to site coordinates</li><li>Align findings perfectly with surface aerial orthomosaics</li><li>Deliver structured layers for immediate CAD integration</li><li>Ensure seamless compatibility with standard GIS software</li></ul></div>
+  </div>
+  
+  <div class="panel" role="tabpanel" id="panel-gpr-3" aria-labelledby="tab-gpr-3" hidden>
+      <div>
+        <h3>Georeferenced Deliverables</h3>
+        <p>Align your subsurface findings perfectly with the real world. By tying radar anomalies to exact site coordinates and aerial orthomosaics, we deliver structured layers that import cleanly into your existing workflows. <em>Deliverables are not survey-grade unless stamped by a licensed surveyor.</em></p>
+        <ul>
+          <li>Tie subsurface anomalies directly to site coordinates</li>
+          <li>Align findings perfectly with surface aerial orthomosaics</li>
+          <li>Deliver structured layers for immediate CAD integration</li>
+          <li>Ensure seamless compatibility with standard GIS software</li>
+        </ul>
+      </div>
       <figure><img src="/img/hero-aerial-mapping.jpg" alt="Aerial map combined with georeferenced subsurface utility overlays" data-swap-slot="gpr-tab-4" loading="lazy"></figure>
-    </div><div class="panel" role="tabpanel" id="panel-gpr-4" aria-labelledby="tab-gpr-4" hidden>
-      <div><h3>Workflow Advisory</h3><p>Maximize the value of your GPR equipment by consulting with our workflow experts. We assist in designing effective custom survey grids and integrating multi-sensor subsurface data, ensuring your field collection strategy yields the best possible processing results.</p><ul><li>Expert advisory for optimal custom survey grid design</li><li>Guidance on effective multi-sensor data integration</li><li>Strategies to maximize the quality of field collection</li><li>Ensures your field efforts yield superior processed results</li></ul></div>
+  </div>
+  
+  <div class="panel" role="tabpanel" id="panel-gpr-4" aria-labelledby="tab-gpr-4" hidden>
+      <div>
+        <h3>Corporate Operations Hub</h3>
+        <p>Scale your GPR and inspection business with our enterprise engine. Available by arrangement, <a href="/corporate/">company module controls</a> allow you to license ScoutTract for internal use, managing teams, pilots, and company data storage.</p>
+        <ul>
+          <li>Organization accounts with customized team roles</li>
+          <li>Secure malware-scanned upload via the <a href="/modes/pilot-portal/">Pilot Portal</a></li>
+          <li>Branded client experience & white-label portfolio <span class="badge-testing">In testing</span></li>
+          <li>Full audit history and per-user access keys</li>
+        </ul>
+      </div>
       <figure><img src="/img/mode-survey-crew.jpg" alt="Professionals consulting on site survey grid design and strategy" data-swap-slot="gpr-tab-5" loading="lazy"></figure>
-    </div>
+  </div>
 </section>
+
+<section class="block" id="field-exploration">
+  <div class="sec-head">
+    <h2>Field Exploration & Mapping</h2>
+    <p>ScoutTract provides dedicated tools for initial site evaluation before bringing in scanning equipment.</p>
+  </div>
+  <div class="shot-grid">
+    <figure class="shot">
+      <img src="/img/screens/exploration-map-mobile.webp" alt="Exploration mode map with capture and drawing tools" loading="lazy" width="390" style="max-height:640px;object-fit:contain">
+      <figcaption>Exploration mode map with capture and drawing tools</figcaption>
+    </figure>
+  </div>
+</section>
+
 <section class="block steps-int" id="interactive">
-  <div class="sec-head"><h2>From field collection to actionable CAD.</h2><p>Follow a structured workflow that transforms raw field scans into clear, georeferenced anomaly maps.</p></div>
+  <div class="sec-head">
+    <h2>From field collection to actionable CAD.</h2>
+    <p>Follow a structured workflow that transforms raw field scans into clear, georeferenced anomaly maps within our secure portal.</p>
+  </div>
   <div class="sw">
-    <div class="sw-list" role="tablist" aria-label="From field collection to actionable CAD."><button class="sw-btn" role="tab" aria-selected="true" data-img="/img/mode-gpr-scan.jpg" data-alt="Collect Field Scans"><span class="n">01</span><span><strong>Collect Field Scans</strong><span class="t">Capture 2D profiles or dense 3D subsurface grids directly on the job site.</span></span></button><button class="sw-btn" role="tab" aria-selected="false" data-img="/img/showcase-3d-inspection.jpg" data-alt="Process and Interpret"><span class="n">02</span><span><strong>Process and Interpret</strong><span class="t">Run robust signal processing and anomaly picking across our scalable processing architecture.</span></span></button><button class="sw-btn" role="tab" aria-selected="false" data-img="/img/hero-aerial-mapping.jpg" data-alt="Georeference Data"><span class="n">03</span><span><strong>Georeference Data</strong><span class="t">Tie vital subsurface targets and anomalies precisely to surface orthomosaics and survey control.</span></span></button><button class="sw-btn" role="tab" aria-selected="false" data-img="/img/showcase-outdoor-field.jpg" data-alt="Publish and Deliver"><span class="n">04</span><span><strong>Publish and Deliver</strong><span class="t">Access finalized depth slices, anomaly maps, and ready-to-use CAD/GIS layers in the ScoutTract portal.</span></span></button></div>
+    <div class="sw-list" role="tablist" aria-label="From field collection to actionable CAD.">
+      <button class="sw-btn" role="tab" aria-selected="true" data-img="/img/mode-gpr-scan.jpg" data-alt="Collect Field Scans">
+        <span class="n">01</span><span><strong>Collect Field Scans</strong><span class="t">Capture 2D profiles or dense 3D subsurface grids on the job site. Manage uploads securely via the Pilot Portal.</span></span>
+      </button>
+      <button class="sw-btn" role="tab" aria-selected="false" data-img="/img/showcase-3d-inspection.jpg" data-alt="Process and Interpret">
+        <span class="n">02</span><span><strong>Process and Interpret</strong><span class="t">Run robust signal processing and anomaly picking across our scalable processing architecture.</span></span>
+      </button>
+      <button class="sw-btn" role="tab" aria-selected="false" data-img="/img/hero-aerial-mapping.jpg" data-alt="Georeference Data">
+        <span class="n">03</span><span><strong>Georeference Data</strong><span class="t">Tie vital subsurface targets securely to surface orthomosaics and survey control.</span></span>
+      </button>
+      <button class="sw-btn" role="tab" aria-selected="false" data-img="/img/showcase-outdoor-field.jpg" data-alt="Publish and Deliver">
+        <span class="n">04</span><span><strong>Publish and Deliver</strong><span class="t">Provide finalized depth slices, anomaly maps, and quality-control reports to clients via the secure Client Portal.</span></span>
+      </button>
+    </div>
     <div class="sw-fig"><img id="sw-img" src="/img/mode-gpr-scan.jpg" alt="Collect Field Scans" data-swap-slot="gpr-steps" loading="lazy"></div>
   </div>
 </section>
-<section class="block" id="how">
-  <div class="sec-head"><h2>Process your subsurface data effectively.</h2></div>
-  <div class="journey-grid"><div class="jstep"><div class="num">01</div><h3>Field Data Collection</h3><p>Capture comprehensive 2D profiles or dense 3D subsurface grids with your GPR equipment on site.</p></div><div class="jstep"><div class="num">02</div><h3>Signal Processing</h3><p>Run advanced filtering and anomaly picking through our robust, highly scalable processing architecture.</p></div><div class="jstep"><div class="num">03</div><h3>Georeferencing Data</h3><p>Accurately tie all subsurface interpretations and anomalies to surface orthomosaics and existing survey control.</p></div><div class="jstep"><div class="num">04</div><h3>ScoutTract portal Delivery</h3><p>Publish clean depth slices, anomaly maps, and structured CAD/GIS layers ready for field crews and engineers.</p></div></div>
-</section>
+
 <section class="block caps" id="features">
   <div class="sec-head"><h2>Deliverables that protect your projects.</h2></div>
-  <div class="cap-grid"><div class="cap"><div class="dot" aria-hidden="true">1</div><h3>Crisp Radargram Generation</h3><p>Apply advanced signal migration and filtering to transform noisy field data into highly readable visual profiles.</p></div><div class="cap"><div class="dot" aria-hidden="true">2</div><h3>Buried Utility Mapping</h3><p>Accurately identify hidden conduits and lines to dramatically reduce the risk of dangerous excavation strikes.</p></div><div class="cap"><div class="dot" aria-hidden="true">3</div><h3>Structural Rebar Detection</h3><p>Map intricate reinforcing grids within concrete to ensure safe coring, cutting, and structural evaluations.</p></div><div class="cap"><div class="dot" aria-hidden="true">4</div><h3>Subsurface Void Location</h3><p>Pinpoint hidden deterioration beneath slabs and roadways to authorize timely, targeted geotechnical repairs.</p></div><div class="cap"><div class="dot" aria-hidden="true">5</div><h3>Precise Depth Conversion</h3><p>Translate radar wave travel times into highly accurate depth measurements for confident excavation planning.</p></div><div class="cap"><div class="dot" aria-hidden="true">6</div><h3>Georeferenced CAD Exports</h3><p>Deliver structured subsurface layers that align perfectly with real-world site coordinates and existing engineering drawings.</p></div><div class="cap"><div class="dot" aria-hidden="true">7</div><h3>Scalable 3D Grid Processing</h3><p>Effortlessly handle massive, dense 3D subsurface grid volumes through our robust processing architecture.</p></div><div class="cap"><div class="dot" aria-hidden="true">8</div><h3>Survey Grid Design Advisory</h3><p>Leverage our consulting expertise to optimize your field collection strategies and multi-sensor integration efforts.</p></div></div>
+  <div class="cap-grid">
+    <div class="cap"><div class="dot" aria-hidden="true">1</div><h3>Crisp Radargram Generation</h3><p>Apply advanced signal migration and filtering to transform noisy field data into highly readable visual profiles.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">2</div><h3>Buried Utility Mapping</h3><p>Accurately identify hidden conduits and lines to dramatically reduce the risk of dangerous excavation strikes.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">3</div><h3>Structural Rebar Detection</h3><p>Map intricate reinforcing grids within concrete to ensure safe coring, cutting, and structural evaluations.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">4</div><h3>Subsurface Void Location</h3><p>Pinpoint hidden deterioration beneath slabs and roadways to authorize timely, targeted geotechnical repairs.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">5</div><h3>Precise Depth Conversion</h3><p>Translate radar wave travel times into highly accurate depth measurements for confident excavation planning.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">6</div><h3>Model Viewer Delivery</h3><p>Clients review 2D/3D outputs, including distance/area measurements, prior to downloading through the consolidated cart.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">7</div><h3>Scalable 3D Grid Processing</h3><p>Effortlessly handle massive, dense 3D subsurface grid volumes through our robust processing architecture.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">8</div><h3>Corporate Control</h3><p>Assign team roles, generate secure expiring share links, and maintain white-label client portfolios <span class="badge-testing">In testing</span>.</p></div>
+  </div>
 </section>
-<section class="gallery" aria-label="GPR gallery"><figure><div class="circle-crop"><img src="/img/mode-gpr-scan.jpg" alt="GPR" data-swap-slot="gpr-gallery-1" loading="lazy"></div><figcaption class="crop-label">GPR</figcaption></figure><figure><div class="arch-crop"><img src="/img/showcase-3d-inspection.jpg" alt="Utility Mapping" data-swap-slot="gpr-gallery-2" loading="lazy"></div><figcaption class="crop-label">Utility Mapping</figcaption></figure><figure><div class="soft-crop"><img src="/img/extra-facade-inspection.jpg" alt="Void Detection" data-swap-slot="gpr-gallery-3" loading="lazy"></div><figcaption class="crop-label">Void Detection</figcaption></figure></section>
+
+<section class="gallery" aria-label="GPR gallery">
+  <figure><div class="circle-crop"><img src="/img/mode-gpr-scan.jpg" alt="GPR" data-swap-slot="gpr-gallery-1" loading="lazy"></div><figcaption class="crop-label">GPR</figcaption></figure>
+  <figure><div class="arch-crop"><img src="/img/showcase-3d-inspection.jpg" alt="Utility Mapping" data-swap-slot="gpr-gallery-2" loading="lazy"></div><figcaption class="crop-label">Utility Mapping</figcaption></figure>
+  <figure><div class="soft-crop"><img src="/img/extra-facade-inspection.jpg" alt="Void Detection" data-swap-slot="gpr-gallery-3" loading="lazy"></div><figcaption class="crop-label">Void Detection</figcaption></figure>
+</section>
+
 <section class="block" id="related" style="background:var(--brand-cream)">
   <div class="sec-head"><h2>Explore related modes</h2></div>
-  <div class="mode-grid"><a class="mode-card" href="/modes/drone/"><div class="ph"><img src="/img/showcase-3d-inspection.jpg" alt="Interactive 3D model of an industrial facility viewed on a tablet" data-swap-slot="card-drone" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Drone</h3><p>Generate stunning orthomosaics, comprehensive 3D models, and automated stockpile volumes. Effortlessly scale from…</p><span class="go">Explore Drone &rarr;</span></div></a><a class="mode-card" href="/modes/survey/"><div class="ph"><img src="/img/mode-survey-crew.jpg" alt="Survey crew performing layout tasks on a commercial construction site" data-swap-slot="card-survey" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Survey</h3><p>Keep field crews moving with reliable stakeout workflows, clear mobile readouts, and structured export pipelines…</p><span class="go">Explore Survey &rarr;</span></div></a><a class="mode-card" href="/modes/land/"><div class="ph"><img src="/img/showcase-drone-field.jpg" alt="Professional reviewing parcel overlays on a tablet in the field" data-swap-slot="card-land" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Land</h3><p>See every boundary, access route, and vital property detail in one phone-first workspace. Combine robust field…</p><span class="go">Explore Land &rarr;</span></div></a></div>
+  <div class="mode-grid">
+    <a class="mode-card" href="/modes/drone/">
+      <div class="ph"><img src="/img/showcase-3d-inspection.jpg" alt="Interactive 3D model of an industrial facility viewed on a tablet" data-swap-slot="card-drone" loading="lazy"></div>
+      <div class="bd"><div class="k">Mode</div><h3>Drone</h3><p>Generate stunning orthomosaics, comprehensive 3D models, and automated stockpile volumes. Effortlessly scale from…</p><span class="go">Explore Drone &rarr;</span></div>
+    </a>
+    <a class="mode-card" href="/modes/client-portal/">
+      <div class="ph"><img src="/img/screens/model-viewer-demo-mobile.png" alt="Model viewer on mobile" data-swap-slot="card-client" loading="lazy" width="390" style="max-height:240px;object-fit:cover;object-position:top"></div>
+      <div class="bd"><div class="k">Portal</div><h3>Client Portal</h3><p>Deliver 2D and 3D files to clients securely. Features a built-in Model Viewer, large zip cart downloads, and project quality-control reports…</p><span class="go">Explore Client Portal &rarr;</span></div>
+    </a>
+    <a class="mode-card" href="/modes/survey/">
+      <div class="ph"><img src="/img/mode-survey-crew.jpg" alt="Survey crew performing layout tasks on a commercial construction site" data-swap-slot="card-survey" loading="lazy"></div>
+      <div class="bd"><div class="k">Mode</div><h3>Survey</h3><p>Keep field crews moving with reliable stakeout workflows, clear mobile readouts, and structured export pipelines…</p><span class="go">Explore Survey &rarr;</span></div>
+    </a>
+  </div>
 </section>
+
 <section class="closing-cta">
   <h2>Ready to map the unseen?</h2>
   <p>Process your GPR data to reveal critical subsurface utilities, voids, and structural anomalies safely and clearly.</p>
   <div class="cta-row">
-    <a href="https://scouttract.com/request-access" class="btn btn-fill">Book a Flight</a>
-    <a href="https://scouttract.com/request-access" class="btn btn-outline">Request Access</a>
-    <a href="https://scouttract.com/login" class="btn btn-outline">Sign In</a>
+    <a href="/corporate/" class="btn btn-fill">Corporate Licensing</a>
+    <a href="/reports/" class="btn btn-outline">View Reports</a>
   </div>
 </section>
 </main>
 <footer>
-    <nav class="foot-links" aria-label="Footer"><a href="/">Home</a><a href="/modes/">All Modes</a><a href="/modes/scout/">Scout</a><a href="/modes/survey/">Survey</a><a href="/modes/land/">Land</a><a href="/modes/drone/">Drone</a><a href="/modes/gpr/">GPR</a><a href="/modes/hunt-fish/">Hunt &amp; Fish</a><a href="/modes/trek/">Trek</a><a href="/modes/tread/">Tread</a><a href="/modes/rescue/">Rescue</a><a href="/modes/games/">Games</a></nav>
-    <p class="disclaimer">Deliverables are not survey-grade unless stamped by a licensed surveyor.<br>Always call 811 before you dig.<br>
-    &copy; <span id="yr"></span> Scout Mapping Services, LLC. All rights reserved.</p>
-</footer>
+        <nav class="foot-links" aria-label="Footer">
+            <a href="/">Home</a>
+            <a href="/modes/">All Modes</a>
+            <a href="/modes/drone/">Drone</a>
+            <a href="/modes/games/">Games</a>
+            <a href="/modes/geocaching/">Geocaching</a>
+            <a href="/modes/gpr/">GPR</a>
+            <a href="/modes/hunt-fish/">Hunt &amp; Fish</a>
+            <a href="/modes/land/">Land</a>
+            <a href="/modes/rescue/">Rescue</a>
+            <a href="/modes/scout/">Scout</a>
+            <a href="/modes/survey/">Survey</a>
+            <a href="/modes/tread/">Tread</a>
+            <a href="/modes/trek/">Trek</a>
+            <a href="/modes/client-portal/">Client Portal</a>
+            <a href="/modes/pilot-portal/">Pilot Portal</a>
+            <a href="/modes/av-portal/">A/V Portal</a>
+            <a href="/reports/">Reports</a>
+            <a href="/corporate/">Corporate</a>
+        </nav>
+        <p class="disclaimer">Deliverables are not survey-grade unless stamped by a licensed surveyor.<br>
+        © <span id="yr"></span> Scout Mapping Services, LLC. All rights reserved.</p>
+    </footer>
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear() || 2026;
 (function () {

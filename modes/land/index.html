@@ -7,6 +7,70 @@
 <title>Land Application | Parcel &amp; Property Mapping | Scout Mapping Services</title>
 <meta name="description" content="Explore parcel overlays, boundary mapping, site notes, and market intelligence reports tailored for landowners, brokers, and developers.">
 <style>
+/* Status Badges */
+.badge-testing {
+    display: inline-block;
+    background: #555;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 12px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    font-family: var(--sans);
+}
+.badge-soon {
+    display: inline-block;
+    background: var(--brand-terra);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 12px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    font-family: var(--sans);
+}
+
+/* Screenshot Figures & Galleries */
+.shot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+.shot {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+.shot img {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 1px solid #ece7de;
+    object-fit: cover;
+}
+.shot figcaption {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.75rem;
+    font-style: italic;
+    font-family: var(--serif);
+}
+@media (max-width: 600px) {
+    .shot-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 :root{--brand-dark:#1A1A1A;--brand-cream:#FAF9F6;--brand-terra:#C85A32;--sand:#F3EFE8;--muted:#555;--serif:Georgia,"Times New Roman",Times,serif;--sans:system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-padding-top:6rem;-webkit-text-size-adjust:100%}
@@ -172,25 +236,64 @@ footer .foot-links a:hover{color:var(--brand-terra)}
  .modes-panel{position:fixed;left:.75rem;right:.75rem;top:calc(var(--mobile-header-h,64px) + .4rem);width:auto;max-height:calc(100vh - var(--mobile-header-h,64px) - 1.2rem)}}
 @media (max-width:350px){.nav-logo{font-size:.9rem}header.nav .btn,.modes-menu>summary{padding:.42rem .5rem;font-size:.76rem}}
 </style>
+<style id="screenshot-display-fix">.panel figure.shot{height:auto;max-height:none;border-radius:12px;overflow:visible;padding:0;order:0}.panel figure.shot img{width:100%;height:auto;max-height:640px;object-fit:contain;object-position:center}</style>
 </head>
 <body>
 <header class="nav">
-    <a href="/" class="nav-logo">Scout Mapping &amp; ScoutTract</a>
-    <div class="nav-right">
-        <details class="modes-menu">
-            <summary aria-label="Modes menu">Modes</summary>
-            <div class="modes-panel">
-                <div class="top-links"><a href="/">Home</a><a href="/modes/">All Modes &amp; Services</a></div>
-                <div class="grp">Modes</div>
-                <div class="cols"><div class="col"><a href="/modes/scout/">Scout</a><a href="/modes/survey/">Survey</a><a href="/modes/land/" aria-current="page">Land</a><a href="/modes/drone/">Drone</a><a href="/modes/gpr/">GPR</a></div><div class="col"><a href="/modes/hunt-fish/">Hunt &amp; Fish</a><a href="/modes/trek/">Trek</a><a href="/modes/tread/">Tread</a><a href="/modes/rescue/">Rescue</a><a href="/modes/games/">Games</a></div></div>
-                <div class="grp">Services</div>
-                <div class="cols"><div class="col"><a href="/modes/drone-processing/">Drone Processing &amp; 3D Models</a><a href="/modes/gpr-processing/">GPR Subsurface Processing</a><a href="/modes/stockpile-mining/">Stockpiles &amp; Mining</a></div><div class="col"><a href="/modes/pilot-services/">Pilot Services</a><a href="/modes/photo-video/">Photo, Video &amp; Audio Studio</a><a href="/modes/consulting/">Consulting</a></div></div>
-            </div>
-        </details>
-        <a href="https://scouttract.com/login" class="btn btn-outline">Sign In</a>
-        <a href="https://scouttract.com/request-access" class="btn btn-fill nav-req">Request Access</a>
-    </div>
-</header>
+        <a href="/" class="nav-logo">Scout Mapping &amp; ScoutTract</a>
+        <div class="nav-right">
+            <details class="modes-menu">
+                <summary aria-label="Modes menu">Modes</summary>
+                <div class="modes-panel">
+                    <div class="top-links"><a href="/">Home</a><a href="/modes/">All Modes &amp; Services</a></div>
+                    <div class="grp">Modes</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/drone/">Drone</a>
+                            <a href="/modes/games/">Games</a>
+                            <a href="/modes/geocaching/">Geocaching <span class="badge-testing">In testing</span></a>
+                            <a href="/modes/gpr/">GPR</a>
+                            <a href="/modes/hunt-fish/">Hunt &amp; Fish</a>
+                            <a href="/modes/land/">Land</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/rescue/">Rescue</a>
+                            <a href="/modes/scout/">Scout</a>
+                            <a href="/modes/survey/">Survey</a>
+                            <a href="/modes/tread/">Tread</a>
+                            <a href="/modes/trek/">Trek</a>
+                        </div>
+                    </div>
+                    <div class="grp">Portals</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/av-portal/">A/V Media Portal</a>
+                            <a href="/modes/client-portal/">Client Portal</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/pilot-portal/">Pilot Portal</a>
+                        </div>
+                    </div>
+                    <div class="grp">Services &amp; Corporate</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/consulting/">Consulting</a>
+                            <a href="/corporate/">Corporate Licensing</a>
+                            <a href="/modes/drone-processing/">Drone Processing</a>
+                            <a href="/modes/gpr-processing/">GPR Subsurface</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/pilot-services/">Pilot Services</a>
+                            <a href="/reports/">Reports &amp; Analysis</a>
+                            <a href="/modes/stockpile-mining/">Stockpiles &amp; Mining</a>
+                        </div>
+                    </div>
+                </div>
+            </details>
+            <a href="https://scouttract.com/login" class="btn btn-outline">Sign In</a>
+            <a href="https://scouttract.com/request-access" class="btn btn-fill nav-req">Request Access</a>
+        </div>
+    </header>
 <main>
 <section class="hero-split">
   <div class="hero-left">
@@ -206,26 +309,48 @@ footer .foot-links a:hover{color:var(--brand-terra)}
   </div>
   <div class="hero-right"><img src="/img/showcase-drone-field.jpg" alt="Professional reviewing parcel overlays on a tablet in the field" data-swap-slot="land-hero" fetchpriority="high"></div>
 </section>
+
+<section class="block" id="app-screenshots" style="background:var(--brand-cream)">
+  <div class="sec-head"><h2>Built for the field.</h2><p>View rich parcel data, public boundaries, and more, directly on your mobile device.</p></div>
+  <div class="shot-grid">
+    <figure class="shot"><img src="/img/screens/map-public-land-parcels-mobile.png" alt="Map showing public land and parcel shading" width="390" loading="lazy" style="max-height:640px;object-fit:contain"><figcaption>Public land and parcel boundaries shading</figcaption></figure>
+    <figure class="shot"><img src="/img/screens/exploration-map-mobile.webp" alt="Exploration mode map with capture and drawing tools" width="390" loading="lazy" style="max-height:640px;object-fit:contain"><figcaption>Exploration mode map with Capture and Draw tools</figcaption></figure>
+  </div>
+</section>
+
 <section class="block explorer" id="capabilities">
   <div class="sec-head"><h2>Comprehensive intelligence for land professionals.</h2><p>Bring complete parcel context directly to the field. Document site conditions, inspect complex tract boundaries, and stay continuously informed about surrounding land market activity from a single, integrated platform.</p></div>
   <div class="tabs" role="tablist" aria-label="Land capabilities"><button class="tab" role="tab" data-tabs id="tab-land-0" aria-controls="panel-land-0" aria-selected="true" tabindex="0">Parcel Overlays</button><button class="tab" role="tab" data-tabs id="tab-land-1" aria-controls="panel-land-1" aria-selected="false" tabindex="-1">Market Intelligence</button><button class="tab" role="tab" data-tabs id="tab-land-2" aria-controls="panel-land-2" aria-selected="false" tabindex="-1">Boundary Imports</button><button class="tab" role="tab" data-tabs id="tab-land-3" aria-controls="panel-land-3" aria-selected="false" tabindex="-1">Field Annotations</button><button class="tab" role="tab" data-tabs id="tab-land-4" aria-controls="panel-land-4" aria-selected="false" tabindex="-1">Route Handoff</button></div>
   <div class="panel" role="tabpanel" id="panel-land-0" aria-labelledby="tab-land-0">
-      <div><h3>Inspect Boundaries On-Site</h3><p>Gain immediate contextual awareness by inspecting tract boundaries, acreage details, and access corridors directly on the mobile map. This clarity allows professionals to confidently evaluate land parcels, resolve spatial uncertainties, and understand the true scope of a property while walking the site.</p><ul><li>Clear visualization of property lines and boundaries</li><li>Instant access to vital acreage and parcel context</li><li>Identify critical access corridors and easements</li><li>Confidently evaluate land potential while on-site</li></ul></div>
+      <div><h3>Inspect Boundaries On-Site</h3><p>Gain immediate contextual awareness by inspecting tract boundaries, acreage details, and access corridors directly on the mobile map. View county parcel boundaries with owner details where published, public land and walk-in areas, precise acreage, and optional parcel layers. This clarity allows professionals to confidently evaluate land parcels, resolve spatial uncertainties, and understand the true scope of a property while walking the site.</p><ul><li>Clear visualization of property lines, public lands, and walk-in areas</li><li>Instant access to vital acreage, parcel context, and owner details</li><li>Identify critical access corridors and easements</li><li>Confidently evaluate land potential while on-site</li></ul></div>
       <figure><img src="/img/showcase-outdoor-field.jpg" alt="Land professional visually inspecting property boundaries in a field" data-swap-slot="land-tab-1" loading="lazy"></figure>
     </div><div class="panel" role="tabpanel" id="panel-land-1" aria-labelledby="tab-land-1" hidden>
-      <div><h3>Track Sale Activity</h3><p>Stay ahead of local real estate trends with automated Intelligence Reports. By monitoring relevant property and land sale activity, brokers and developers receive timely insights that inform investment strategies, track neighboring parcel valuations, and highlight emerging market opportunities seamlessly.</p><ul><li>Automated reporting on relevant land sale activity</li><li>Continuous monitoring of neighboring parcel valuations</li><li>Timely insights to drive informed investment strategies</li><li>Centralized market tracking within the ScoutTract portal</li></ul></div>
+      <div><h3>Track Sale Activity &amp; Reports</h3><p>Stay ahead of local real estate trends with automated Intelligence Reports and detailed property reports. By monitoring relevant property and land sale activity, brokers and developers receive timely insights that inform investment strategies, track neighboring parcel valuations, and highlight emerging market opportunities seamlessly.</p><ul><li>Automated reporting on relevant land sale activity</li><li>Boundary &amp; easement overlay reports <span class="badge-soon">Coming soon</span></li><li>Timely insights to drive informed investment strategies</li><li>Centralized market tracking within the ScoutTract portal</li></ul></div>
       <figure><img src="/img/hero-aerial-mapping.jpg" alt="Overhead map highlighting varying land parcels and property lines" data-swap-slot="land-tab-2" loading="lazy"></figure>
     </div><div class="panel" role="tabpanel" id="panel-land-2" aria-labelledby="tab-land-2" hidden>
-      <div><h3>Custom Tract Loading</h3><p>Tailor your field map by easily importing custom tract polygons and specialized boundary files. This flexible import and export capability ensures you can visualize unique project requirements in the field, and later generate clean, client-ready maps for presentations.</p><ul><li>Easily import specific custom tract polygons</li><li>Visualize specialized project boundaries on mobile</li><li>Export clean, structured layers for client presentations</li><li>Maintain data continuity between office and field</li></ul></div>
+      <div><h3>Custom Tract Loading</h3><p>Tailor your field map by easily importing custom tract polygons and specialized boundary files. This flexible capability for importing and exporting map data ensures you can visualize unique project requirements in the field, and later generate clean, client-ready maps for presentations.</p><ul><li>Easily import specific custom tract polygons</li><li>Visualize specialized project boundaries on mobile</li><li>Export clean, structured layers for client presentations</li><li>Maintain data continuity between office and field</li></ul></div>
       <figure><img src="/img/mode-survey-crew.jpg" alt="Surveyor setting a corner boundary marker on a land parcel" data-swap-slot="land-tab-3" loading="lazy"></figure>
     </div><div class="panel" role="tabpanel" id="panel-land-3" aria-labelledby="tab-land-3" hidden>
-      <div><h3>Document Site Conditions</h3><p>Capture the reality of the property by documenting easements, identifying access gates, and noting structural conditions right on the parcel map. Dropping georeferenced photo pins ensures that every site observation is perfectly tied to its physical location for future review.</p><ul><li>Drop georeferenced photo pins directly on the map</li><li>Accurately document easements, gates, and structures</li><li>Record vital site conditions during property walks</li><li>Ensure field observations are tied to specific coordinates</li></ul></div>
+      <div><h3>Document Site Conditions</h3><p>Capture the reality of the property by documenting easements, identifying access gates, and noting structural conditions right on the parcel map. Dropping waypoints and georeferenced photo notes ensures that every site observation is perfectly tied to its physical location for future review.</p><ul><li>Drop waypoints and georeferenced photo pins directly on the map</li><li>Accurately document easements, gates, and structures</li><li>Record vital site conditions during property walks</li><li>Ensure field observations are tied to specific coordinates</li></ul></div>
       <figure><img src="/img/mode-trek-trail.jpg" alt="User dropping a field annotation pin on a mobile map" data-swap-slot="land-tab-4" loading="lazy"></figure>
     </div><div class="panel" role="tabpanel" id="panel-land-4" aria-labelledby="tab-land-4" hidden>
       <div><h3>Navigate to Entrances</h3><p>Eliminate the frustration of finding remote property entrances. With a single tap, route your vehicle directly to obscure tract access points, hidden gates, or specific inspection pins, ensuring you arrive at the right location safely and efficiently.</p><ul><li>One-tap routing to obscure property entrances</li><li>Seamless navigation to remote gates and inspection pins</li><li>Eliminates guesswork when accessing rural land</li><li>Integrates with standard turn-by-turn driving applications</li></ul></div>
       <figure><img src="/img/mode-tread-offroad.jpg" alt="Vehicle routing to a remote property access gate" data-swap-slot="land-tab-5" loading="lazy"></figure>
     </div>
 </section>
+
+<section class="block" id="safety">
+  <div class="sec-head"><h2>Built-in personal safety.</h2><p>Safety is not a subscription. Essential safety tools are built directly into the main app for peace of mind while scouting remote parcels.</p></div>
+  <div class="shot-grid">
+    <figure class="shot"><img src="/img/screens/safety-checkin-mobile.webp" alt="Safety check-in timer and trip plan" width="390" loading="lazy" style="max-height:640px;object-fit:contain"><figcaption>Safety check-in timer and trip plan</figcaption></figure>
+  </div>
+  <div class="cap-grid">
+    <div class="cap"><h3>Check-in Timer</h3><p>Set a check-in timer that automatically escalates to your emergency contacts if you are overdue from a property walk.</p></div>
+    <div class="cap"><h3>SOS Alerts</h3><p>Trigger an SOS alert to share your GPS location with your party and emergency contacts. Offline SOS alerts stay on your phone and are sent to others only when connectivity returns.</p></div>
+    <div class="cap"><h3>Crash/Fall Detection</h3><p>Includes built-in detection profiles for ATV/UTV, biking, off-road, and tree stands, featuring an "I'm OK" cancel countdown.</p></div>
+  </div>
+</section>
+
 <section class="block compare" id="interactive">
   <div class="sec-head"><h2>Visualize property limits clearly.</h2><p>Transform a standard field view into a comprehensive parcel map, revealing boundaries, easements, and critical access corridors.</p></div>
   <div class="cmp">
@@ -236,6 +361,19 @@ footer .foot-links a:hover{color:var(--brand-terra)}
     <input type="range" min="0" max="100" value="50" id="cmp-range" aria-label="Drag to compare Standard Terrain View and Detailed Boundary &amp; Parcel Overlay">
   </div>
 </section>
+
+<section class="block" id="field-tools" style="background:var(--brand-cream)">
+  <div class="sec-head"><h2>Offline capabilities and connected portals.</h2><p>Stay operational even when off the grid, and seamlessly hand off data to clients and other field teams.</p></div>
+  <div class="shot-grid">
+    <figure class="shot"><img src="/img/screens/scout-map-mobile.webp" alt="ScoutTract field map and map tools" width="390" loading="lazy" style="max-height:640px;object-fit:contain"><figcaption>ScoutTract field map with Capture, Draw, Layers, and Library tools</figcaption></figure>
+  </div>
+  <div class="cap-grid">
+    <div class="cap"><h3>Offline Map Areas</h3><p>Download map regions for reliable access to parcel overlays and navigation when cellular service is unavailable.</p></div>
+    <div class="cap"><h3>Integrated Field Modules</h3><p>Export field data seamlessly. Bridge the gap between your land scouting and our <a href="/modes/survey/">Survey</a> tools for dedicated site layout.</p></div>
+    <div class="cap"><h3>Client Deliverables</h3><p>Share approved reports, quality-control reports, and 3D terrain models securely with stakeholders through the <a href="/modes/client-portal/">Client Portal</a>.</p></div>
+  </div>
+</section>
+
 <section class="block" id="how">
   <div class="sec-head"><h2>Master your property documentation.</h2></div>
   <div class="journey-grid"><div class="jstep"><div class="num">01</div><h3>Load Boundaries</h3><p>Pull standard parcel lines or upload custom boundary files to prepare your mobile map for the site visit.</p></div><div class="jstep"><div class="num">02</div><h3>Walk the Property</h3><p>Navigate the tract, capturing georeferenced notes, logging access gates, and recording field conditions.</p></div><div class="jstep"><div class="num">03</div><h3>Monitor the Market</h3><p>Keep track of changing local valuations and property movements via automated Intelligence Reports.</p></div></div>
@@ -260,10 +398,29 @@ footer .foot-links a:hover{color:var(--brand-terra)}
 </section>
 </main>
 <footer>
-    <nav class="foot-links" aria-label="Footer"><a href="/">Home</a><a href="/modes/">All Modes</a><a href="/modes/scout/">Scout</a><a href="/modes/survey/">Survey</a><a href="/modes/land/">Land</a><a href="/modes/drone/">Drone</a><a href="/modes/gpr/">GPR</a><a href="/modes/hunt-fish/">Hunt &amp; Fish</a><a href="/modes/trek/">Trek</a><a href="/modes/tread/">Tread</a><a href="/modes/rescue/">Rescue</a><a href="/modes/games/">Games</a></nav>
-    <p class="disclaimer">Deliverables are not survey-grade unless stamped by a licensed surveyor.<br>
-    &copy; <span id="yr"></span> Scout Mapping Services, LLC. All rights reserved.</p>
-</footer>
+        <nav class="foot-links" aria-label="Footer">
+            <a href="/">Home</a>
+            <a href="/modes/">All Modes</a>
+            <a href="/modes/drone/">Drone</a>
+            <a href="/modes/games/">Games</a>
+            <a href="/modes/geocaching/">Geocaching</a>
+            <a href="/modes/gpr/">GPR</a>
+            <a href="/modes/hunt-fish/">Hunt &amp; Fish</a>
+            <a href="/modes/land/">Land</a>
+            <a href="/modes/rescue/">Rescue</a>
+            <a href="/modes/scout/">Scout</a>
+            <a href="/modes/survey/">Survey</a>
+            <a href="/modes/tread/">Tread</a>
+            <a href="/modes/trek/">Trek</a>
+            <a href="/modes/client-portal/">Client Portal</a>
+            <a href="/modes/pilot-portal/">Pilot Portal</a>
+            <a href="/modes/av-portal/">A/V Portal</a>
+            <a href="/reports/">Reports</a>
+            <a href="/corporate/">Corporate</a>
+        </nav>
+        <p class="disclaimer">Deliverables are not survey-grade unless stamped by a licensed surveyor.<br>
+        © <span id="yr"></span> Scout Mapping Services, LLC. All rights reserved.</p>
+    </footer>
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear() || 2026;
 (function () {

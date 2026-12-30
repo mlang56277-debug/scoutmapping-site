@@ -171,33 +171,136 @@ footer .foot-links a:hover{color:var(--brand-terra)}
 @media (max-width:480px){header.nav{padding:.75rem 3.5%;gap:.4rem}.nav-logo{font-size:.98rem;white-space:normal}header.nav .btn,.modes-menu>summary{padding:.46rem .62rem;font-size:.8rem}.nav-right{gap:.32rem}
  .modes-panel{position:fixed;left:.75rem;right:.75rem;top:calc(var(--mobile-header-h,64px) + .4rem);width:auto;max-height:calc(100vh - var(--mobile-header-h,64px) - 1.2rem)}}
 @media (max-width:350px){.nav-logo{font-size:.9rem}header.nav .btn,.modes-menu>summary{padding:.42rem .5rem;font-size:.76rem}}
+
+/* Status Badges */
+.badge-testing {
+    display: inline-block;
+    background: #555;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 12px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    font-family: var(--sans);
+}
+.badge-soon {
+    display: inline-block;
+    background: var(--brand-terra);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 12px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    font-family: var(--sans);
+}
+
+/* Screenshot Figures & Galleries */
+.shot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+.shot {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+.shot img {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 1px solid #ece7de;
+    object-fit: cover;
+}
+.shot figcaption {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.75rem;
+    font-style: italic;
+    font-family: var(--serif);
+}
+@media (max-width: 600px) {
+    .shot-grid {
+        grid-template-columns: 1fr;
+    }
+}
 </style>
+<style id="screenshot-display-fix">.panel figure.shot{height:auto;max-height:none;border-radius:12px;overflow:visible;padding:0;order:0}.panel figure.shot img{width:100%;height:auto;max-height:640px;object-fit:contain;object-position:center}</style>
 </head>
 <body>
 <header class="nav">
-    <a href="/" class="nav-logo">Scout Mapping &amp; ScoutTract</a>
-    <div class="nav-right">
-        <details class="modes-menu">
-            <summary aria-label="Modes menu">Modes</summary>
-            <div class="modes-panel">
-                <div class="top-links"><a href="/">Home</a><a href="/modes/">All Modes &amp; Services</a></div>
-                <div class="grp">Modes</div>
-                <div class="cols"><div class="col"><a href="/modes/scout/">Scout</a><a href="/modes/survey/">Survey</a><a href="/modes/land/">Land</a><a href="/modes/drone/">Drone</a><a href="/modes/gpr/">GPR</a></div><div class="col"><a href="/modes/hunt-fish/" aria-current="page">Hunt &amp; Fish</a><a href="/modes/trek/">Trek</a><a href="/modes/tread/">Tread</a><a href="/modes/rescue/">Rescue</a><a href="/modes/games/">Games</a></div></div>
-                <div class="grp">Services</div>
-                <div class="cols"><div class="col"><a href="/modes/drone-processing/">Drone Processing &amp; 3D Models</a><a href="/modes/gpr-processing/">GPR Subsurface Processing</a><a href="/modes/stockpile-mining/">Stockpiles &amp; Mining</a></div><div class="col"><a href="/modes/pilot-services/">Pilot Services</a><a href="/modes/photo-video/">Photo, Video &amp; Audio Studio</a><a href="/modes/consulting/">Consulting</a></div></div>
-            </div>
-        </details>
-        <a href="https://scouttract.com/login" class="btn btn-outline">Sign In</a>
-        <a href="https://scouttract.com/request-access" class="btn btn-fill nav-req">Request Access</a>
-    </div>
-</header>
+        <a href="/" class="nav-logo">Scout Mapping &amp; ScoutTract</a>
+        <div class="nav-right">
+            <details class="modes-menu">
+                <summary aria-label="Modes menu">Modes</summary>
+                <div class="modes-panel">
+                    <div class="top-links"><a href="/">Home</a><a href="/modes/">All Modes &amp; Services</a></div>
+                    <div class="grp">Modes</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/drone/">Drone</a>
+                            <a href="/modes/games/">Games</a>
+                            <a href="/modes/geocaching/">Geocaching <span class="badge-testing">In testing</span></a>
+                            <a href="/modes/gpr/">GPR</a>
+                            <a href="/modes/hunt-fish/">Hunt &amp; Fish</a>
+                            <a href="/modes/land/">Land</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/rescue/">Rescue</a>
+                            <a href="/modes/scout/">Scout</a>
+                            <a href="/modes/survey/">Survey</a>
+                            <a href="/modes/tread/">Tread</a>
+                            <a href="/modes/trek/">Trek</a>
+                        </div>
+                    </div>
+                    <div class="grp">Portals</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/av-portal/">A/V Media Portal</a>
+                            <a href="/modes/client-portal/">Client Portal</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/pilot-portal/">Pilot Portal</a>
+                        </div>
+                    </div>
+                    <div class="grp">Services &amp; Corporate</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/consulting/">Consulting</a>
+                            <a href="/corporate/">Corporate Licensing</a>
+                            <a href="/modes/drone-processing/">Drone Processing</a>
+                            <a href="/modes/gpr-processing/">GPR Subsurface</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/pilot-services/">Pilot Services</a>
+                            <a href="/reports/">Reports &amp; Analysis</a>
+                            <a href="/modes/stockpile-mining/">Stockpiles &amp; Mining</a>
+                        </div>
+                    </div>
+                </div>
+            </details>
+            <a href="https://scouttract.com/login" class="btn btn-outline">Sign In</a>
+            <a href="https://scouttract.com/request-access" class="btn btn-fill nav-req">Request Access</a>
+        </div>
+    </header>
 <main>
 <section class="hero-split">
   <div class="hero-left">
     <p class="crumb"><a href="/">Home</a> / <a href="/modes/">Modes</a> / Hunt &amp; Fish</p>
     <span class="eyebrow">Hunt &amp; Fish Mode</span>
     <h1 class="editorial-title">Master the Outdoors with Map-First Clarity</h1>
-    <p class="editorial-sub">Built for cold mornings and single-handed mobile control, giving hunters and anglers instant access to essential mapping tools, layers, and trip logs.</p>
+    <p class="editorial-sub">Built for cold mornings and single-handed mobile control, giving hunters and anglers access to essential mapping tools, layers, and trip logs.</p>
     <ul class="chips" aria-label="Who it's for"><li>Hunters</li><li>Anglers</li><li>Outfitters</li><li>Backcountry Sportsmen</li></ul>
     <div class="hero-actions">
       <a href="https://scouttract.com/request-access" class="btn btn-fill">Request Access</a>
@@ -216,21 +319,62 @@ footer .foot-links a:hover{color:var(--brand-terra)}
       <div><h3>One-Handed Mobile Control</h3><p>Built for early, cold mornings when you only have one hand free. A highly customizable quick-action strip and radial menu let you instantly drop pins, log animal sightings, or open utility tools with a single swipe of your thumb.</p><ul><li>Customizable action strip for favorites</li><li>Intuitive thumb-friendly radial menu</li><li>Instant waypoint dropping</li><li>Rapid wildlife sighting logs</li></ul></div>
       <figure><img src="/img/showcase-drone-field.jpg" alt="Thumb operating a radial menu on a smartphone" data-swap-slot="hunt-fish-tab-2" loading="lazy"></figure>
     </div><div class="panel" role="tabpanel" id="panel-hunt-fish-2" aria-labelledby="tab-hunt-fish-2" hidden>
-      <div><h3>Track Every Harvest</h3><p>Keep a permanent digital record of your outdoor success. The integrated field logbook lets you track deer stands, boat launches, weather observations, and harvest details, organizing all your crucial trip information alongside your primary map layers.</p><ul><li>Record stands, blinds, and launches</li><li>Log weather and wind conditions</li><li>Document successful harvests</li><li>Review historical trip notes</li></ul></div>
+      <div><h3>Track Every Harvest</h3><p>Keep a permanent digital record of your outdoor success. The integrated field logbook lets you track deer stands, boat launches, weather observations, and harvest details, organizing all your crucial trip information alongside your primary map layers. Import or export your tracks via GPX and KML to share with your party.</p><ul><li>Record stands, blinds, and launches</li><li>Log weather and wind conditions</li><li>Document successful harvests</li><li>GPX/KML import and export</li></ul></div>
       <figure><img src="/img/extra-3d-terrain-model.jpg" alt="Digital logbook tracking outdoor points of interest" data-swap-slot="hunt-fish-tab-3" loading="lazy"></figure>
     </div><div class="panel" role="tabpanel" id="panel-hunt-fish-3" aria-labelledby="tab-hunt-fish-3" hidden>
-      <div><h3>Multi-State Expansion</h3><p>Start mapping your local home territory, then seamlessly expand as your trips take you across borders. Add dedicated state-specific property and wildlife boundary layers to ensure you are always properly oriented and informed, no matter where you travel.</p><ul><li>Select your primary home state</li><li>Add additional states for travel</li><li>View regional boundary overlays</li><li>Manage property mapping easily</li></ul></div>
+      <div><h3>Multi-State Expansion & Parcels</h3><p>Start mapping your local home territory, then seamlessly expand as your trips take you across borders. Add dedicated state-specific property and wildlife boundary layers, public land coloring, and parcel data to ensure you are always properly oriented and informed, no matter where you travel.</p><ul><li>Select your primary home state</li><li>Add additional states for travel</li><li>View regional boundary and public land overlays</li><li>Manage property mapping and parcels easily</li></ul></div>
       <figure><img src="/img/mode-survey-crew.jpg" alt="Map displaying multi-state property boundary layers" data-swap-slot="hunt-fish-tab-4" loading="lazy"></figure>
     </div><div class="panel" role="tabpanel" id="panel-hunt-fish-4" aria-labelledby="tab-hunt-fish-4" hidden>
-      <div><h3>Built-In Safety Tools</h3><p>Stay secure while venturing off the grid with built-in Scout safety tools and advanced power-saving features. Conserve your battery during long sits in the woods while retaining the ability to seamlessly hand off route directions to your tracking partners.</p><ul><li>Included built-in safety tools</li><li>Extreme battery conservation mode</li><li>Navigate handoff for tracking teams</li><li>Reliable offline functionality</li></ul></div>
+      <div><h3>Built-In Personal Safety</h3><p>Stay secure while venturing off the grid with built-in Scout safety tools. Safety is not a subscription here. Utilize crash/fall detection profiles (tree stand, ATV) with an "I'm OK" cancel countdown, an overdue check-in timer, an SOS button for emergencies, and a Get Out safety card with back-to-truck navigation. If offline, the SOS alert stays on your phone and is sent to others only when connectivity returns.</p><ul><li>SOS button to alert party and contacts</li><li>Check-in timer and overdue escalation</li><li>Crash/fall detection profiles</li><li>Get Out emergency card and checklists</li></ul></div>
       <figure><img src="/img/mode-rescue-team.jpg" alt="Outdoor user checking safety features on mobile device" data-swap-slot="hunt-fish-tab-5" loading="lazy"></figure>
     </div>
 </section>
 <section class="block steps-int" id="interactive">
   <div class="sec-head"><h2>How to Plan Your Next Trip</h2><p>Prepare for your outdoor excursion with streamlined planning, custom tool selection, and comprehensive field mapping.</p></div>
   <div class="sw">
-    <div class="sw-list" role="tablist" aria-label="How to Plan Your Next Trip"><button class="sw-btn" role="tab" aria-selected="true" data-img="/img/extra-stockpile-site.jpg" data-alt="Select Map Layers"><span class="n">01</span><span><strong>Select Map Layers</strong><span class="t">Choose your home state and activate specific layers for boundaries, water access, and public land areas.</span></span></button><button class="sw-btn" role="tab" aria-selected="false" data-img="/img/showcase-3d-inspection.jpg" data-alt="Customize Tools"><span class="n">02</span><span><strong>Customize Tools</strong><span class="t">Set up your quick-action strip with your most frequently used pins and logging utilities for fast access.</span></span></button><button class="sw-btn" role="tab" aria-selected="false" data-img="/img/showcase-outdoor-field.jpg" data-alt="Log and Scout"><span class="n">03</span><span><strong>Log and Scout</strong><span class="t">Head into the field confidently, using offline maps to track game movement, mark stands, and log harvests.</span></span></button></div>
+    <div class="sw-list" role="tablist" aria-label="How to Plan Your Next Trip"><button class="sw-btn" role="tab" aria-selected="true" data-img="/img/extra-stockpile-site.jpg" data-alt="Select Map Layers"><span class="n">01</span><span><strong>Select Map Layers</strong><span class="t">Choose your home state and activate specific layers for boundaries, parcels, water access, and public land areas.</span></span></button><button class="sw-btn" role="tab" aria-selected="false" data-img="/img/showcase-3d-inspection.jpg" data-alt="Customize Tools"><span class="n">02</span><span><strong>Customize Tools</strong><span class="t">Set up your quick-action strip with your most frequently used pins and logging utilities for fast access.</span></span></button><button class="sw-btn" role="tab" aria-selected="false" data-img="/img/showcase-outdoor-field.jpg" data-alt="Log and Scout"><span class="n">03</span><span><strong>Log and Scout</strong><span class="t">Head into the field confidently, using offline maps to track game movement, mark stands, and log harvests.</span></span></button></div>
     <div class="sw-fig"><img id="sw-img" src="/img/extra-stockpile-site.jpg" alt="Select Map Layers" data-swap-slot="hunt-fish-steps" loading="lazy"></div>
+  </div>
+</section>
+<section class="block" style="background:#fff">
+  <div class="sec-head"><h2>Advanced Hunting Tools</h2><p>Harness the power of 3D terrain analysis, robust team communication, and clear parcel boundaries.</p></div>
+  <div class="shot-grid" style="max-width: 1200px; margin: 0 auto; padding: 0 5%;">
+    <figure class="shot">
+      <img src="/img/screens/scent-tracker-3d-desktop.png" alt="3D Scent Tracker on Desktop" style="max-height:640px;object-fit:contain">
+      <figcaption>3D Scent Tracker shows downwind drift over 3D terrain</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="/img/screens/scent-tracker-3d-mobile.png" alt="3D Scent Tracker on Mobile" width="390" loading="lazy" style="max-height:640px;object-fit:contain">
+      <figcaption>Animated air-flow streaks reveal temperature shifts</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="/img/screens/scent-controls-mobile.webp" alt="Scent Controls on Mobile" width="390" loading="lazy" style="max-height:640px;object-fit:contain">
+      <figcaption>Hour-by-hour forecast scrubbing and terrain controls</figcaption>
+    </figure>
+  </div>
+  <div class="shot-grid" style="max-width: 1200px; margin: 2rem auto 0; padding: 0 5%;">
+    <figure class="shot">
+      <img src="/img/screens/hunt-stands-mobile.webp" alt="Saved hunting stands" width="390" loading="lazy" style="max-height:640px;object-fit:contain">
+      <figcaption>Map your stands with shooting directions and no-shoot zones</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="/img/screens/hunt-weather-mobile.webp" alt="Hunting weather conditions" width="390" loading="lazy" style="max-height:640px;object-fit:contain">
+      <figcaption>Track wind conditions and hourly weather forecasts</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="/img/screens/safety-hunt-tools-mobile.png" alt="Safety and Hunt Tools" width="390" loading="lazy" style="max-height:640px;object-fit:contain">
+      <figcaption>Manage safety check-ins and field settings</figcaption>
+    </figure>
+  </div>
+  <div class="shot-grid" style="max-width: 1200px; margin: 2rem auto 0; padding: 0 5%;">
+    <figure class="shot">
+      <img src="/img/screens/party-sharing-mobile.png" alt="Party Sharing" width="390" loading="lazy" style="max-height:640px;object-fit:contain">
+      <figcaption>Private parties with live location and push-to-talk</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="/img/screens/map-public-land-parcels-mobile.png" alt="Public Land and Parcels Map" width="390" loading="lazy" style="max-height:640px;object-fit:contain">
+      <figcaption>Clear public land layers and detailed parcel boundaries</figcaption>
+    </figure>
   </div>
 </section>
 <section class="block" id="how">
@@ -239,9 +383,23 @@ footer .foot-links a:hover{color:var(--brand-terra)}
 </section>
 <section class="block caps" id="features">
   <div class="sec-head"><h2>Outdoor Capabilities Expanded</h2></div>
-  <div class="cap-grid"><div class="cap"><div class="dot" aria-hidden="true">1</div><h3>Property Boundary Identification</h3><p>Clearly distinguish between public access lands and private parcels to ensure you remain on authorized ground.</p></div><div class="cap"><div class="dot" aria-hidden="true">2</div><h3>Water Access Mapping</h3><p>Locate hidden coves, boat ramps, and fishing spots using detailed topographic and water-depth map layers.</p></div><div class="cap"><div class="dot" aria-hidden="true">3</div><h3>Battery Optimization</h3><p>Engage power-saving routines to keep your device alive throughout multi-day hunting or fishing trips.</p></div><div class="cap"><div class="dot" aria-hidden="true">4</div><h3>Wind and Weather Notes</h3><p>Manually log specific environmental factors at your stand locations to better predict future wildlife movements.</p></div><div class="cap"><div class="dot" aria-hidden="true">5</div><h3>Team Route Sharing</h3><p>Easily hand off coordinate data and rally points to fellow hunters or guides for coordinated drives.</p></div><div class="cap"><div class="dot" aria-hidden="true">6</div><h3>Sunlight Tracking</h3><p>Plan your setup and departure times effectively by marking sunrise and sunset observations in your logbook.</p></div><div class="cap"><div class="dot" aria-hidden="true">7</div><h3>Offline Trail Use</h3><p>Continue using custom map layers, dropping pins, and logging data even when miles away from the nearest cell tower.</p></div><div class="cap"><div class="dot" aria-hidden="true">8</div><h3>Visual Trip Archives</h3><p>Build a multi-year digital history of your favorite hunting and fishing spots to analyze seasonal success rates.</p></div></div>
+  <div class="cap-grid">
+    <div class="cap"><div class="dot" aria-hidden="true">1</div><h3>Property Boundary Identification</h3><p>Clearly distinguish between public access lands and private parcels to ensure you remain on authorized ground.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">2</div><h3>Water Access Mapping</h3><p>Locate hidden coves, boat ramps, and fishing spots using detailed topographic and water-depth map layers.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">3</div><h3>3D Scent Tracker</h3><p>View downwind scent drift from your GPS position or a saved stand using wind forecasts, 3D terrain, and animated air-flow streaks colored by temperature changes.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">4</div><h3>Party Communications</h3><p>Create private, invite-only parties with opt-in live location sharing, shared pins, party chat with read markers, and push-to-talk voice clips.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">5</div><h3>Hunting Safety Tools</h3><p>Set up stands with shooting direction cones, no-shoot zones, and partner-in-cone warnings for improved field awareness.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">6</div><h3>Battery Optimization</h3><p>Engage power-saving routines to keep your device alive throughout multi-day hunting or fishing trips.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">7</div><h3>Wind and Weather Notes</h3><p>Manually log specific environmental factors at your stand locations to better predict future wildlife movements.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">8</div><h3>Sunlight Tracking</h3><p>Plan your setup and departure times effectively by marking sunrise and sunset observations in your logbook.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">9</div><h3>Team Route Sharing</h3><p>Easily hand off coordinate data and rally points to fellow hunters or guides for coordinated drives.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">10</div><h3>Visual Trip Archives</h3><p>Build a multi-year digital history of your favorite hunting and fishing spots to analyze seasonal success rates.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">11</div><h3>Ice & Lakes Suite <span class="badge-testing">In testing</span></h3><p>Specialized tools for ice fishing and lake navigation are currently in pilot testing, expanding your seasonal utility.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">12</div><h3>Trail Cameras <span class="badge-testing">In testing</span></h3><p>Integrate and manage your trail and stand cameras directly within your map environment.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">13</div><h3>Offline Trail Use</h3><p>Continue using custom map layers, dropping pins, and logging data even when miles away from the nearest cell tower with offline map areas.</p></div>
+  </div>
 </section>
-<section class="gallery" aria-label="Hunt &amp; Fish gallery"><figure><div class="circle-crop"><img src="/img/mode-hunt-fish.jpg" alt="Hunt &amp; Fish" data-swap-slot="hunt-fish-gallery-1" loading="lazy"></div><figcaption class="crop-label">Hunt &amp; Fish</figcaption></figure><figure><div class="arch-crop"><img src="/img/showcase-outdoor-field.jpg" alt="Map-First Layout" data-swap-slot="hunt-fish-gallery-2" loading="lazy"></div><figcaption class="crop-label">Map-First Layout</figcaption></figure><figure><div class="soft-crop"><img src="/img/showcase-drone-field.jpg" alt="Quick Actions" data-swap-slot="hunt-fish-gallery-3" loading="lazy"></div><figcaption class="crop-label">Quick Actions</figcaption></figure></section>
+<section class="gallery" aria-label="Hunt &amp; Fish gallery"><figure><div class="circle-crop"><img src="/img/screens/hunting-map-mobile.png" alt="Hunting Map Interface" data-swap-slot="hunt-fish-gallery-1" loading="lazy"></div><figcaption class="crop-label">Hunting Map</figcaption></figure><figure><div class="arch-crop"><img src="/img/showcase-outdoor-field.jpg" alt="Map-First Layout" data-swap-slot="hunt-fish-gallery-2" loading="lazy"></div><figcaption class="crop-label">Map-First Layout</figcaption></figure><figure><div class="soft-crop"><img src="/img/showcase-drone-field.jpg" alt="Quick Actions" data-swap-slot="hunt-fish-gallery-3" loading="lazy"></div><figcaption class="crop-label">Quick Actions</figcaption></figure></section>
 <section class="block" id="related" style="background:var(--brand-cream)">
   <div class="sec-head"><h2>Explore related modes</h2></div>
   <div class="mode-grid"><a class="mode-card" href="/modes/scout/"><div class="ph"><img src="/img/mode-trek-trail.jpg" alt="Hiker using the Scout app on a remote trail" data-swap-slot="card-scout" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Scout</h3><p>Start your journey with the foundational Scout app. Access essential field navigation tools, share your location…</p><span class="go">Explore Scout &rarr;</span></div></a><a class="mode-card" href="/modes/trek/"><div class="ph"><img src="/img/mode-trek-trail.jpg" alt="Hikers navigating a forest trail using a mobile map" data-swap-slot="card-trek" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Trek</h3><p>Combining smart offline corridor map packs with robust navigation, built-in safety features, and a dedicated…</p><span class="go">Explore Trek &rarr;</span></div></a><a class="mode-card" href="/modes/tread/"><div class="ph"><img src="/img/mode-tread-offroad.jpg" alt="Off-road vehicle navigating a dusty backcountry trail" data-swap-slot="card-tread" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Tread</h3><p>Navigate backcountry roads, forest trails, and off-road networks with clear mobile readability, wide corridor…</p><span class="go">Explore Tread &rarr;</span></div></a></div>
@@ -257,10 +415,29 @@ footer .foot-links a:hover{color:var(--brand-terra)}
 </section>
 </main>
 <footer>
-    <nav class="foot-links" aria-label="Footer"><a href="/">Home</a><a href="/modes/">All Modes</a><a href="/modes/scout/">Scout</a><a href="/modes/survey/">Survey</a><a href="/modes/land/">Land</a><a href="/modes/drone/">Drone</a><a href="/modes/gpr/">GPR</a><a href="/modes/hunt-fish/">Hunt &amp; Fish</a><a href="/modes/trek/">Trek</a><a href="/modes/tread/">Tread</a><a href="/modes/rescue/">Rescue</a><a href="/modes/games/">Games</a></nav>
-    <p class="disclaimer">Deliverables are not survey-grade unless stamped by a licensed surveyor.<br>
-    &copy; <span id="yr"></span> Scout Mapping Services, LLC. All rights reserved.</p>
-</footer>
+        <nav class="foot-links" aria-label="Footer">
+            <a href="/">Home</a>
+            <a href="/modes/">All Modes</a>
+            <a href="/modes/drone/">Drone</a>
+            <a href="/modes/games/">Games</a>
+            <a href="/modes/geocaching/">Geocaching</a>
+            <a href="/modes/gpr/">GPR</a>
+            <a href="/modes/hunt-fish/">Hunt &amp; Fish</a>
+            <a href="/modes/land/">Land</a>
+            <a href="/modes/rescue/">Rescue</a>
+            <a href="/modes/scout/">Scout</a>
+            <a href="/modes/survey/">Survey</a>
+            <a href="/modes/tread/">Tread</a>
+            <a href="/modes/trek/">Trek</a>
+            <a href="/modes/client-portal/">Client Portal</a>
+            <a href="/modes/pilot-portal/">Pilot Portal</a>
+            <a href="/modes/av-portal/">A/V Portal</a>
+            <a href="/reports/">Reports</a>
+            <a href="/corporate/">Corporate</a>
+        </nav>
+        <p class="disclaimer">Deliverables are not survey-grade unless stamped by a licensed surveyor.<br>
+        © <span id="yr"></span> Scout Mapping Services, LLC. All rights reserved.</p>
+    </footer>
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear() || 2026;
 (function () {

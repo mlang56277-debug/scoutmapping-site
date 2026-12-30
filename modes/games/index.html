@@ -171,26 +171,129 @@ footer .foot-links a:hover{color:var(--brand-terra)}
 @media (max-width:480px){header.nav{padding:.75rem 3.5%;gap:.4rem}.nav-logo{font-size:.98rem;white-space:normal}header.nav .btn,.modes-menu>summary{padding:.46rem .62rem;font-size:.8rem}.nav-right{gap:.32rem}
  .modes-panel{position:fixed;left:.75rem;right:.75rem;top:calc(var(--mobile-header-h,64px) + .4rem);width:auto;max-height:calc(100vh - var(--mobile-header-h,64px) - 1.2rem)}}
 @media (max-width:350px){.nav-logo{font-size:.9rem}header.nav .btn,.modes-menu>summary{padding:.42rem .5rem;font-size:.76rem}}
+
+/* Status Badges */
+.badge-testing {
+    display: inline-block;
+    background: #555;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 12px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    font-family: var(--sans);
+}
+.badge-soon {
+    display: inline-block;
+    background: var(--brand-terra);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 12px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    font-family: var(--sans);
+}
+
+/* Screenshot Figures & Galleries */
+.shot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+.shot {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+.shot img {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 1px solid #ece7de;
+    object-fit: cover;
+}
+.shot figcaption {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.75rem;
+    font-style: italic;
+    font-family: var(--serif);
+}
+@media (max-width: 600px) {
+    .shot-grid {
+        grid-template-columns: 1fr;
+    }
+}
 </style>
+<style id="screenshot-display-fix">.panel figure.shot{height:auto;max-height:none;border-radius:12px;overflow:visible;padding:0;order:0}.panel figure.shot img{width:100%;height:auto;max-height:640px;object-fit:contain;object-position:center}</style>
 </head>
 <body>
 <header class="nav">
-    <a href="/" class="nav-logo">Scout Mapping &amp; ScoutTract</a>
-    <div class="nav-right">
-        <details class="modes-menu">
-            <summary aria-label="Modes menu">Modes</summary>
-            <div class="modes-panel">
-                <div class="top-links"><a href="/">Home</a><a href="/modes/">All Modes &amp; Services</a></div>
-                <div class="grp">Modes</div>
-                <div class="cols"><div class="col"><a href="/modes/scout/">Scout</a><a href="/modes/survey/">Survey</a><a href="/modes/land/">Land</a><a href="/modes/drone/">Drone</a><a href="/modes/gpr/">GPR</a></div><div class="col"><a href="/modes/hunt-fish/">Hunt &amp; Fish</a><a href="/modes/trek/">Trek</a><a href="/modes/tread/">Tread</a><a href="/modes/rescue/">Rescue</a><a href="/modes/games/" aria-current="page">Games</a></div></div>
-                <div class="grp">Services</div>
-                <div class="cols"><div class="col"><a href="/modes/drone-processing/">Drone Processing &amp; 3D Models</a><a href="/modes/gpr-processing/">GPR Subsurface Processing</a><a href="/modes/stockpile-mining/">Stockpiles &amp; Mining</a></div><div class="col"><a href="/modes/pilot-services/">Pilot Services</a><a href="/modes/photo-video/">Photo, Video &amp; Audio Studio</a><a href="/modes/consulting/">Consulting</a></div></div>
-            </div>
-        </details>
-        <a href="https://scouttract.com/login" class="btn btn-outline">Sign In</a>
-        <a href="https://scouttract.com/request-access" class="btn btn-fill nav-req">Request Access</a>
-    </div>
-</header>
+        <a href="/" class="nav-logo">Scout Mapping &amp; ScoutTract</a>
+        <div class="nav-right">
+            <details class="modes-menu">
+                <summary aria-label="Modes menu">Modes</summary>
+                <div class="modes-panel">
+                    <div class="top-links"><a href="/">Home</a><a href="/modes/">All Modes &amp; Services</a></div>
+                    <div class="grp">Modes</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/drone/">Drone</a>
+                            <a href="/modes/games/">Games</a>
+                            <a href="/modes/geocaching/">Geocaching <span class="badge-testing">In testing</span></a>
+                            <a href="/modes/gpr/">GPR</a>
+                            <a href="/modes/hunt-fish/">Hunt &amp; Fish</a>
+                            <a href="/modes/land/">Land</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/rescue/">Rescue</a>
+                            <a href="/modes/scout/">Scout</a>
+                            <a href="/modes/survey/">Survey</a>
+                            <a href="/modes/tread/">Tread</a>
+                            <a href="/modes/trek/">Trek</a>
+                        </div>
+                    </div>
+                    <div class="grp">Portals</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/av-portal/">A/V Media Portal</a>
+                            <a href="/modes/client-portal/">Client Portal</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/pilot-portal/">Pilot Portal</a>
+                        </div>
+                    </div>
+                    <div class="grp">Services &amp; Corporate</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/consulting/">Consulting</a>
+                            <a href="/corporate/">Corporate Licensing</a>
+                            <a href="/modes/drone-processing/">Drone Processing</a>
+                            <a href="/modes/gpr-processing/">GPR Subsurface</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/pilot-services/">Pilot Services</a>
+                            <a href="/reports/">Reports &amp; Analysis</a>
+                            <a href="/modes/stockpile-mining/">Stockpiles &amp; Mining</a>
+                        </div>
+                    </div>
+                </div>
+            </details>
+            <a href="https://scouttract.com/login" class="btn btn-outline">Sign In</a>
+            <a href="https://scouttract.com/request-access" class="btn btn-fill nav-req">Request Access</a>
+        </div>
+    </header>
 <main>
 <section class="hero-split">
   <div class="hero-left">
@@ -206,6 +309,7 @@ footer .foot-links a:hover{color:var(--brand-terra)}
   </div>
   <div class="hero-right"><img src="/img/mode-games-event.jpg" alt="Group of people participating in an outdoor mobile adventure game" data-swap-slot="games-hero" fetchpriority="high"></div>
 </section>
+
 <section class="block explorer" id="capabilities">
   <div class="sec-head"><h2>Explore Game Types</h2><p>Discover four dynamic game modes designed to gamify road trips, festivals, and trail networks with interactive, real-world validations.</p></div>
   <div class="tabs" role="tablist" aria-label="Games capabilities"><button class="tab" role="tab" data-tabs id="tab-games-0" aria-controls="panel-games-0" aria-selected="true" tabindex="0">Poker Runs</button><button class="tab" role="tab" data-tabs id="tab-games-1" aria-controls="panel-games-1" aria-selected="false" tabindex="-1">Bingo Boards</button><button class="tab" role="tab" data-tabs id="tab-games-2" aria-controls="panel-games-2" aria-selected="false" tabindex="-1">Passports</button><button class="tab" role="tab" data-tabs id="tab-games-3" aria-controls="panel-games-3" aria-selected="false" tabindex="-1">Adventure Games</button><button class="tab" role="tab" data-tabs id="tab-games-4" aria-controls="panel-games-4" aria-selected="false" tabindex="-1">Verification</button></div>
@@ -226,26 +330,78 @@ footer .foot-links a:hover{color:var(--brand-terra)}
       <figure><img src="/img/showcase-3d-inspection.jpg" alt="Participant scanning a QR code to validate a checkpoint" data-swap-slot="games-tab-5" loading="lazy"></figure>
     </div>
 </section>
+
 <section class="block steps-int" id="interactive">
   <div class="sec-head"><h2>Build Your Event</h2><p>Creating a thrilling outdoor game is simple for verified organizers, from setting rules to watching the live action unfold.</p></div>
   <div class="sw">
-    <div class="sw-list" role="tablist" aria-label="Build Your Event"><button class="sw-btn" role="tab" aria-selected="true" data-img="/img/extra-facade-inspection.jpg" data-alt="Request Organizer Access"><span class="n">01</span><span><strong>Request Organizer Access</strong><span class="t">Apply through the organizer sign-up to become a verified creator, ensuring events remain safe and high-quality.</span></span></button><button class="sw-btn" role="tab" aria-selected="false" data-img="/img/showcase-drone-field.jpg" data-alt="Configure Challenges"><span class="n">02</span><span><strong>Configure Challenges</strong><span class="t">Set up your Poker Run or Bingo board, choosing sequential flows or any-order checkpoints with multi-modal validations.</span></span></button><button class="sw-btn" role="tab" aria-selected="false" data-img="/img/mode-games-event.jpg" data-alt="Launch and Play"><span class="n">03</span><span><strong>Launch and Play</strong><span class="t">Publish the event and watch solo players or teams compete on live mobile leaderboards in real time.</span></span></button></div>
+    <div class="sw-list" role="tablist" aria-label="Build Your Event"><button class="sw-btn" role="tab" aria-selected="true" data-img="/img/extra-facade-inspection.jpg" data-alt="Request Organizer Access"><span class="n">01</span><span><strong>Request Organizer Access</strong><span class="t">Apply through the organizer sign-up to become a verified creator, ensuring events remain high-quality.</span></span></button><button class="sw-btn" role="tab" aria-selected="false" data-img="/img/showcase-drone-field.jpg" data-alt="Configure Challenges"><span class="n">02</span><span><strong>Configure Challenges</strong><span class="t">Set up your Poker Run or Bingo board, choosing sequential flows or any-order checkpoints with multi-modal validations.</span></span></button><button class="sw-btn" role="tab" aria-selected="false" data-img="/img/mode-games-event.jpg" data-alt="Launch and Play"><span class="n">03</span><span><strong>Launch and Play</strong><span class="t">Publish the event and watch solo players or teams compete on live mobile leaderboards in real time.</span></span></button></div>
     <div class="sw-fig"><img id="sw-img" src="/img/extra-facade-inspection.jpg" alt="Request Organizer Access" data-swap-slot="games-steps" loading="lazy"></div>
   </div>
 </section>
+
+<section class="block" style="background:#fff">
+  <div class="sec-head"><h2>Interactive Game Interface</h2><p>Everything you need to join, create, and manage outdoor events directly from the map.</p></div>
+  <div class="shot-grid" style="max-width: 800px; margin: 0 auto; padding: 0 5%;">
+    <figure class="shot">
+      <img src="/img/screens/games-mode-mobile.png" alt="Games Mode Mobile Interface" loading="lazy" width="390" style="max-height:640px;object-fit:contain">
+      <figcaption>Browse nearby hunts or build your own from the field</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" id="game-screens" style="background:var(--brand-cream)">
+  <div class="sec-head"><h2>From Setup to Gameplay</h2><p>Intuitive tools let you build, preview, and deploy interactive adventures seamlessly.</p></div>
+  <div class="shot-grid" style="display:flex; flex-wrap:wrap; gap:20px; justify-content:center; max-width: 1200px; margin: 0 auto;">
+     <figure class="shot">
+       <img src="/img/screens/games-home-hunt-setup-mobile.webp" alt="Choosing a template to create a home hunt" loading="lazy" width="390" style="max-height:640px;object-fit:contain">
+       <figcaption>Choose a template to quickly create home hunts</figcaption>
+     </figure>
+     <figure class="shot">
+       <img src="/img/screens/games-create-mobile.webp" alt="Creating a game and adding stops with clues" loading="lazy" width="390" style="max-height:640px;object-fit:contain">
+       <figcaption>Create custom games and drop checkpoint pins</figcaption>
+     </figure>
+     <figure class="shot">
+       <img src="/img/screens/games-preview-mobile.webp" alt="Preview of a scavenger hunt game in Games mode" loading="lazy" width="390" style="max-height:640px;object-fit:contain">
+       <figcaption>Preview the scavenger hunt flow before publishing</figcaption>
+     </figure>
+     <figure class="shot">
+       <img src="/img/screens/games-active-hunt-mobile.webp" alt="Playing a saved game hunt with a checkpoint and check-in" loading="lazy" width="390" style="max-height:640px;object-fit:contain">
+       <figcaption>Active gameplay with location-based check-ins</figcaption>
+     </figure>
+  </div>
+</section>
+
 <section class="block" id="how">
   <div class="sec-head"><h2>The Organizer&#x27;s Playbook</h2></div>
-  <div class="journey-grid"><div class="jstep"><div class="num">01</div><h3>Gain Approval</h3><p>Submit your credentials to become an verified organizer and access the custom hunt configuration dashboard.</p></div><div class="jstep"><div class="num">02</div><h3>Build Clues and Stops</h3><p>Map out your checkpoints, draft engaging clues, and assign GPS or QR validations to each location.</p></div><div class="jstep"><div class="num">03</div><h3>Host the Event</h3><p>Invite participants to join via the app, tracking their progress and awarding digital badges as they complete challenges.</p></div></div>
+  <div class="journey-grid"><div class="jstep"><div class="num">01</div><h3>Gain Approval</h3><p>Submit your credentials to become a verified organizer and access the custom hunt configuration dashboard.</p></div><div class="jstep"><div class="num">02</div><h3>Build Clues and Stops</h3><p>Map out your checkpoints, draft engaging clues, and assign GPS or QR validations to each location.</p></div><div class="jstep"><div class="num">03</div><h3>Host the Event</h3><p>Invite participants to join via the app, tracking their progress and awarding digital badges as they complete challenges.</p></div></div>
 </section>
+
 <section class="block caps" id="features">
   <div class="sec-head"><h2>Adventure-Ready Capabilities</h2></div>
-  <div class="cap-grid"><div class="cap"><div class="dot" aria-hidden="true">1</div><h3>Dynamic Leaderboards</h3><p>Fuel competition with real-time score updates that allow teams to see their rankings shift as they clear checkpoints.</p></div><div class="cap"><div class="dot" aria-hidden="true">2</div><h3>Flexible Routing Options</h3><p>Force participants along a strict narrative path or allow them to strategize their own route by hitting checkpoints in any order.</p></div><div class="cap"><div class="dot" aria-hidden="true">3</div><h3>Solo &amp; Team Groupings</h3><p>Host events tailored for individual speedrunners or configure collaborative team accounts for group problem-solving.</p></div><div class="cap"><div class="dot" aria-hidden="true">4</div><h3>Works with Trek</h3><p>Allow users already navigating the trails with Trek mode to seamlessly jump into active games without switching apps.</p></div><div class="cap"><div class="dot" aria-hidden="true">5</div><h3>Event Quality Control</h3><p>Maintain a premium experience by ensuring only verified, event organizers can publish public events.</p></div><div class="cap"><div class="dot" aria-hidden="true">6</div><h3>Photo Proof Galleries</h3><p>Collect hilarious and creative photo submissions from players completing challenges to use for post-event marketing.</p></div><div class="cap"><div class="dot" aria-hidden="true">7</div><h3>Scalable Participant Limits</h3><p>Host anything from a small 10-person corporate scavenger hunt to a massive 500-rider charity Poker Run.</p></div><div class="cap"><div class="dot" aria-hidden="true">8</div><h3>Digital Badge Rewards</h3><p>Incentivize completion by awarding unique, collectible digital badges to player profiles upon finishing regional passports.</p></div></div>
+  <div class="cap-grid"><div class="cap"><div class="dot" aria-hidden="true">1</div><h3>Dynamic Leaderboards</h3><p>Fuel competition with real-time score updates that allow teams to see their rankings shift as they clear checkpoints.</p></div><div class="cap"><div class="dot" aria-hidden="true">2</div><h3>Flexible Routing Options</h3><p>Force participants along a strict narrative path or allow them to strategize their own route by hitting checkpoints in any order.</p></div><div class="cap"><div class="dot" aria-hidden="true">3</div><h3>Solo &amp; Team Groupings</h3><p>Host events tailored for individual speedrunners looking to top the charts, or configure collaborative team accounts for group problem-solving, where members can coordinate to tackle multi-stop challenges together.</p></div><div class="cap"><div class="dot" aria-hidden="true">4</div><h3>Works with Trek</h3><p>Allow users already navigating the trails with Trek mode to seamlessly jump into active games without switching apps, utilizing full functionality natively.</p></div><div class="cap"><div class="dot" aria-hidden="true">5</div><h3>Event Quality Control</h3><p>Maintain a premium experience by ensuring only verified event organizers can publish public events.</p></div><div class="cap"><div class="dot" aria-hidden="true">6</div><h3>Photo Proof Galleries</h3><p>Collect hilarious and creative photo submissions from players completing challenges to use for post-event marketing and sharing.</p></div><div class="cap"><div class="dot" aria-hidden="true">7</div><h3>Scalable Participant Limits</h3><p>Host anything from a small 10-person corporate scavenger hunt to a massive 500-rider charity Poker Run with robust organizer tools.</p></div><div class="cap"><div class="dot" aria-hidden="true">8</div><h3>Digital Badge Rewards</h3><p>Incentivize completion by awarding unique, collectible digital badges to player profiles upon finishing regional passports or challenges.</p></div></div>
 </section>
+
+<section class="block" id="geocaching-integration">
+  <div class="sec-head">
+    <h2>Combine Events with Geocaching</h2>
+    <p>Players and organizers can expand their adventure by combining competitive game events with exploring built-in ScoutTract geocaches. Discover hidden digital logbooks, stakeout caches with direction and distance, and elevate any road trip.</p>
+    <p>We are also expanding this functionality. A dedicated <a href="/modes/geocaching/">Geocaching mode</a> <span class="badge-testing">In testing</span> features private home hunts, proximity collection, advanced filtering, and multi-stop trails with stage progress.</p>
+  </div>
+  <div class="shot-grid" style="display:flex; justify-content:center; margin-top: 2rem;">
+    <figure class="shot">
+       <img src="/img/screens/geocaching-nearby-mobile.webp" alt="Nearby digital caches in Geocaching mode" loading="lazy" width="390" style="max-height:640px;object-fit:contain">
+       <figcaption>Find nearby geocaches directly from the map</figcaption>
+    </figure>
+  </div>
+</section>
+
 <section class="gallery" aria-label="Games gallery"><figure><div class="circle-crop"><img src="/img/mode-games-event.jpg" alt="Games" data-swap-slot="games-gallery-1" loading="lazy"></div><figcaption class="crop-label">Games</figcaption></figure><figure><div class="arch-crop"><img src="/img/mode-tread-offroad.jpg" alt="Poker Runs" data-swap-slot="games-gallery-2" loading="lazy"></div><figcaption class="crop-label">Poker Runs</figcaption></figure><figure><div class="soft-crop"><img src="/img/showcase-outdoor-field.jpg" alt="Bingo Boards" data-swap-slot="games-gallery-3" loading="lazy"></div><figcaption class="crop-label">Bingo Boards</figcaption></figure></section>
+
 <section class="block" id="related" style="background:var(--brand-cream)">
   <div class="sec-head"><h2>Explore related modes</h2></div>
   <div class="mode-grid"><a class="mode-card" href="/modes/trek/"><div class="ph"><img src="/img/mode-trek-trail.jpg" alt="Hikers navigating a forest trail using a mobile map" data-swap-slot="card-trek" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Trek</h3><p>Combining smart offline corridor map packs with robust navigation, built-in safety features, and a dedicated…</p><span class="go">Explore Trek &rarr;</span></div></a><a class="mode-card" href="/modes/scout/"><div class="ph"><img src="/img/mode-trek-trail.jpg" alt="Hiker using the Scout app on a remote trail" data-swap-slot="card-scout" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Scout</h3><p>Start your journey with the foundational Scout app. Access essential field navigation tools, share your location…</p><span class="go">Explore Scout &rarr;</span></div></a><a class="mode-card" href="/modes/hunt-fish/"><div class="ph"><img src="/img/mode-hunt-fish.jpg" alt="Hunter using a mobile device for map navigation in a wooded area" data-swap-slot="card-hunt-fish" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Hunt &amp; Fish</h3><p>Built for cold mornings and single-handed mobile control, giving hunters and anglers instant access to essential…</p><span class="go">Explore Hunt &amp; Fish &rarr;</span></div></a></div>
 </section>
+
 <section class="closing-cta">
   <h2>Ready to Build an Adventure?</h2>
   <p>Apply for organizer access and start designing your next interactive outdoor event.</p>
@@ -257,10 +413,29 @@ footer .foot-links a:hover{color:var(--brand-terra)}
 </section>
 </main>
 <footer>
-    <nav class="foot-links" aria-label="Footer"><a href="/">Home</a><a href="/modes/">All Modes</a><a href="/modes/scout/">Scout</a><a href="/modes/survey/">Survey</a><a href="/modes/land/">Land</a><a href="/modes/drone/">Drone</a><a href="/modes/gpr/">GPR</a><a href="/modes/hunt-fish/">Hunt &amp; Fish</a><a href="/modes/trek/">Trek</a><a href="/modes/tread/">Tread</a><a href="/modes/rescue/">Rescue</a><a href="/modes/games/">Games</a></nav>
-    <p class="disclaimer">Deliverables are not survey-grade unless stamped by a licensed surveyor.<br>
-    &copy; <span id="yr"></span> Scout Mapping Services, LLC. All rights reserved.</p>
-</footer>
+        <nav class="foot-links" aria-label="Footer">
+            <a href="/">Home</a>
+            <a href="/modes/">All Modes</a>
+            <a href="/modes/drone/">Drone</a>
+            <a href="/modes/games/">Games</a>
+            <a href="/modes/geocaching/">Geocaching</a>
+            <a href="/modes/gpr/">GPR</a>
+            <a href="/modes/hunt-fish/">Hunt &amp; Fish</a>
+            <a href="/modes/land/">Land</a>
+            <a href="/modes/rescue/">Rescue</a>
+            <a href="/modes/scout/">Scout</a>
+            <a href="/modes/survey/">Survey</a>
+            <a href="/modes/tread/">Tread</a>
+            <a href="/modes/trek/">Trek</a>
+            <a href="/modes/client-portal/">Client Portal</a>
+            <a href="/modes/pilot-portal/">Pilot Portal</a>
+            <a href="/modes/av-portal/">A/V Portal</a>
+            <a href="/reports/">Reports</a>
+            <a href="/corporate/">Corporate</a>
+        </nav>
+        <p class="disclaimer">Deliverables are not survey-grade unless stamped by a licensed surveyor.<br>
+        © <span id="yr"></span> Scout Mapping Services, LLC. All rights reserved.</p>
+    </footer>
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear() || 2026;
 (function () {
