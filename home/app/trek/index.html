@@ -171,61 +171,213 @@ footer .foot-links a:hover{color:var(--brand-terra)}
 @media (max-width:480px){header.nav{padding:.75rem 3.5%;gap:.4rem}.nav-logo{font-size:.98rem;white-space:normal}header.nav .btn,.modes-menu>summary{padding:.46rem .62rem;font-size:.8rem}.nav-right{gap:.32rem}
  .modes-panel{position:fixed;left:.75rem;right:.75rem;top:calc(var(--mobile-header-h,64px) + .4rem);width:auto;max-height:calc(100vh - var(--mobile-header-h,64px) - 1.2rem)}}
 @media (max-width:350px){.nav-logo{font-size:.9rem}header.nav .btn,.modes-menu>summary{padding:.42rem .5rem;font-size:.76rem}}
+</style><style>
+/* Status Badges */
+.badge-testing {
+    display: inline-block;
+    background: #555;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 12px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    font-family: var(--sans);
+}
+.badge-soon {
+    display: inline-block;
+    background: var(--brand-terra);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 12px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    font-family: var(--sans);
+}
+
+/* Screenshot Figures & Galleries */
+.shot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+.shot {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+.shot img {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 1px solid #ece7de;
+    object-fit: cover;
+}
+.shot figcaption {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.75rem;
+    font-style: italic;
+    font-family: var(--serif);
+}
+@media (max-width: 600px) {
+    .shot-grid {
+        grid-template-columns: 1fr;
+    }
+}
 </style>
+<style id="screenshot-display-fix">.panel figure.shot{height:auto;max-height:none;border-radius:12px;overflow:visible;padding:0;order:0}.panel figure.shot img{width:100%;height:auto;max-height:640px;object-fit:contain;object-position:center}</style>
 </head>
 <body>
 <header class="nav">
-    <a href="/" class="nav-logo">Scout Mapping &amp; ScoutTract</a>
-    <div class="nav-right">
-        <details class="modes-menu">
-            <summary aria-label="Modes menu">Modes</summary>
-            <div class="modes-panel">
-                <div class="top-links"><a href="/">Home</a><a href="/modes/">All Modes &amp; Services</a></div>
-                <div class="grp">Modes</div>
-                <div class="cols"><div class="col"><a href="/modes/scout/">Scout</a><a href="/modes/survey/">Survey</a><a href="/modes/land/">Land</a><a href="/modes/drone/">Drone</a><a href="/modes/gpr/">GPR</a></div><div class="col"><a href="/modes/hunt-fish/">Hunt &amp; Fish</a><a href="/modes/trek/" aria-current="page">Trek</a><a href="/modes/tread/">Tread</a><a href="/modes/rescue/">Rescue</a><a href="/modes/games/">Games</a></div></div>
-                <div class="grp">Services</div>
-                <div class="cols"><div class="col"><a href="/modes/drone-processing/">Drone Processing &amp; 3D Models</a><a href="/modes/gpr-processing/">GPR Subsurface Processing</a><a href="/modes/stockpile-mining/">Stockpiles &amp; Mining</a></div><div class="col"><a href="/modes/pilot-services/">Pilot Services</a><a href="/modes/photo-video/">Photo, Video &amp; Audio Studio</a><a href="/modes/consulting/">Consulting</a></div></div>
-            </div>
-        </details>
-        <a href="https://scouttract.com/login" class="btn btn-outline">Sign In</a>
-        <a href="https://scouttract.com/request-access" class="btn btn-fill nav-req">Request Access</a>
-    </div>
-</header>
+        <a href="/" class="nav-logo">Scout Mapping &amp; ScoutTract</a>
+        <div class="nav-right">
+            <details class="modes-menu">
+                <summary aria-label="Modes menu">Modes</summary>
+                <div class="modes-panel">
+                    <div class="top-links"><a href="/">Home</a><a href="/modes/">All Modes &amp; Services</a></div>
+                    <div class="grp">Modes</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/drone/">Drone</a>
+                            <a href="/modes/games/">Games</a>
+                            <a href="/modes/geocaching/">Geocaching <span class="badge-testing">In testing</span></a>
+                            <a href="/modes/gpr/">GPR</a>
+                            <a href="/modes/hunt-fish/">Hunt &amp; Fish</a>
+                            <a href="/modes/land/">Land</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/rescue/">Rescue</a>
+                            <a href="/modes/scout/">Scout</a>
+                            <a href="/modes/survey/">Survey</a>
+                            <a href="/modes/tread/">Tread</a>
+                            <a href="/modes/trek/">Trek</a>
+                        </div>
+                    </div>
+                    <div class="grp">Portals</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/av-portal/">A/V Media Portal</a>
+                            <a href="/modes/client-portal/">Client Portal</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/pilot-portal/">Pilot Portal</a>
+                        </div>
+                    </div>
+                    <div class="grp">Services &amp; Corporate</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/consulting/">Consulting</a>
+                            <a href="/corporate/">Corporate Licensing</a>
+                            <a href="/modes/drone-processing/">Drone Processing</a>
+                            <a href="/modes/gpr-processing/">GPR Subsurface</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/pilot-services/">Pilot Services</a>
+                            <a href="/reports/">Reports &amp; Analysis</a>
+                            <a href="/modes/stockpile-mining/">Stockpiles &amp; Mining</a>
+                        </div>
+                    </div>
+                </div>
+            </details>
+            <a href="https://scouttract.com/login" class="btn btn-outline">Sign In</a>
+            <a href="https://scouttract.com/request-access" class="btn btn-fill nav-req">Request Access</a>
+        </div>
+    </header>
+
 <main>
 <section class="hero-split">
   <div class="hero-left">
     <p class="crumb"><a href="/">Home</a> / <a href="/modes/">Modes</a> / Trek</p>
     <span class="eyebrow">Trek Mode</span>
     <h1 class="editorial-title">Confidence on Every Ridge and Trail</h1>
-    <p class="editorial-sub">Combining smart offline corridor map packs with robust navigation, built-in safety features, and a dedicated geocaching layer for outdoor enthusiasts.</p>
+    <p class="editorial-sub">Combining smart offline corridor map packs with robust navigation, built-in safety features, party communication, and a dedicated geocaching layer for outdoor enthusiasts.</p>
     <ul class="chips" aria-label="Who it's for"><li>Hikers</li><li>Backpackers</li><li>Trail Runners</li><li>Paddlers</li><li>Geocachers</li></ul>
     <div class="hero-actions">
-      <a href="https://scouttract.com/request-access" class="btn btn-fill">Request Access</a>
+      <a href="/modes/client-portal/" class="btn btn-fill">Client Portal</a>
       <a href="#capabilities" class="btn btn-outline">Explore Features</a>
     </div>
   </div>
   <div class="hero-right"><img src="/img/mode-trek-trail.jpg" alt="Hikers navigating a forest trail using a mobile map" data-swap-slot="trek-hero" fetchpriority="high"></div>
 </section>
+
 <section class="block explorer" id="capabilities">
-  <div class="sec-head"><h2>Discover Trek Features</h2><p>Venture off the grid safely with downloadable trail corridors, vibrant mapping tools, and exclusive access to outdoor treasure-hunting adventures.</p></div>
-  <div class="tabs" role="tablist" aria-label="Trek capabilities"><button class="tab" role="tab" data-tabs id="tab-trek-0" aria-controls="panel-trek-0" aria-selected="true" tabindex="0">Offline Packs</button><button class="tab" role="tab" data-tabs id="tab-trek-1" aria-controls="panel-trek-1" aria-selected="false" tabindex="-1">Geocaching</button><button class="tab" role="tab" data-tabs id="tab-trek-2" aria-controls="panel-trek-2" aria-selected="false" tabindex="-1">Trail Safety</button><button class="tab" role="tab" data-tabs id="tab-trek-3" aria-controls="panel-trek-3" aria-selected="false" tabindex="-1">Paddling Ready</button><button class="tab" role="tab" data-tabs id="tab-trek-4" aria-controls="panel-trek-4" aria-selected="false" tabindex="-1">Event Games</button></div>
+  <div class="sec-head"><h2>Discover Trek Features</h2><p>Venture off the grid safely with downloadable trail corridors, vibrant mapping tools, party communication, and exclusive access to outdoor treasure-hunting adventures.</p></div>
+  <div class="tabs" role="tablist" aria-label="Trek capabilities">
+    <button class="tab" role="tab" data-tabs id="tab-trek-0" aria-controls="panel-trek-0" aria-selected="true" tabindex="0">Offline Packs</button>
+    <button class="tab" role="tab" data-tabs id="tab-trek-1" aria-controls="panel-trek-1" aria-selected="false" tabindex="-1">Safety Built-In</button>
+    <button class="tab" role="tab" data-tabs id="tab-trek-2" aria-controls="panel-trek-2" aria-selected="false" tabindex="-1">Party Comms</button>
+    <button class="tab" role="tab" data-tabs id="tab-trek-3" aria-controls="panel-trek-3" aria-selected="false" tabindex="-1">Geocaching</button>
+    <button class="tab" role="tab" data-tabs id="tab-trek-4" aria-controls="panel-trek-4" aria-selected="false" tabindex="-1">Event Games</button>
+    <button class="tab" role="tab" data-tabs id="tab-trek-5" aria-controls="panel-trek-5" aria-selected="false" tabindex="-1">Stewardship</button>
+  </div>
+  
   <div class="panel" role="tabpanel" id="panel-trek-0" aria-labelledby="tab-trek-0">
-      <div><h3>Smart Corridor Map Packs</h3><p>Pre-download lean, efficient offline maps focusing purely on your intended route. By capturing a one-mile hiking buffer or two-mile biking buffer, you save device storage while ensuring you always have clear topographic guidance when cell service inevitably drops.</p><ul><li>Storage-efficient corridor downloads</li><li>Dedicated one-mile hiking buffers</li><li>Two-mile biking and paddling buffers</li><li>Seamless offline transition</li></ul></div>
-      <figure><img src="/img/hero-aerial-mapping.jpg" alt="Topographic map corridor download interface" data-swap-slot="trek-tab-1" loading="lazy"></figure>
-    </div><div class="panel" role="tabpanel" id="panel-trek-1" aria-labelledby="tab-trek-1" hidden>
-      <div><h3>ScoutTract-Owned Geocaching</h3><p>Join a vibrant community of modern explorers with our dedicated geocaching layer. Access exclusive ScoutTract-owned cache listings complete with digital logbooks, vivid cache photos, and precise stakeout navigation tools designed to make every discovery rewarding.</p><ul><li>Exclusive cache location listings</li><li>Integrated digital signing logs</li><li>Photo galleries of hidden caches</li><li>Precision stakeout guidance</li></ul></div>
-      <figure><img src="/img/showcase-outdoor-field.jpg" alt="User uncovering a hidden geocache using a mobile device" data-swap-slot="trek-tab-2" loading="lazy"></figure>
-    </div><div class="panel" role="tabpanel" id="panel-trek-2" aria-labelledby="tab-trek-2" hidden>
-      <div><h3>Built-In Safety Tools</h3><p>Hike with peace of mind knowing that robust built-in Scout safety tools are monitoring your journey. Engage power-saving modes for extended wilderness trips and rely on integrated safety systems designed specifically for unpredictable remote environments.</p><ul><li>Integrated built-in safety features</li><li>Reliable remote environment tracking</li><li>Extended battery conservation modes</li><li>Peace of mind on isolated ridges</li></ul></div>
-      <figure><img src="/img/mode-rescue-team.jpg" alt="Hiker checking built-in safety status on a trail" data-swap-slot="trek-tab-3" loading="lazy"></figure>
-    </div><div class="panel" role="tabpanel" id="panel-trek-3" aria-labelledby="tab-trek-3" hidden>
-      <div><h3>Waterways &amp; Stewardship</h3><p>Take your adventures from the dirt to the water. The Trek architecture is uniquely designed to support paddling routes, river navigation, and trail stewardship reporting, allowing users to actively map out local rivers, lakes, and conservation tasks.</p><ul><li>Support for river and lake routes</li><li>Canoe and kayak navigation tools</li><li>Trail condition stewardship logging</li><li>Community conservation support</li></ul></div>
-      <figure><img src="/img/extra-3d-terrain-model.jpg" alt="Paddler viewing river map routes" data-swap-slot="trek-tab-4" loading="lazy"></figure>
-    </div><div class="panel" role="tabpanel" id="panel-trek-4" aria-labelledby="tab-trek-4" hidden>
-      <div><h3>ScoutTract Games Integration</h3><p>Turn your weekend hike into an interactive experience. Active Trek users can effortlessly jump straight into ScoutTract Games events, combining rigorous trail navigation with exciting scavenger hunts, photo challenges, and community leaderboards in local parks.</p><ul><li>Seamless access to Games mode</li><li>Join park-based scavenger hunts</li><li>Compete on community leaderboards</li><li>Interactive trail milestone challenges</li></ul></div>
-      <figure><img src="/img/mode-games-event.jpg" alt="Hikers participating in a trail-based event game" data-swap-slot="trek-tab-5" loading="lazy"></figure>
+    <div><h3>Smart Corridor Map Packs</h3><p>Pre-download lean, efficient offline maps focusing purely on your intended route. By capturing a one-mile hiking buffer or two-mile biking buffer, you save device storage while ensuring you always have clear topographic guidance when cell service drops.</p><ul><li>Storage-efficient corridor downloads</li><li>Navigate handoff for seamless offline transition</li><li>Power saving modes available</li><li>Dedicated one-mile hiking buffers</li></ul></div>
+    <div class="shot-grid">
+      <figure class="shot">
+        <img src="/img/screens/trek-map-mobile.webp" alt="Trek mode map interface for hiking and biking" loading="lazy" width="390" style="max-height:640px;object-fit:contain">
+        <figcaption>Trek map showing outdoor navigation trails.</figcaption>
+      </figure>
     </div>
+  </div>
+  
+  <div class="panel" role="tabpanel" id="panel-trek-1" aria-labelledby="tab-trek-1" hidden>
+    <div><h3>Personal Safety Tools</h3><p>Safety is not a subscription. Hike with peace of mind knowing that robust built-in Scout safety tools are monitoring your journey. Featuring an SOS button that shares your GPS location with your party and emergency contacts, check-in timers with overdue escalation, and crash/fall detection profiles (biking, off-road) with an "I'm OK" cancel countdown. For offline SOS, the alert stays on the user's phone and is sent to others only when connectivity returns.</p><ul><li>In-app SOS and emergency contacts</li><li>Offline Survive safety checklists & Get Out emergency card</li><li>Crash and fall detection alerts</li><li>Back-to-truck navigation</li></ul></div>
+    <div class="shot-grid">
+      <figure class="shot">
+        <img src="/img/screens/safety-checkin-mobile.webp" alt="Safety check-in timer and trip plan interface" loading="lazy" width="390" style="max-height:640px;object-fit:contain">
+        <figcaption>Built-in safety monitoring and check-in tools.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="panel-trek-2" aria-labelledby="tab-trek-2" hidden>
+    <div><h3>Stay Connected with Your Party</h3><p>Keep your group together even when the trail forks. Create private invite-only parties via link or QR code, featuring opt-in live location sharing per member, shared pins, and a full party chat. You can send push-to-talk voice clips, text, and see read markers ("Seen by").</p><ul><li>Private invite-only parties</li><li>Live member location sharing on the map</li><li>Push-to-talk voice clips in the party feed</li><li>Party SOS: alert everyone with offline queue support</li></ul></div>
+    <div class="shot-grid">
+      <figure class="shot">
+        <img src="/img/screens/hunt-weather-mobile.webp" alt="Weather conditions and forecast" loading="lazy" width="390" style="max-height:640px;object-fit:contain">
+        <figcaption>Check weather forecasts before communicating trail plans.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="panel-trek-3" aria-labelledby="tab-trek-3" hidden>
+    <div><h3>ScoutTract Geocaching</h3><p>Join a vibrant community of modern explorers. Access exclusive ScoutTract cache listings inside Trek, complete with digital logbooks and precise stakeout navigation tools (direction and distance) designed to make every discovery rewarding. <br><br><em>Note: A dedicated Geocaching mode featuring multi-stop trails and private home hunts is currently <span class="badge-testing">In testing</span>.</em></p><ul><li>Exclusive cache location listings</li><li>Integrated digital signing logs</li><li>Precision stakeout guidance</li><li>Dedicated mode <span class="badge-testing">In testing</span></li></ul></div>
+    <div class="shot-grid">
+      <figure class="shot">
+        <img src="/img/screens/geocaching-mode-mobile.png" alt="Geocaching mode map interface" loading="lazy" width="390" style="max-height:640px;object-fit:contain">
+        <figcaption>Geocaching map layer <span class="badge-testing">In testing</span>.</figcaption>
+      </figure>
+    </div>
+  </div>
+  
+  <div class="panel" role="tabpanel" id="panel-trek-4" aria-labelledby="tab-trek-4" hidden>
+    <div><h3>ScoutTract Games Integration</h3><p>Turn your weekend hike into an interactive experience. Active Trek users can effortlessly jump straight into ScoutTract Games events, combining rigorous trail navigation with guided Adventure Games, scavenger hunts, and community leaderboards in local parks.</p><ul><li>Seamless access to Games mode</li><li>Join park-based scavenger hunts</li><li>Checkpoint verification by GPS or photo</li><li>Digital badges and solo or team play</li></ul></div>
+    <div class="shot-grid">
+      <figure class="shot">
+        <img src="/img/screens/games-active-hunt-mobile.webp" alt="Active hunt game with a checkpoint and check-in" loading="lazy" width="390" style="max-height:640px;object-fit:contain">
+        <figcaption>Playing an active interactive scavenger hunt.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="panel-trek-5" aria-labelledby="tab-trek-5" hidden>
+    <div><h3>Waterways &amp; Stewardship</h3><p>Take your adventures from the dirt to the water. The Trek architecture is uniquely designed to support paddling routes, river navigation, and trail stewardship reporting, allowing users to actively map out local rivers, lakes, and conservation tasks.</p><ul><li>Support for river and lake routes</li><li>Canoe and kayak navigation tools</li><li>Trail condition stewardship logging</li><li>Community conservation support</li></ul></div>
+    <figure><img src="/img/extra-3d-terrain-model.jpg" alt="Paddler viewing river map routes" data-swap-slot="trek-tab-6" loading="lazy"></figure>
+  </div>
 </section>
+
 <section class="block compare" id="interactive">
   <div class="sec-head"><h2>The Power of Corridor Maps</h2><p>See how our smart offline corridors focus entirely on your path, stripping away useless gigabytes of unneeded map data.</p></div>
   <div class="cmp">
@@ -236,34 +388,81 @@ footer .foot-links a:hover{color:var(--brand-terra)}
     <input type="range" min="0" max="100" value="50" id="cmp-range" aria-label="Drag to compare Heavy Regional Map and Lean Offline Corridor">
   </div>
 </section>
-<section class="block" id="how">
-  <div class="sec-head"><h2>Hitting the Trail</h2></div>
-  <div class="journey-grid"><div class="jstep"><div class="num">01</div><h3>Download Your Corridor</h3><p>Select your intended trail and cache a lean, buffered offline map before leaving cellular coverage.</p></div><div class="jstep"><div class="num">02</div><h3>Hike with Protection</h3><p>Enable battery-saving features and utilize live elevation tools alongside built-in safety monitoring.</p></div><div class="jstep"><div class="num">03</div><h3>Play and Discover</h3><p>Hunt down exclusive ScoutTract geocaches, sign digital logbooks, or join interactive event games along your route.</p></div></div>
-</section>
+
 <section class="block caps" id="features">
   <div class="sec-head"><h2>Trek Navigation Capabilities</h2></div>
-  <div class="cap-grid"><div class="cap"><div class="dot" aria-hidden="true">1</div><h3>Live Elevation Tracking</h3><p>Monitor your ascent and descent profiles in real-time to properly pace yourself on rigorous mountain ridges.</p></div><div class="cap"><div class="dot" aria-hidden="true">2</div><h3>Custom Waypoint Dropping</h3><p>Mark key trail intersections, water sources, and scenic overlooks to easily find them on your return trip.</p></div><div class="cap"><div class="dot" aria-hidden="true">3</div><h3>Efficient Route Logging</h3><p>Record your exact footpath without draining your device battery, creating a shareable map of your day&#x27;s journey.</p></div><div class="cap"><div class="dot" aria-hidden="true">4</div><h3>Geocache Stakeout</h3><p>Use specialized directional arrows and distance readouts to zero in on hidden caches in heavy brush.</p></div><div class="cap"><div class="dot" aria-hidden="true">5</div><h3>Offline Independence</h3><p>Rely entirely on downloaded corridor packs when venturing deep into valleys and canyons lacking cell reception.</p></div><div class="cap"><div class="dot" aria-hidden="true">6</div><h3>Multi-Modal Support</h3><p>Switch effortlessly between hiking, trail running, and paddling modes to match your specific outdoor activity.</p></div><div class="cap"><div class="dot" aria-hidden="true">7</div><h3>Stewardship Reporting</h3><p>Flag downed trees, washed-out bridges, or trail damage to assist local park authorities and community groups.</p></div><div class="cap"><div class="dot" aria-hidden="true">8</div><h3>Event Transitioning</h3><p>Easily flip from solo wilderness navigation into competitive, organized park games with a single tap.</p></div></div>
+  <div class="cap-grid">
+    <div class="cap"><div class="dot" aria-hidden="true">1</div><h3>Live Elevation Tracking</h3><p>Monitor your ascent and descent profiles in real-time to properly pace yourself on rigorous mountain ridges.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">2</div><h3>Custom Waypoint Dropping</h3><p>Mark key trail intersections, water sources, and scenic overlooks to easily find them on your return trip.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">3</div><h3>Efficient Route Logging</h3><p>Record your exact footpath without draining your device battery, creating a shareable map of your journey.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">4</div><h3>Geocache Stakeout</h3><p>Use specialized directional arrows and distance readouts to zero in on hidden caches in heavy brush.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">5</div><h3>Offline Independence</h3><p>Rely entirely on downloaded corridor packs when venturing deep into valleys and canyons lacking cell reception.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">6</div><h3>Party Management</h3><p>Invite friends via QR code, share pins instantly, and communicate with push-to-talk voice clips.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">7</div><h3>Safety Protocols</h3><p>Built-in crash detection, offline-queued SOS alerts, and overdue check-in escalations.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">8</div><h3>Stewardship Reporting</h3><p>Flag downed trees, washed-out bridges, or trail damage to assist local authorities and community groups.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">9</div><h3>Multi-Modal Support</h3><p>Switch effortlessly between hiking, trail running, and paddling modes to match your specific outdoor activity.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">10</div><h3>Event Transitioning</h3><p>Easily flip from solo wilderness navigation into competitive, organized park games with a single tap.</p></div>
+  </div>
 </section>
-<section class="gallery" aria-label="Trek gallery"><figure><div class="circle-crop"><img src="/img/mode-trek-trail.jpg" alt="Trek" data-swap-slot="trek-gallery-1" loading="lazy"></div><figcaption class="crop-label">Trek</figcaption></figure><figure><div class="arch-crop"><img src="/img/hero-aerial-mapping.jpg" alt="Offline Packs" data-swap-slot="trek-gallery-2" loading="lazy"></div><figcaption class="crop-label">Offline Packs</figcaption></figure><figure><div class="soft-crop"><img src="/img/showcase-outdoor-field.jpg" alt="Geocaching" data-swap-slot="trek-gallery-3" loading="lazy"></div><figcaption class="crop-label">Geocaching</figcaption></figure></section>
+
+<section class="gallery" aria-label="Trek gallery">
+  <figure><div class="circle-crop"><img src="/img/mode-trek-trail.jpg" alt="Trek" data-swap-slot="trek-gallery-1" loading="lazy"></div><figcaption class="crop-label">Trek</figcaption></figure>
+  <figure><div class="arch-crop"><img src="/img/hero-aerial-mapping.jpg" alt="Offline Packs" data-swap-slot="trek-gallery-2" loading="lazy"></div><figcaption class="crop-label">Offline Packs</figcaption></figure>
+  <figure><div class="soft-crop"><img src="/img/showcase-outdoor-field.jpg" alt="Geocaching" data-swap-slot="trek-gallery-3" loading="lazy"></div><figcaption class="crop-label">Geocaching</figcaption></figure>
+</section>
+
 <section class="block" id="related" style="background:var(--brand-cream)">
   <div class="sec-head"><h2>Explore related modes</h2></div>
-  <div class="mode-grid"><a class="mode-card" href="/modes/games/"><div class="ph"><img src="/img/mode-games-event.jpg" alt="Group of people participating in an outdoor mobile adventure game" data-swap-slot="card-games" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Games</h3><p>Event organizers can build thrilling Poker Runs, Road-Trip Bingo, and guided Adventure Games using real-world…</p><span class="go">Explore Games &rarr;</span></div></a><a class="mode-card" href="/modes/tread/"><div class="ph"><img src="/img/mode-tread-offroad.jpg" alt="Off-road vehicle navigating a dusty backcountry trail" data-swap-slot="card-tread" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Tread</h3><p>Navigate backcountry roads, forest trails, and off-road networks with clear mobile readability, wide corridor…</p><span class="go">Explore Tread &rarr;</span></div></a><a class="mode-card" href="/modes/scout/"><div class="ph"><img src="/img/mode-trek-trail.jpg" alt="Hiker using the Scout app on a remote trail" data-swap-slot="card-scout" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Scout</h3><p>Start your journey with the foundational Scout app. Access essential field navigation tools, share your location…</p><span class="go">Explore Scout &rarr;</span></div></a></div>
+  <div class="mode-grid">
+    <a class="mode-card" href="/modes/games/">
+      <div class="ph"><img src="/img/mode-games-event.jpg" alt="Group of people participating in an outdoor mobile adventure game" data-swap-slot="card-games" loading="lazy"></div>
+      <div class="bd"><div class="k">Mode</div><h3>Games</h3><p>Event organizers can build thrilling Poker Runs, Road-Trip Bingo, and guided Adventure Games using real-world checkpoints...</p><span class="go">Explore Games &rarr;</span></div>
+    </a>
+    <a class="mode-card" href="/modes/geocaching/">
+      <div class="ph"><img src="/img/showcase-outdoor-field.jpg" alt="Outdoor geocaching search" data-swap-slot="card-tread" loading="lazy"></div>
+      <div class="bd"><div class="k">Mode</div><h3>Geocaching <span class="badge-testing">In testing</span></h3><p>Dedicated mode for nearby caches, multi-stop trails with stage progress, and private home hunts...</p><span class="go">Explore Geocaching &rarr;</span></div>
+    </a>
+    <a class="mode-card" href="/modes/scout/">
+      <div class="ph"><img src="/img/mode-trek-trail.jpg" alt="Hiker using the Scout app on a remote trail" data-swap-slot="card-scout" loading="lazy"></div>
+      <div class="bd"><div class="k">Mode</div><h3>Scout</h3><p>Start your journey with the foundational Scout app. Access essential field navigation tools, share your location...</p><span class="go">Explore Scout &rarr;</span></div>
+    </a>
+  </div>
 </section>
+
 <section class="closing-cta">
   <h2>Ready to Hit the Trail?</h2>
   <p>Download your first offline corridor and hike with total confidence today.</p>
   <div class="cta-row">
-    <a href="https://scouttract.com/request-access" class="btn btn-fill">Book a Flight</a>
-    <a href="https://scouttract.com/request-access" class="btn btn-outline">Request Access</a>
-    <a href="https://scouttract.com/login" class="btn btn-outline">Sign In</a>
+    <a href="/modes/client-portal/" class="btn btn-fill">Client Portal</a>
+    <a href="/corporate/" class="btn btn-outline">Corporate Licensing</a>
+    <a href="/modes/av-portal/" class="btn btn-outline">A/V Media</a>
   </div>
 </section>
 </main>
 <footer>
-    <nav class="foot-links" aria-label="Footer"><a href="/">Home</a><a href="/modes/">All Modes</a><a href="/modes/scout/">Scout</a><a href="/modes/survey/">Survey</a><a href="/modes/land/">Land</a><a href="/modes/drone/">Drone</a><a href="/modes/gpr/">GPR</a><a href="/modes/hunt-fish/">Hunt &amp; Fish</a><a href="/modes/trek/">Trek</a><a href="/modes/tread/">Tread</a><a href="/modes/rescue/">Rescue</a><a href="/modes/games/">Games</a></nav>
-    <p class="disclaimer">Deliverables are not survey-grade unless stamped by a licensed surveyor.<br>
-    &copy; <span id="yr"></span> Scout Mapping Services, LLC. All rights reserved.</p>
-</footer>
+        <nav class="foot-links" aria-label="Footer">
+            <a href="/">Home</a>
+            <a href="/modes/">All Modes</a>
+            <a href="/modes/drone/">Drone</a>
+            <a href="/modes/games/">Games</a>
+            <a href="/modes/geocaching/">Geocaching</a>
+            <a href="/modes/gpr/">GPR</a>
+            <a href="/modes/hunt-fish/">Hunt &amp; Fish</a>
+            <a href="/modes/land/">Land</a>
+            <a href="/modes/rescue/">Rescue</a>
+            <a href="/modes/scout/">Scout</a>
+            <a href="/modes/survey/">Survey</a>
+            <a href="/modes/tread/">Tread</a>
+            <a href="/modes/trek/">Trek</a>
+            <a href="/modes/client-portal/">Client Portal</a>
+            <a href="/modes/pilot-portal/">Pilot Portal</a>
+            <a href="/modes/av-portal/">A/V Portal</a>
+            <a href="/reports/">Reports</a>
+            <a href="/corporate/">Corporate</a>
+        </nav>
+        <p class="disclaimer">Deliverables are not survey-grade unless stamped by a licensed surveyor.<br>
+        © <span id="yr"></span> Scout Mapping Services, LLC. All rights reserved.</p>
+    </footer>
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear() || 2026;
 (function () {

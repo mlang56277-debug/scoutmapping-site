@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org%2F2000%2Fsvg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23C85A32%27/%3E%3Ctext x=%2716%27 y=%2722%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Georgia%27 font-weight=%27bold%27 font-size=%2718%27%3ES%3C/text%3E%3C/svg%3E">
-<title>Tread Navigation | Off-Road &amp; Trail Riding | Scout Mapping Services</title>
-<meta name="description" content="Off-road and trail riding navigation built for rugged terrain. Navigate backcountry roads with wide offline corridors, group visibility, and high-contrast mapping.">
+<title>Tread Mode | Scout Mapping</title>
+<meta name="description" content="Navigate backcountry roads, forest trails, and off-road networks with clear mobile readability, offline corridors, party communication, and built-in safety tools.">
 <style>
 :root{--brand-dark:#1A1A1A;--brand-cream:#FAF9F6;--brand-terra:#C85A32;--sand:#F3EFE8;--muted:#555;--serif:Georgia,"Times New Roman",Times,serif;--sans:system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -171,96 +171,383 @@ footer .foot-links a:hover{color:var(--brand-terra)}
 @media (max-width:480px){header.nav{padding:.75rem 3.5%;gap:.4rem}.nav-logo{font-size:.98rem;white-space:normal}header.nav .btn,.modes-menu>summary{padding:.46rem .62rem;font-size:.8rem}.nav-right{gap:.32rem}
  .modes-panel{position:fixed;left:.75rem;right:.75rem;top:calc(var(--mobile-header-h,64px) + .4rem);width:auto;max-height:calc(100vh - var(--mobile-header-h,64px) - 1.2rem)}}
 @media (max-width:350px){.nav-logo{font-size:.9rem}header.nav .btn,.modes-menu>summary{padding:.42rem .5rem;font-size:.76rem}}
+</style><style>
+/* Status Badges */
+.badge-testing {
+    display: inline-block;
+    background: #555;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 12px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    font-family: var(--sans);
+}
+.badge-soon {
+    display: inline-block;
+    background: var(--brand-terra);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 12px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    font-family: var(--sans);
+}
+
+/* Screenshot Figures & Galleries */
+.shot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+.shot {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+.shot img {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 1px solid #ece7de;
+    object-fit: cover;
+}
+.shot figcaption {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.75rem;
+    font-style: italic;
+    font-family: var(--serif);
+}
+@media (max-width: 600px) {
+    .shot-grid {
+        grid-template-columns: 1fr;
+    }
+}
 </style>
+<style id="screenshot-display-fix">.panel figure.shot{height:auto;max-height:none;border-radius:12px;overflow:visible;padding:0;order:0}.panel figure.shot img{width:100%;height:auto;max-height:640px;object-fit:contain;object-position:center}</style>
 </head>
 <body>
 <header class="nav">
-    <a href="/" class="nav-logo">Scout Mapping &amp; ScoutTract</a>
-    <div class="nav-right">
-        <details class="modes-menu">
-            <summary aria-label="Modes menu">Modes</summary>
-            <div class="modes-panel">
-                <div class="top-links"><a href="/">Home</a><a href="/modes/">All Modes &amp; Services</a></div>
-                <div class="grp">Modes</div>
-                <div class="cols"><div class="col"><a href="/modes/scout/">Scout</a><a href="/modes/survey/">Survey</a><a href="/modes/land/">Land</a><a href="/modes/drone/">Drone</a><a href="/modes/gpr/">GPR</a></div><div class="col"><a href="/modes/hunt-fish/">Hunt &amp; Fish</a><a href="/modes/trek/">Trek</a><a href="/modes/tread/" aria-current="page">Tread</a><a href="/modes/rescue/">Rescue</a><a href="/modes/games/">Games</a></div></div>
-                <div class="grp">Services</div>
-                <div class="cols"><div class="col"><a href="/modes/drone-processing/">Drone Processing &amp; 3D Models</a><a href="/modes/gpr-processing/">GPR Subsurface Processing</a><a href="/modes/stockpile-mining/">Stockpiles &amp; Mining</a></div><div class="col"><a href="/modes/pilot-services/">Pilot Services</a><a href="/modes/photo-video/">Photo, Video &amp; Audio Studio</a><a href="/modes/consulting/">Consulting</a></div></div>
-            </div>
-        </details>
-        <a href="https://scouttract.com/login" class="btn btn-outline">Sign In</a>
-        <a href="https://scouttract.com/request-access" class="btn btn-fill nav-req">Request Access</a>
-    </div>
-</header>
+        <a href="/" class="nav-logo">Scout Mapping &amp; ScoutTract</a>
+        <div class="nav-right">
+            <details class="modes-menu">
+                <summary aria-label="Modes menu">Modes</summary>
+                <div class="modes-panel">
+                    <div class="top-links"><a href="/">Home</a><a href="/modes/">All Modes &amp; Services</a></div>
+                    <div class="grp">Modes</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/drone/">Drone</a>
+                            <a href="/modes/games/">Games</a>
+                            <a href="/modes/geocaching/">Geocaching <span class="badge-testing">In testing</span></a>
+                            <a href="/modes/gpr/">GPR</a>
+                            <a href="/modes/hunt-fish/">Hunt &amp; Fish</a>
+                            <a href="/modes/land/">Land</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/rescue/">Rescue</a>
+                            <a href="/modes/scout/">Scout</a>
+                            <a href="/modes/survey/">Survey</a>
+                            <a href="/modes/tread/">Tread</a>
+                            <a href="/modes/trek/">Trek</a>
+                        </div>
+                    </div>
+                    <div class="grp">Portals</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/av-portal/">A/V Media Portal</a>
+                            <a href="/modes/client-portal/">Client Portal</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/pilot-portal/">Pilot Portal</a>
+                        </div>
+                    </div>
+                    <div class="grp">Services &amp; Corporate</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/consulting/">Consulting</a>
+                            <a href="/corporate/">Corporate Licensing</a>
+                            <a href="/modes/drone-processing/">Drone Processing</a>
+                            <a href="/modes/gpr-processing/">GPR Subsurface</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/pilot-services/">Pilot Services</a>
+                            <a href="/reports/">Reports &amp; Analysis</a>
+                            <a href="/modes/stockpile-mining/">Stockpiles &amp; Mining</a>
+                        </div>
+                    </div>
+                </div>
+            </details>
+            <a href="https://scouttract.com/login" class="btn btn-outline">Sign In</a>
+            <a href="https://scouttract.com/request-access" class="btn btn-fill nav-req">Request Access</a>
+        </div>
+    </header>
 <main>
 <section class="hero-split">
   <div class="hero-left">
     <p class="crumb"><a href="/">Home</a> / <a href="/modes/">Modes</a> / Tread</p>
     <span class="eyebrow">Tread Mode</span>
     <h1 class="editorial-title">Dominate the Dirt with Rugged Navigation</h1>
-    <p class="editorial-sub">Navigate backcountry roads, forest trails, and off-road networks with clear mobile readability, wide corridor downloads, and built-in safety tools.</p>
+    <p class="editorial-sub">Navigate backcountry roads, forest trails, and off-road networks with clear mobile readability, wide corridor downloads, party communication, and built-in safety tools designed for riders.</p>
     <ul class="chips" aria-label="Who it's for"><li>UTV/ATV Riders</li><li>Overlanders</li><li>Dirt Bike Riders</li><li>4x4 Trail Clubs</li></ul>
     <div class="hero-actions">
-      <a href="https://scouttract.com/request-access" class="btn btn-fill">Request Access</a>
+      <a href="/modes/client-portal/" class="btn btn-fill">Client Portal</a>
       <a href="#capabilities" class="btn btn-outline">Explore Features</a>
     </div>
   </div>
   <div class="hero-right"><img src="/img/mode-tread-offroad.jpg" alt="Off-road vehicle navigating a dusty backcountry trail" data-swap-slot="tread-hero" fetchpriority="high"></div>
 </section>
+
 <section class="block explorer" id="capabilities">
-  <div class="sec-head"><h2>Explore Tread Off-Road Features</h2><p>Discover a mapping experience designed specifically for the unique challenges of off-roading, from dusty cab environments to deep wilderness dead zones.</p></div>
-  <div class="tabs" role="tablist" aria-label="Tread capabilities"><button class="tab" role="tab" data-tabs id="tab-tread-0" aria-controls="panel-tread-0" aria-selected="true" tabindex="0">High-Contrast Maps</button><button class="tab" role="tab" data-tabs id="tab-tread-1" aria-controls="panel-tread-1" aria-selected="false" tabindex="-1">Wide Corridors</button><button class="tab" role="tab" data-tabs id="tab-tread-2" aria-controls="panel-tread-2" aria-selected="false" tabindex="-1">Group Visibility</button><button class="tab" role="tab" data-tabs id="tab-tread-3" aria-controls="panel-tread-3" aria-selected="false" tabindex="-1">Navigate Handoff</button><button class="tab" role="tab" data-tabs id="tab-tread-4" aria-controls="panel-tread-4" aria-selected="false" tabindex="-1">Rider Safety</button></div>
+  <div class="sec-head">
+    <h2>Explore Tread Off-Road Features</h2>
+    <p>Discover a mapping experience designed specifically for the unique challenges of off-roading, from dusty cab environments to deep wilderness dead zones where safety and communication are critical.</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Tread capabilities">
+    <button class="tab" role="tab" data-tabs id="tab-tread-0" aria-controls="panel-tread-0" aria-selected="true" tabindex="0">Readability</button>
+    <button class="tab" role="tab" data-tabs id="tab-tread-1" aria-controls="panel-tread-1" aria-selected="false" tabindex="-1">Offline Maps</button>
+    <button class="tab" role="tab" data-tabs id="tab-tread-2" aria-controls="panel-tread-2" aria-selected="false" tabindex="-1">Party Comm</button>
+    <button class="tab" role="tab" data-tabs id="tab-tread-3" aria-controls="panel-tread-3" aria-selected="false" tabindex="-1">Navigate Handoff</button>
+    <button class="tab" role="tab" data-tabs id="tab-tread-4" aria-controls="panel-tread-4" aria-selected="false" tabindex="-1">Built-in Safety</button>
+    <button class="tab" role="tab" data-tabs id="tab-tread-5" aria-controls="panel-tread-5" aria-selected="false" tabindex="-1">Weather</button>
+  </div>
+  
   <div class="panel" role="tabpanel" id="panel-tread-0" aria-labelledby="tab-tread-0">
-      <div><h3>Off-Road Readability</h3><p>Keep your eyes on the trail. Our high-contrast mapping is purposefully built for quick, easy glances in dusty, intensely sunny, or violently bumpy vehicle cabs, ensuring you never miss a critical turn or trail fork.</p><ul><li>High-contrast color palettes</li><li>Optimized for direct sunlight glare</li><li>Large, readable text and icons</li><li>Designed for bumpy environments</li></ul></div>
-      <figure><img src="/img/showcase-outdoor-field.jpg" alt="High-contrast off-road map displayed on a mobile device in a vehicle" data-swap-slot="tread-tab-1" loading="lazy"></figure>
-    </div><div class="panel" role="tabpanel" id="panel-tread-1" aria-labelledby="tab-tread-1" hidden>
-      <div><h3>Cached Offline Routes</h3><p>Never lose your way when the cell bars disappear. Download wide offline map corridors for vast trail networks, keeping essential topography, route guidance, and waypoints securely cached on your device while riding deep beyond standard coverage.</p><ul><li>Expansive wide corridor downloads</li><li>Reliable deep backcountry routing</li><li>Cached topography and waypoints</li><li>Zero reliance on cellular data</li></ul></div>
-      <figure><img src="/img/extra-3d-terrain-model.jpg" alt="3D topographical map of a mountainous trail region" data-swap-slot="tread-tab-2" loading="lazy"></figure>
-    </div><div class="panel" role="tabpanel" id="panel-tread-2" aria-labelledby="tab-tread-2" hidden>
-      <div><h3>Public Presence Sharing</h3><p>Stay connected with your riding club or overland convoy. Opt-in to share your Public Presence with trusted riding partners, allowing you to easily maintain visual spacing, regroup at forks, and ensure no vehicle is left behind.</p><ul><li>Real-time partner location sharing</li><li>Maintain convoy spacing on trails</li><li>Easy regrouping at intersections</li><li>Enhanced club ride coordination</li></ul></div>
-      <figure><img src="/img/mode-rescue-team.jpg" alt="Riders coordinating routes on a digital map interface" data-swap-slot="tread-tab-3" loading="lazy"></figure>
-    </div><div class="panel" role="tabpanel" id="panel-tread-3" aria-labelledby="tab-tread-3" hidden>
-      <div><h3>Seamless Route Sharing</h3><p>Make coordinating staging areas effortless. Hand off precise trailhead directions, staging coordinates, and custom trail loops directly to your riding partners&#x27; devices so the entire group arrives at the correct jumping-off point simultaneously.</p><ul><li>Share exact staging area coordinates</li><li>Pass custom trail loops to friends</li><li>Ensure synchronized group arrivals</li><li>Eliminate pre-ride confusion</li></ul></div>
-      <figure><img src="/img/showcase-drone-field.jpg" alt="Two off-road riders sharing route information on a device" data-swap-slot="tread-tab-4" loading="lazy"></figure>
-    </div><div class="panel" role="tabpanel" id="panel-tread-4" aria-labelledby="tab-tread-4" hidden>
-      <div><h3>Built-In Safety Tools</h3><p>Venture into the wilderness with added reassurance. Tread includes robust built-in Scout safety tools and critical field reference guides, ensuring that if you encounter an unexpected mechanical failure or trail blockage, you have resources at hand.</p><ul><li>Included built-in safety tools</li><li>Survive field reference guides</li><li>Dependable off-grid reliability</li><li>Focus on rider peace of mind</li></ul></div>
-      <figure><img src="/img/hero-aerial-mapping.jpg" alt="Off-road map displaying safe zones and waypoints" data-swap-slot="tread-tab-5" loading="lazy"></figure>
+    <div>
+      <h3>Off-Road Readability</h3>
+      <p>Keep your eyes on the trail. Our high-contrast mapping is purposefully built for quick, easy glances in dusty, intensely sunny, or violently bumpy vehicle cabs, ensuring you never miss a critical turn or trail fork.</p>
+      <ul>
+        <li>High-contrast color palettes</li>
+        <li>Optimized for direct sunlight glare</li>
+        <li>Large, readable text and icons</li>
+        <li>Designed for bumpy environments</li>
+      </ul>
     </div>
-</section>
-<section class="block steps-int" id="interactive">
-  <div class="sec-head"><h2>Prepare for the Ride</h2><p>Set up your overland expedition or weekend trail ride with easy planning and reliable offline execution.</p></div>
-  <div class="sw">
-    <div class="sw-list" role="tablist" aria-label="Prepare for the Ride"><button class="sw-btn" role="tab" aria-selected="true" data-img="/img/showcase-outdoor-field.jpg" data-alt="Plan Your Loop"><span class="n">01</span><span><strong>Plan Your Loop</strong><span class="t">Select state trails, define staging areas, and map out crucial fuel and water waypoints before rolling out.</span></span></button><button class="sw-btn" role="tab" aria-selected="false" data-img="/img/mode-tread-offroad.jpg" data-alt="Ride Offline"><span class="n">02</span><span><strong>Ride Offline</strong><span class="t">Follow clear route overlays using power-saving modes while maintaining optional Public Presence with your group.</span></span></button><button class="sw-btn" role="tab" aria-selected="false" data-img="/img/extra-3d-terrain-model.jpg" data-alt="Log and Share"><span class="n">03</span><span><strong>Log and Share</strong><span class="t">Record the trail&#x27;s current condition and hand off the updated coordinates for your club&#x27;s next weekend ride.</span></span></button></div>
-    <div class="sw-fig"><img id="sw-img" src="/img/showcase-outdoor-field.jpg" alt="Plan Your Loop" data-swap-slot="tread-steps" loading="lazy"></div>
+    <figure><img src="/img/showcase-outdoor-field.jpg" alt="High-contrast off-road map displayed on a mobile device in a vehicle" data-swap-slot="tread-tab-1" loading="lazy"></figure>
+  </div>
+  
+  <div class="panel" role="tabpanel" id="panel-tread-1" aria-labelledby="tab-tread-1" hidden>
+    <div>
+      <h3>Cached Offline Routes &amp; Power Saving</h3>
+      <p>Keep your bearings when the cell bars disappear. Download wide offline map corridors for vast trail networks, keeping essential topography, route guidance, and waypoints securely cached on your device. Advanced power-saving tools keep your device running through multi-day overland trips.</p>
+      <ul>
+        <li>Expansive wide corridor downloads</li>
+        <li>Reliable deep backcountry routing</li>
+        <li>Cached topography and waypoints</li>
+        <li>Battery preservation modes</li>
+      </ul>
+    </div>
+    <div class="shot-grid">
+      <figure class="shot">
+        <img src="/img/screens/tread-map-mobile.webp" width="390" alt="Tread off-roading and snowmobile map" loading="lazy" style="max-height:640px;object-fit:contain">
+        <figcaption>Tread mode map with offline capabilities</figcaption>
+      </figure>
+    </div>
+  </div>
+  
+  <div class="panel" role="tabpanel" id="panel-tread-2" aria-labelledby="tab-tread-2" hidden>
+    <div>
+      <h3>Party Communication &amp; Public Presence Sharing</h3>
+      <p>Stay connected with your riding club or overland convoy using private, invite-only parties. Opt-in to share your Public Presence and live location with trusted riding partners, allowing you to easily maintain visual spacing, regroup at forks, and ensure no vehicle is left behind. Communicate easily with push-to-talk voice clips and party chat right in the app.</p>
+      <ul>
+        <li>Real-time partner location and Public Presence sharing</li>
+        <li>Private invite-only parties (link or QR)</li>
+        <li>Push-to-talk voice clips in the feed</li>
+        <li>Shared pins and chat read markers</li>
+      </ul>
+    </div>
+    <div class="shot-grid">
+      <figure class="shot">
+        <img src="/img/screens/party-sharing-mobile.png" width="390" alt="Party sharing and location map" loading="lazy" style="max-height:640px;object-fit:contain">
+        <figcaption>Convoy location sharing and party chat</figcaption>
+      </figure>
+    </div>
+  </div>
+  
+  <div class="panel" role="tabpanel" id="panel-tread-3" aria-labelledby="tab-tread-3" hidden>
+    <div>
+      <h3>Seamless Route Sharing</h3>
+      <p>Make coordinating staging areas effortless. Hand off precise trailhead directions, staging coordinates, and custom trail loops directly to your riding partners' devices so the entire group arrives at the correct jumping-off point simultaneously.</p>
+      <ul>
+        <li>Share exact staging area coordinates</li>
+        <li>Pass custom trail loops to friends</li>
+        <li>Ensure synchronized group arrivals</li>
+        <li>Eliminate pre-ride confusion</li>
+      </ul>
+    </div>
+    <figure><img src="/img/showcase-drone-field.jpg" alt="Two off-road riders sharing route information on a device" data-swap-slot="tread-tab-4" loading="lazy"></figure>
+  </div>
+  
+  <div class="panel" role="tabpanel" id="panel-tread-4" aria-labelledby="tab-tread-4" hidden>
+    <div>
+      <h3>Built-In Safety Tools</h3>
+      <p>Safety is not a subscription. Tread includes robust built-in safety tools to ensure you have resources at hand if you encounter a mechanical failure or accident. Activate an SOS button that shares your GPS location with your party and emergency contacts. (Offline SOS alerts stay on your phone and are sent to others only when connectivity returns). Alternatively, rely on our check-in timers or automatic crash/fall detection profiles tuned for ATV, UTV, and off-road riding.</p>
+      <ul>
+        <li>Built-in SOS with party & emergency contact alerts</li>
+        <li>Check-in timers with overdue escalation</li>
+        <li>Crash/fall detection (ATV/UTV & off-road profiles)</li>
+        <li>Offline Survive safety checklists & back-to-truck navigation</li>
+      </ul>
+    </div>
+    <div class="shot-grid">
+      <figure class="shot">
+        <img src="/img/screens/safety-checkin-mobile.webp" width="390" alt="Safety check-in timer and trip plan" loading="lazy" style="max-height:640px;object-fit:contain">
+        <figcaption>Safety check-in timer and emergency contacts</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="panel-tread-5" aria-labelledby="tab-tread-5" hidden>
+    <div>
+      <h3>Conditions &amp; Weather</h3>
+      <p>Prepare for the trail by checking local conditions before you ride out. Monitor the hourly forecast, temperature drops, and wind conditions to ensure your overland journey is prepared for whatever the environment throws at you.</p>
+      <ul>
+        <li>Hourly weather forecasts</li>
+        <li>Wind and temperature tracking</li>
+        <li>Pre-ride condition planning</li>
+        <li>Storm avoidance tools</li>
+      </ul>
+    </div>
+    <div class="shot-grid">
+      <figure class="shot">
+        <img src="/img/screens/hunt-weather-mobile.webp" width="390" alt="Weather conditions, wind, and hourly forecast" loading="lazy" style="max-height:640px;object-fit:contain">
+        <figcaption>Weather conditions, wind, and hourly forecast</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
-<section class="block" id="how">
-  <div class="sec-head"><h2>The Overlander&#x27;s Workflow</h2></div>
-  <div class="journey-grid"><div class="jstep"><div class="num">01</div><h3>Map the Expedition</h3><p>Define your custom trail loops and cache expansive offline map corridors for the entire journey.</p></div><div class="jstep"><div class="num">02</div><h3>Coordinate the Convoy</h3><p>Use Navigate Handoff to sync staging areas and enable Public Presence to keep the group tight.</p></div><div class="jstep"><div class="num">03</div><h3>Conquer the Terrain</h3><p>Rely on high-contrast visuals and built-in safety tools to comfortably navigate rough, unpredictable tracks.</p></div></div>
+
+<section class="block steps-int" id="interactive">
+  <div class="sec-head">
+    <h2>Prepare for the Ride</h2>
+    <p>Set up your overland expedition or weekend trail ride with easy planning and reliable offline execution.</p>
+  </div>
+  <div class="sw">
+    <div class="sw-list" role="tablist" aria-label="Prepare for the Ride">
+      <button class="sw-btn" role="tab" aria-selected="true" data-img="/img/showcase-outdoor-field.jpg" data-alt="Plan Your Loop">
+        <span class="n">01</span><span><strong>Plan Your Loop</strong><span class="t">Select state trails, define staging areas, and map out crucial fuel and water waypoints before rolling out.</span></span>
+      </button>
+      <button class="sw-btn" role="tab" aria-selected="false" data-img="/img/mode-tread-offroad.jpg" data-alt="Ride Offline">
+        <span class="n">02</span><span><strong>Ride Offline & Stay Connected</strong><span class="t">Follow clear route overlays using power-saving modes while maintaining live party location sharing and optional Public Presence.</span></span>
+      </button>
+      <button class="sw-btn" role="tab" aria-selected="false" data-img="/img/extra-3d-terrain-model.jpg" data-alt="Log and Share">
+        <span class="n">03</span><span><strong>Log and Share</strong><span class="t">Record the trail's current condition and hand off the updated coordinates for your club's next weekend ride.</span></span>
+      </button>
+    </div>
+    <div class="sw-fig">
+      <img id="sw-img" src="/img/showcase-outdoor-field.jpg" alt="Plan Your Loop" data-swap-slot="tread-steps" loading="lazy">
+    </div>
+  </div>
 </section>
+
+<section class="block" id="how">
+  <div class="sec-head"><h2>The Overlander's Workflow</h2></div>
+  <div class="journey-grid">
+    <div class="jstep"><div class="num">01</div><h3>Map the Expedition</h3><p>Define your custom trail loops and cache expansive offline map corridors for the entire journey.</p></div>
+    <div class="jstep"><div class="num">02</div><h3>Coordinate the Convoy</h3><p>Use Navigate Handoff to sync staging areas and enable private Party Sharing and Public Presence to keep the group tight.</p></div>
+    <div class="jstep"><div class="num">03</div><h3>Conquer the Terrain</h3><p>Rely on high-contrast visuals, advanced power saving, and built-in ATV/UTV crash detection safety tools.</p></div>
+  </div>
+</section>
+
 <section class="block caps" id="features">
   <div class="sec-head"><h2>Off-Road Routing Capabilities</h2></div>
-  <div class="cap-grid"><div class="cap"><div class="dot" aria-hidden="true">1</div><h3>Fuel &amp; Water Waypoints</h3><p>Strategically drop pins for gas stations, natural water sources, and supply caches along extensive overland routes.</p></div><div class="cap"><div class="dot" aria-hidden="true">2</div><h3>Staging Area Routing</h3><p>Navigate highway and dirt road combinations seamlessly to locate hidden trailheads and remote staging zones.</p></div><div class="cap"><div class="dot" aria-hidden="true">3</div><h3>High-Speed Readability</h3><p>Process map information in a fraction of a second thanks to bold typography and high-contrast terrain mapping.</p></div><div class="cap"><div class="dot" aria-hidden="true">4</div><h3>Convoy Spacing Management</h3><p>Avoid eating your partner&#x27;s dust by using group visibility tools to maintain perfect distances between vehicles.</p></div><div class="cap"><div class="dot" aria-hidden="true">5</div><h3>Trail Condition Logging</h3><p>Mark washouts, deep mud bogs, or impassable fallen trees to share hazards with the local 4x4 community.</p></div><div class="cap"><div class="dot" aria-hidden="true">6</div><h3>Battery Preservation</h3><p>Ensure your device survives multi-day excursions away from vehicle chargers using advanced power-saving modes.</p></div><div class="cap"><div class="dot" aria-hidden="true">7</div><h3>Deep Dead-Zone Tolerance</h3><p>Trust in wide offline corridors that retain full topographical detail long after your cellular signal drops out.</p></div><div class="cap"><div class="dot" aria-hidden="true">8</div><h3>Multi-Vehicle Support</h3><p>Equally effective for nimble dirt bikes, wide UTVs, and heavy overland rigs navigating varied trail widths.</p></div></div>
+  <div class="cap-grid">
+    <div class="cap"><div class="dot" aria-hidden="true">1</div><h3>Fuel &amp; Water Waypoints</h3><p>Strategically drop pins for gas stations, natural water sources, and supply caches along extensive overland routes.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">2</div><h3>Party Comm & Location</h3><p>Avoid eating your partner's dust by using live location sharing, Public Presence, and push-to-talk voice clips to maintain perfect distances.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">3</div><h3>High-Speed Readability</h3><p>Process map information in a fraction of a second thanks to bold typography and high-contrast terrain mapping.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">4</div><h3>ATV & Off-Road Crash Detection</h3><p>Select specialized activity profiles that detect falls and impacts, automatically alerting your party and emergency contacts.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">5</div><h3>Trail Condition Logging</h3><p>Mark washouts, deep mud bogs, or impassable fallen trees to share hazards with the local 4x4 community.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">6</div><h3>Battery Preservation</h3><p>Ensure your device survives multi-day excursions away from vehicle chargers using advanced power-saving modes.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">7</div><h3>Deep Dead-Zone Tolerance</h3><p>Trust in wide offline corridors that retain full topographical detail long after your cellular signal drops out.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">8</div><h3>Corporate Integration</h3><p>License the mapping engine for your own touring company or off-road fleet. <a href="/corporate/">Available by arrangement</a>.</p></div>
+  </div>
 </section>
-<section class="gallery" aria-label="Tread gallery"><figure><div class="circle-crop"><img src="/img/mode-tread-offroad.jpg" alt="Tread" data-swap-slot="tread-gallery-1" loading="lazy"></div><figcaption class="crop-label">Tread</figcaption></figure><figure><div class="arch-crop"><img src="/img/showcase-outdoor-field.jpg" alt="High-Contrast Maps" data-swap-slot="tread-gallery-2" loading="lazy"></div><figcaption class="crop-label">High-Contrast Maps</figcaption></figure><figure><div class="soft-crop"><img src="/img/extra-3d-terrain-model.jpg" alt="Wide Corridors" data-swap-slot="tread-gallery-3" loading="lazy"></div><figcaption class="crop-label">Wide Corridors</figcaption></figure></section>
+
+<section class="gallery" aria-label="Tread gallery">
+  <figure><div class="circle-crop"><img src="/img/mode-tread-offroad.jpg" alt="Tread" data-swap-slot="tread-gallery-1" loading="lazy"></div><figcaption class="crop-label">Tread</figcaption></figure>
+  <figure><div class="arch-crop"><img src="/img/showcase-outdoor-field.jpg" alt="High-Contrast Maps" data-swap-slot="tread-gallery-2" loading="lazy"></div><figcaption class="crop-label">High-Contrast Maps</figcaption></figure>
+  <figure><div class="soft-crop"><img src="/img/extra-3d-terrain-model.jpg" alt="Wide Corridors" data-swap-slot="tread-gallery-3" loading="lazy"></div><figcaption class="crop-label">Wide Corridors</figcaption></figure>
+</section>
+
 <section class="block" id="related" style="background:var(--brand-cream)">
   <div class="sec-head"><h2>Explore related modes</h2></div>
-  <div class="mode-grid"><a class="mode-card" href="/modes/trek/"><div class="ph"><img src="/img/mode-trek-trail.jpg" alt="Hikers navigating a forest trail using a mobile map" data-swap-slot="card-trek" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Trek</h3><p>Combining smart offline corridor map packs with robust navigation, built-in safety features, and a dedicated…</p><span class="go">Explore Trek &rarr;</span></div></a><a class="mode-card" href="/modes/hunt-fish/"><div class="ph"><img src="/img/mode-hunt-fish.jpg" alt="Hunter using a mobile device for map navigation in a wooded area" data-swap-slot="card-hunt-fish" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Hunt &amp; Fish</h3><p>Built for cold mornings and single-handed mobile control, giving hunters and anglers instant access to essential…</p><span class="go">Explore Hunt &amp; Fish &rarr;</span></div></a><a class="mode-card" href="/modes/scout/"><div class="ph"><img src="/img/mode-trek-trail.jpg" alt="Hiker using the Scout app on a remote trail" data-swap-slot="card-scout" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Scout</h3><p>Start your journey with the foundational Scout app. Access essential field navigation tools, share your location…</p><span class="go">Explore Scout &rarr;</span></div></a></div>
+  <div class="mode-grid">
+    <a class="mode-card" href="/modes/trek/">
+      <div class="ph"><img src="/img/mode-trek-trail.jpg" alt="Hikers navigating a forest trail using a mobile map" data-swap-slot="card-trek" loading="lazy"></div>
+      <div class="bd">
+        <div class="k">Mode</div>
+        <h3>Trek</h3>
+        <p>Combining smart offline corridor map packs with robust navigation, built-in safety features, and a dedicated…</p>
+        <span class="go">Explore Trek &rarr;</span>
+      </div>
+    </a>
+    <a class="mode-card" href="/modes/hunt-fish/">
+      <div class="ph"><img src="/img/mode-hunt-fish.jpg" alt="Hunter using a mobile device for map navigation in a wooded area" data-swap-slot="card-hunt-fish" loading="lazy"></div>
+      <div class="bd">
+        <div class="k">Mode</div>
+        <h3>Hunt &amp; Fish</h3>
+        <p>Built for cold mornings and single-handed mobile control, giving hunters and anglers instant access to essential tools like the 3D Scent Tracker…</p>
+        <span class="go">Explore Hunt &amp; Fish &rarr;</span>
+      </div>
+    </a>
+    <a class="mode-card" href="/modes/geocaching/">
+      <div class="ph"><img src="/img/mode-trek-trail.jpg" alt="Scout app geocaching" data-swap-slot="card-scout" loading="lazy"></div>
+      <div class="bd">
+        <div class="k">Mode <span class="badge-testing">In testing</span></div>
+        <h3>Geocaching</h3>
+        <p>Take your navigation off-road for a different kind of adventure with digital logbooks, multi-stop trails, and local cache discovery…</p>
+        <span class="go">Explore Geocaching &rarr;</span>
+      </div>
+    </a>
+  </div>
 </section>
+
 <section class="closing-cta">
   <h2>Gear Up for the Trail</h2>
-  <p>Download Tread and experience uncompromising off-road navigation.</p>
+  <p>Experience uncompromising off-road navigation, party coordination, and robust safety tools.</p>
   <div class="cta-row">
-    <a href="https://scouttract.com/request-access" class="btn btn-fill">Book a Flight</a>
-    <a href="https://scouttract.com/request-access" class="btn btn-outline">Request Access</a>
-    <a href="https://scouttract.com/login" class="btn btn-outline">Sign In</a>
+    <a href="/modes/av-portal/" class="btn btn-fill">A/V Media Portal</a>
+    <a href="/reports/" class="btn btn-outline">Explore Reports</a>
+    <a href="/modes/pilot-portal/" class="btn btn-outline">Pilot Portal</a>
   </div>
 </section>
 </main>
 <footer>
-    <nav class="foot-links" aria-label="Footer"><a href="/">Home</a><a href="/modes/">All Modes</a><a href="/modes/scout/">Scout</a><a href="/modes/survey/">Survey</a><a href="/modes/land/">Land</a><a href="/modes/drone/">Drone</a><a href="/modes/gpr/">GPR</a><a href="/modes/hunt-fish/">Hunt &amp; Fish</a><a href="/modes/trek/">Trek</a><a href="/modes/tread/">Tread</a><a href="/modes/rescue/">Rescue</a><a href="/modes/games/">Games</a></nav>
-    <p class="disclaimer">Deliverables are not survey-grade unless stamped by a licensed surveyor.<br>
-    &copy; <span id="yr"></span> Scout Mapping Services, LLC. All rights reserved.</p>
-</footer>
+        <nav class="foot-links" aria-label="Footer">
+            <a href="/">Home</a>
+            <a href="/modes/">All Modes</a>
+            <a href="/modes/drone/">Drone</a>
+            <a href="/modes/games/">Games</a>
+            <a href="/modes/geocaching/">Geocaching</a>
+            <a href="/modes/gpr/">GPR</a>
+            <a href="/modes/hunt-fish/">Hunt &amp; Fish</a>
+            <a href="/modes/land/">Land</a>
+            <a href="/modes/rescue/">Rescue</a>
+            <a href="/modes/scout/">Scout</a>
+            <a href="/modes/survey/">Survey</a>
+            <a href="/modes/tread/">Tread</a>
+            <a href="/modes/trek/">Trek</a>
+            <a href="/modes/client-portal/">Client Portal</a>
+            <a href="/modes/pilot-portal/">Pilot Portal</a>
+            <a href="/modes/av-portal/">A/V Portal</a>
+            <a href="/reports/">Reports</a>
+            <a href="/corporate/">Corporate</a>
+        </nav>
+        <p class="disclaimer">Deliverables are not survey-grade unless stamped by a licensed surveyor.<br>
+        © <span id="yr"></span> Scout Mapping Services, LLC. All rights reserved.</p>
+    </footer>
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear() || 2026;
 (function () {

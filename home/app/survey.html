@@ -7,6 +7,70 @@
 <title>Survey Application | Precision Field Layout Workflows | Scout Mapping Services</title>
 <meta name="description" content="Streamline commercial field stakeout and survey workflows from mobile capture to clean CAD/GIS project handoffs for civil engineering and construction teams.">
 <style>
+/* Status Badges */
+.badge-testing {
+    display: inline-block;
+    background: #555;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 12px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    font-family: var(--sans);
+}
+.badge-soon {
+    display: inline-block;
+    background: var(--brand-terra);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 12px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    font-family: var(--sans);
+}
+
+/* Screenshot Figures & Galleries */
+.shot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+.shot {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+.shot img {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 1px solid #ece7de;
+    object-fit: cover;
+}
+.shot figcaption {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.75rem;
+    font-style: italic;
+    font-family: var(--serif);
+}
+@media (max-width: 600px) {
+    .shot-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 :root{--brand-dark:#1A1A1A;--brand-cream:#FAF9F6;--brand-terra:#C85A32;--sand:#F3EFE8;--muted:#555;--serif:Georgia,"Times New Roman",Times,serif;--sans:system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-padding-top:6rem;-webkit-text-size-adjust:100%}
@@ -172,25 +236,64 @@ footer .foot-links a:hover{color:var(--brand-terra)}
  .modes-panel{position:fixed;left:.75rem;right:.75rem;top:calc(var(--mobile-header-h,64px) + .4rem);width:auto;max-height:calc(100vh - var(--mobile-header-h,64px) - 1.2rem)}}
 @media (max-width:350px){.nav-logo{font-size:.9rem}header.nav .btn,.modes-menu>summary{padding:.42rem .5rem;font-size:.76rem}}
 </style>
+<style id="screenshot-display-fix">.panel figure.shot{height:auto;max-height:none;border-radius:12px;overflow:visible;padding:0;order:0}.panel figure.shot img{width:100%;height:auto;max-height:640px;object-fit:contain;object-position:center}</style>
 </head>
 <body>
 <header class="nav">
-    <a href="/" class="nav-logo">Scout Mapping &amp; ScoutTract</a>
-    <div class="nav-right">
-        <details class="modes-menu">
-            <summary aria-label="Modes menu">Modes</summary>
-            <div class="modes-panel">
-                <div class="top-links"><a href="/">Home</a><a href="/modes/">All Modes &amp; Services</a></div>
-                <div class="grp">Modes</div>
-                <div class="cols"><div class="col"><a href="/modes/scout/">Scout</a><a href="/modes/survey/" aria-current="page">Survey</a><a href="/modes/land/">Land</a><a href="/modes/drone/">Drone</a><a href="/modes/gpr/">GPR</a></div><div class="col"><a href="/modes/hunt-fish/">Hunt &amp; Fish</a><a href="/modes/trek/">Trek</a><a href="/modes/tread/">Tread</a><a href="/modes/rescue/">Rescue</a><a href="/modes/games/">Games</a></div></div>
-                <div class="grp">Services</div>
-                <div class="cols"><div class="col"><a href="/modes/drone-processing/">Drone Processing &amp; 3D Models</a><a href="/modes/gpr-processing/">GPR Subsurface Processing</a><a href="/modes/stockpile-mining/">Stockpiles &amp; Mining</a></div><div class="col"><a href="/modes/pilot-services/">Pilot Services</a><a href="/modes/photo-video/">Photo, Video &amp; Audio Studio</a><a href="/modes/consulting/">Consulting</a></div></div>
-            </div>
-        </details>
-        <a href="https://scouttract.com/login" class="btn btn-outline">Sign In</a>
-        <a href="https://scouttract.com/request-access" class="btn btn-fill nav-req">Request Access</a>
-    </div>
-</header>
+        <a href="/" class="nav-logo">Scout Mapping &amp; ScoutTract</a>
+        <div class="nav-right">
+            <details class="modes-menu">
+                <summary aria-label="Modes menu">Modes</summary>
+                <div class="modes-panel">
+                    <div class="top-links"><a href="/">Home</a><a href="/modes/">All Modes &amp; Services</a></div>
+                    <div class="grp">Modes</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/drone/">Drone</a>
+                            <a href="/modes/games/">Games</a>
+                            <a href="/modes/geocaching/">Geocaching <span class="badge-testing">In testing</span></a>
+                            <a href="/modes/gpr/">GPR</a>
+                            <a href="/modes/hunt-fish/">Hunt &amp; Fish</a>
+                            <a href="/modes/land/">Land</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/rescue/">Rescue</a>
+                            <a href="/modes/scout/">Scout</a>
+                            <a href="/modes/survey/">Survey</a>
+                            <a href="/modes/tread/">Tread</a>
+                            <a href="/modes/trek/">Trek</a>
+                        </div>
+                    </div>
+                    <div class="grp">Portals</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/av-portal/">A/V Media Portal</a>
+                            <a href="/modes/client-portal/">Client Portal</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/pilot-portal/">Pilot Portal</a>
+                        </div>
+                    </div>
+                    <div class="grp">Services &amp; Corporate</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/consulting/">Consulting</a>
+                            <a href="/corporate/">Corporate Licensing</a>
+                            <a href="/modes/drone-processing/">Drone Processing</a>
+                            <a href="/modes/gpr-processing/">GPR Subsurface</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/pilot-services/">Pilot Services</a>
+                            <a href="/reports/">Reports &amp; Analysis</a>
+                            <a href="/modes/stockpile-mining/">Stockpiles &amp; Mining</a>
+                        </div>
+                    </div>
+                </div>
+            </details>
+            <a href="https://scouttract.com/login" class="btn btn-outline">Sign In</a>
+            <a href="https://scouttract.com/request-access" class="btn btn-fill nav-req">Request Access</a>
+        </div>
+    </header>
 <main>
 <section class="hero-split">
   <div class="hero-left">
@@ -207,25 +310,26 @@ footer .foot-links a:hover{color:var(--brand-terra)}
   <div class="hero-right"><img src="/img/mode-survey-crew.jpg" alt="Survey crew performing layout tasks on a commercial construction site" data-swap-slot="survey-hero" fetchpriority="high"></div>
 </section>
 <section class="block explorer" id="capabilities">
-  <div class="sec-head"><h2>Built for active construction and engineering crews.</h2><p>Transform your mobile device into a powerful layout companion. Load project points easily, navigate precisely to field stakes, and sync your observations directly back to the office for immediate verification and CAD integration.</p></div>
+  <div class="sec-head"><h2>Built for active construction and engineering crews.</h2><p>Transform your mobile device into a powerful layout companion. Load project points easily, navigate precisely to field stakes, and sync your observations directly back to the office for immediate verification and CAD integration. Seamlessly pair with external GNSS receivers for RTK precision in the field.</p></div>
   <div class="tabs" role="tablist" aria-label="Survey capabilities"><button class="tab" role="tab" data-tabs id="tab-survey-0" aria-controls="panel-survey-0" aria-selected="true" tabindex="0">Stakeout Workflows</button><button class="tab" role="tab" data-tabs id="tab-survey-1" aria-controls="panel-survey-1" aria-selected="false" tabindex="-1">Scout Import</button><button class="tab" role="tab" data-tabs id="tab-survey-2" aria-controls="panel-survey-2" aria-selected="false" tabindex="-1">CAD &amp; GIS Sync</button><button class="tab" role="tab" data-tabs id="tab-survey-3" aria-controls="panel-survey-3" aria-selected="false" tabindex="-1">Site Reconciliation</button><button class="tab" role="tab" data-tabs id="tab-survey-4" aria-controls="panel-survey-4" aria-selected="false" tabindex="-1">Efficient Routing</button></div>
   <div class="panel" role="tabpanel" id="panel-survey-0" aria-labelledby="tab-survey-0">
-      <div><h3>Guided Field Layout</h3><p>Accelerate your on-site productivity with guided field stakeout tools designed for points, lines, and site control. Clear mobile readouts provide crews with immediate, actionable direction, ensuring complex construction layout tasks are completed efficiently and correctly the first time.</p><ul><li>Clear directional readouts for rapid point location</li><li>Streamlined workflows for complex lines and boundaries</li><li>Intuitive interface designed for active site conditions</li><li>Reduces layout time and minimizes positioning errors</li></ul></div>
+      <div><h3>Guided Field Layout</h3><p>Accelerate your on-site productivity with guided field stakeout tools designed for points, lines, and site control. Pair with external GNSS receivers for real-time kinematic (RTK) positioning. Clear mobile readouts provide crews with immediate, actionable direction, ensuring complex construction layout tasks are completed efficiently and correctly the first time.</p><ul><li>Clear directional readouts for rapid point location</li><li>External GNSS receiver support for RTK workflows</li><li>Streamlined workflows for complex lines and boundaries</li><li>Intuitive interface designed for active site conditions</li><li>Reduces layout time and minimizes positioning errors</li></ul></div>
       <figure><img src="/img/mode-survey-crew.jpg" alt="Surveyor reading a mobile device during field stakeout" data-swap-slot="survey-tab-1" loading="lazy"></figure>
     </div><div class="panel" role="tabpanel" id="panel-survey-1" aria-labelledby="tab-survey-1" hidden>
-      <div><h3>Load Project Data</h3><p>Eliminate data bottlenecks by loading project points, control files, and crucial reference geometry directly into your field app. This seamless integration ensures that field crews always have the latest, most accurate engineering plans available right in their hands.</p><ul><li>Directly import coordinates and layout plans to mobile</li><li>Access essential control files without returning to the office</li><li>Ensure field teams operate from the latest design geometry</li><li>Bridge the gap between office planning and site execution</li></ul></div>
+      <div><h3>Load Project Data</h3><p>Eliminate data bottlenecks by loading project points, control files, and crucial reference geometry directly into your field app. This seamless integration ensures that field crews always have the latest, most accurate engineering plans available right in their hands. Leverage GPX, KML, and GeoJSON import/export capabilities alongside rich CAD/DXF overlays.</p><ul><li>Directly import coordinates, CAD/DXF plans, GPX, and KML to mobile</li><li>Access essential control files without returning to the office</li><li>Ensure field teams operate from the latest design geometry</li><li>Bridge the gap between office planning and site execution</li></ul></div>
       <figure><img src="/img/showcase-drone-field.jpg" alt="Mobile app displaying imported site control points" data-swap-slot="survey-tab-2" loading="lazy"></figure>
     </div><div class="panel" role="tabpanel" id="panel-survey-2" aria-labelledby="tab-survey-2" hidden>
-      <div><h3>Structured Deliverables</h3><p>Maintain perfect alignment between field operations and office engineering. Our structured export pipelines sync your collected stakeout logs and as-built point tables directly to ScoutTract portal folders, providing clean overlays ready for immediate CAD and GIS integration.</p><ul><li>Automated export pipelines to office engineering folders</li><li>Clean, structured data ready for CAD and GIS overlays</li><li>Seamless synchronization of stakeout logs and as-builts</li><li>Accelerates project reporting and final client deliverables</li></ul></div>
+      <div><h3>Structured Deliverables & As-builts</h3><p>Maintain perfect alignment between field operations and office engineering. Our structured export pipelines sync your collected stakeout logs and as-built point tables directly to ScoutTract portal folders, providing clean overlays ready for immediate CAD and GIS integration.</p><ul><li>Automated export pipelines to office engineering folders</li><li>Detailed as-built documentation synced directly to the cloud</li><li>As-built vs design variance reporting <span class="badge-soon">Coming soon</span></li><li>Clean, structured data ready for CAD and GIS overlays</li><li>Accelerates project reporting and final client deliverables</li></ul></div>
       <figure><img src="/img/hero-aerial-mapping.jpg" alt="Overhead map demonstrating CAD and GIS data integration" data-swap-slot="survey-tab-3" loading="lazy"></figure>
     </div><div class="panel" role="tabpanel" id="panel-survey-3" aria-labelledby="tab-survey-3" hidden>
       <div><h3>Verify &amp; Reconcile</h3><p>Enhance your project oversight by pairing traditional field survey check-shots with comprehensive volumetric modeling. This integration allows site managers to confidently verify earthwork progress, reconcile inventory, and maintain rigorous accountability across complex aggregate and construction operations.</p><ul><li>Pair field check-shots with advanced volumetric data</li><li>Streamline the verification of ongoing earthwork progress</li><li>Maintain strict accountability for material movement</li><li>Support rigorous project auditing and site reconciliation</li></ul></div>
       <figure><img src="/img/extra-stockpile-site.jpg" alt="Aggregate site used for stockpile verification and reconciliation" data-swap-slot="survey-tab-4" loading="lazy"></figure>
     </div><div class="panel" role="tabpanel" id="panel-survey-4" aria-labelledby="tab-survey-4" hidden>
-      <div><h3>Navigate &amp; Conserve</h3><p>Keep your crews moving efficiently between remote control points while conserving critical device battery. Built-in navigation tools route teams directly to the next stakeout location, optimizing travel paths and ensuring devices last through demanding, day-long field operations.</p><ul><li>Direct routing to remote control points and stakes</li><li>Optimized travel paths across expansive job sites</li><li>Battery-conscious operation for extended field days</li><li>Reduces downtime spent searching for target locations</li></ul></div>
+      <div><h3>Navigate &amp; Conserve</h3><p>Keep your crews moving efficiently between remote control points while conserving critical device battery. Built-in navigation tools route teams directly to the next stakeout location, optimizing travel paths and ensuring devices last through demanding, day-long field operations. With support for offline map areas, you can continue working even when connectivity drops.</p><ul><li>Offline field use with pre-downloaded map areas</li><li>Direct routing to remote control points and stakes</li><li>Optimized travel paths across expansive job sites</li><li>Battery-conscious operation with power-saving modes</li></ul></div>
       <figure><img src="/img/mode-tread-offroad.jpg" alt="Work truck navigating across a large construction site" data-swap-slot="survey-tab-5" loading="lazy"></figure>
     </div>
 </section>
+
 <section class="block compare" id="interactive">
   <div class="sec-head"><h2>From raw site to actionable CAD overlay.</h2><p>See how seamlessly field observations are transformed into structured deliverables, ready for immediate engineering analysis.</p></div>
   <div class="cmp">
@@ -236,19 +340,103 @@ footer .foot-links a:hover{color:var(--brand-terra)}
     <input type="range" min="0" max="100" value="50" id="cmp-range" aria-label="Drag to compare Raw Field Data Collection and Structured CAD &amp; GIS Overlay">
   </div>
 </section>
+
+<section class="block" id="app-screens">
+  <div class="sec-head"><h2>Mobile workspaces designed for precision.</h2><p>Experience complete visibility with extensive overlays and RTK-integrated data collection direct from the field.</p></div>
+  
+  <div class="shot-grid" style="display:flex;gap:2rem;flex-wrap:wrap;justify-content:center;margin-top:2rem;">
+    <figure class="shot">
+      <img src="/img/screens/survey-cad-mobile.webp" alt="CAD and Survey workspace interface on mobile" loading="lazy" width="390" style="max-height:640px;object-fit:contain;border-radius:8px;box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+      <figcaption style="text-align:center;margin-top:1rem;font-weight:500;">CAD and Survey Workspace</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="/img/screens/gps-map-mobile.webp" alt="GPS mode map interface showing location mapping" loading="lazy" width="390" style="max-height:640px;object-fit:contain;border-radius:8px;box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+      <figcaption style="text-align:center;margin-top:1rem;font-weight:500;">GPS Mode Map Integration</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="/img/screens/map-public-land-parcels-mobile.png" alt="Map displaying public land and county parcel property layers" loading="lazy" width="390" style="max-height:640px;object-fit:contain;border-radius:8px;box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+      <figcaption style="text-align:center;margin-top:1rem;font-weight:500;">County Parcels & Property Layers</figcaption>
+    </figure>
+  </div>
+</section>
+
 <section class="block" id="how">
   <div class="sec-head"><h2>Streamlined layout from start to finish.</h2></div>
   <div class="journey-grid"><div class="jstep"><div class="num">01</div><h3>Import Control Data</h3><p>Load design coordinates, layout plans, and site reference geometry securely via the ScoutTract portal.</p></div><div class="jstep"><div class="num">02</div><h3>Execute Field Layout</h3><p>Navigate efficiently to target stakes and record precise as-built observations with attached field notes.</p></div><div class="jstep"><div class="num">03</div><h3>Sync and Verify</h3><p>Push comprehensive field records back to the office for immediate QA, GIS overlay, and reporting.</p></div></div>
 </section>
+
+<section class="block" id="safety" style="background:var(--brand-cream)">
+  <div class="sec-head"><h2>Built-in personal safety for remote crews.</h2><p>Safety is not a subscription. The ScoutTract main app includes robust features to protect your field personnel when operating in isolated or hazardous environments.</p></div>
+  <div class="split-layout" style="display:flex;gap:3rem;align-items:center;margin-top:2rem;flex-wrap:wrap;">
+    <div class="text-content" style="flex:1;min-width:300px;">
+      <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:1.5rem;">
+        <li><strong>SOS Button:</strong> Shares the user's GPS location with their party and emergency contacts. If offline, the alert stays on the user's phone and is sent to others only when connectivity returns.</li>
+        <li><strong>Emergency Contacts:</strong> Assign a primary and optional secondary contact right on your profile.</li>
+        <li><strong>Safety Check-In:</strong> Set a check-in timer before heading out. Overdue timers automatically escalate to your designated contacts.</li>
+        <li><strong>Crash & Fall Detection:</strong> Specialized profiles for ATV/UTV, biking, and off-road with an "I'm OK" cancel countdown.</li>
+        <li><strong>Party SOS:</strong> Alert everyone in your active party with your location; teammates can respond "Seen" or "I'm coming".</li>
+        <li><strong>Offline Resources:</strong> Access Get Out emergency cards, Survive safety checklists, and back-to-truck navigation.</li>
+      </ul>
+    </div>
+    <div class="image-content" style="flex:1;display:flex;justify-content:center;min-width:300px;">
+      <div class="shot-grid">
+        <figure class="shot">
+          <img src="/img/screens/safety-checkin-mobile.webp" alt="Safety check-in timer and trip plan on mobile device" loading="lazy" width="390" style="max-height:640px;object-fit:contain;border-radius:8px;box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+          <figcaption style="text-align:center;margin-top:1rem;font-weight:500;">Safety Check-in Timer</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="block caps" id="features">
   <div class="sec-head"><h2>Advanced capabilities for modern site managers.</h2></div>
-  <div class="cap-grid"><div class="cap"><div class="dot" aria-hidden="true">1</div><h3>Guided Mobile Stakeout</h3><p>Intuitive directional tools that accelerate the physical location of design points and boundaries on site.</p></div><div class="cap"><div class="dot" aria-hidden="true">2</div><h3>Direct Control Imports</h3><p>Seamlessly bring reference geometry and coordinate files into the field environment without complex conversions.</p></div><div class="cap"><div class="dot" aria-hidden="true">3</div><h3>Structured Export Pipelines</h3><p>Deliver field observations in formats instantly recognizable by standard engineering and GIS software.</p></div><div class="cap"><div class="dot" aria-hidden="true">4</div><h3>As-Built Documentation</h3><p>Log precise field conditions and attach descriptive notes to verify that construction matches the design.</p></div><div class="cap"><div class="dot" aria-hidden="true">5</div><h3>Volumetric Data Pairing</h3><p>Combine targeted field check-shots with broader aerial modeling to achieve comprehensive site oversight.</p></div><div class="cap"><div class="dot" aria-hidden="true">6</div><h3>Battery-Optimized Operations</h3><p>Execute demanding, all-day layout tasks without the constant risk of mobile device power failure.</p></div><div class="cap"><div class="dot" aria-hidden="true">7</div><h3>Seamless Office Synchronization</h3><p>Bridge the gap between remote sites and the engineering department with centralized ScoutTract portal updates.</p></div></div>
+  <div class="cap-grid">
+    <div class="cap"><div class="dot" aria-hidden="true">1</div><h3>Guided Mobile Stakeout</h3><p>Intuitive directional tools that accelerate the physical location of design points and boundaries on site.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">2</div><h3>Direct Control Imports</h3><p>Seamlessly bring reference geometry, CAD/DXF, GPX, and coordinate files into the field environment.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">3</div><h3>Structured Export Pipelines</h3><p>Deliver field observations in formats instantly recognizable by standard engineering and GIS software.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">4</div><h3>As-Built Documentation</h3><p>Log precise field conditions and attach descriptive notes to verify that construction matches the design.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">5</div><h3>Volumetric Data Pairing</h3><p>Combine targeted field check-shots with broader aerial modeling to achieve comprehensive site oversight.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">6</div><h3>Battery & Offline Modes</h3><p>Execute demanding layout tasks with power-saving features and full offline map areas for disconnected sites.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">7</div><h3>Seamless Office Synchronization</h3><p>Bridge the gap between remote sites and the engineering department with centralized ScoutTract portal updates.</p></div>
+    <div class="cap"><div class="dot" aria-hidden="true">8</div><h3>Property Boundaries</h3><p>Access county parcels and public land layers directly on your map to navigate site perimeters with confidence.</p></div>
+  </div>
 </section>
-<section class="gallery" aria-label="Survey gallery"><figure><div class="circle-crop"><img src="/img/mode-survey-crew.jpg" alt="Survey" data-swap-slot="survey-gallery-1" loading="lazy"></div><figcaption class="crop-label">Survey</figcaption></figure><figure><div class="arch-crop"><img src="/img/showcase-drone-field.jpg" alt="Scout Import" data-swap-slot="survey-gallery-2" loading="lazy"></div><figcaption class="crop-label">Scout Import</figcaption></figure><figure><div class="soft-crop"><img src="/img/hero-aerial-mapping.jpg" alt="CAD &amp; GIS Sync" data-swap-slot="survey-gallery-3" loading="lazy"></div><figcaption class="crop-label">CAD &amp; GIS Sync</figcaption></figure></section>
+
+<section class="block" id="portals-reports">
+  <div class="sec-head"><h2>Integrated Portals & Deliverables</h2><p>Connect field survey data with robust office tools and reporting.</p></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));gap:2rem;margin-top:2rem;">
+    <div style="padding:2rem;background:#f9f9f9;border-radius:8px;">
+      <h3><a href="/modes/client-portal/" style="text-decoration:none;color:inherit;">Client Portal</a></h3>
+      <p>Securely deliver projects after review. Clients can access the Model Viewer featuring 2D Orthomosaics, 3D Point Clouds, 3D Meshes, and detailed quality-control reports. Measure distances, compare dates, and utilize the background-building download cart for large file packages.</p>
+    </div>
+    <div style="padding:2rem;background:#f9f9f9;border-radius:8px;">
+      <h3><a href="/modes/pilot-portal/" style="text-decoration:none;color:inherit;">Pilot Portal</a></h3>
+      <p>A dedicated workspace for pilots to manage jobs, upload ground control and photos (with automatic sorting <span class="badge-testing">In testing</span>), and track processing tasks via secure cloud storage.</p>
+    </div>
+    <div style="padding:2rem;background:#f9f9f9;border-radius:8px;">
+      <h3><a href="/reports/" style="text-decoration:none;color:inherit;">Site Reports</a></h3>
+      <p>Access deliverables including DSM/DTM elevation, contours, stockpile volumes, and site progress chronologies. Advanced reports like Topographic Contour & Elevation and Cut/Fill Volumetric Analysis are <span class="badge-testing">In testing</span>.</p>
+      <p style="font-size:0.85rem;color:#666;margin-top:1rem;"><em>Deliverables are not survey-grade unless stamped by a licensed surveyor.</em></p>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" aria-label="Survey gallery">
+  <figure><div class="circle-crop"><img src="/img/mode-survey-crew.jpg" alt="Survey" data-swap-slot="survey-gallery-1" loading="lazy"></div><figcaption class="crop-label">Survey</figcaption></figure>
+  <figure><div class="arch-crop"><img src="/img/showcase-drone-field.jpg" alt="Scout Import" data-swap-slot="survey-gallery-2" loading="lazy"></div><figcaption class="crop-label">Scout Import</figcaption></figure>
+  <figure><div class="soft-crop"><img src="/img/hero-aerial-mapping.jpg" alt="CAD &amp; GIS Sync" data-swap-slot="survey-gallery-3" loading="lazy"></div><figcaption class="crop-label">CAD &amp; GIS Sync</figcaption></figure>
+</section>
+
 <section class="block" id="related" style="background:var(--brand-cream)">
   <div class="sec-head"><h2>Explore related modes</h2></div>
-  <div class="mode-grid"><a class="mode-card" href="/modes/land/"><div class="ph"><img src="/img/showcase-drone-field.jpg" alt="Professional reviewing parcel overlays on a tablet in the field" data-swap-slot="card-land" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Land</h3><p>See every boundary, access route, and vital property detail in one phone-first workspace. Combine robust field…</p><span class="go">Explore Land &rarr;</span></div></a><a class="mode-card" href="/modes/drone/"><div class="ph"><img src="/img/showcase-3d-inspection.jpg" alt="Interactive 3D model of an industrial facility viewed on a tablet" data-swap-slot="card-drone" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Drone</h3><p>Generate stunning orthomosaics, comprehensive 3D models, and automated stockpile volumes. Effortlessly scale from…</p><span class="go">Explore Drone &rarr;</span></div></a><a class="mode-card" href="/modes/gpr/"><div class="ph"><img src="/img/mode-gpr-scan.jpg" alt="Technician operating a Ground Penetrating Radar scanner on a job site" data-swap-slot="card-gpr" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>GPR</h3><p>Process subsurface radar data to map utilities, rebar, and voids cleanly. Combine depth slices with surface orthos…</p><span class="go">Explore GPR &rarr;</span></div></a></div>
+  <div class="mode-grid">
+    <a class="mode-card" href="/modes/land/"><div class="ph"><img src="/img/showcase-drone-field.jpg" alt="Professional reviewing parcel overlays on a tablet in the field" data-swap-slot="card-land" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Land</h3><p>See every boundary, access route, and vital property detail in one phone-first workspace. Combine robust field…</p><span class="go">Explore Land &rarr;</span></div></a>
+    <a class="mode-card" href="/modes/drone/"><div class="ph"><img src="/img/showcase-3d-inspection.jpg" alt="Interactive 3D model of an industrial facility viewed on a tablet" data-swap-slot="card-drone" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>Drone</h3><p>Generate stunning orthomosaics, comprehensive 3D models, and automated stockpile volumes. Effortlessly scale from…</p><span class="go">Explore Drone &rarr;</span></div></a>
+    <a class="mode-card" href="/modes/gpr/"><div class="ph"><img src="/img/mode-gpr-scan.jpg" alt="Technician operating a Ground Penetrating Radar scanner on a job site" data-swap-slot="card-gpr" loading="lazy"></div><div class="bd"><div class="k">Mode</div><h3>GPR</h3><p>Process subsurface radar data to map utilities, rebar, and voids cleanly. Combine depth slices with surface orthos…</p><span class="go">Explore GPR &rarr;</span></div></a>
+  </div>
 </section>
+
 <section class="closing-cta">
   <h2>Optimize your site layout workflows today.</h2>
   <p>Equip your crews with the tools they need to execute field surveys efficiently and accurately.</p>
@@ -260,10 +448,29 @@ footer .foot-links a:hover{color:var(--brand-terra)}
 </section>
 </main>
 <footer>
-    <nav class="foot-links" aria-label="Footer"><a href="/">Home</a><a href="/modes/">All Modes</a><a href="/modes/scout/">Scout</a><a href="/modes/survey/">Survey</a><a href="/modes/land/">Land</a><a href="/modes/drone/">Drone</a><a href="/modes/gpr/">GPR</a><a href="/modes/hunt-fish/">Hunt &amp; Fish</a><a href="/modes/trek/">Trek</a><a href="/modes/tread/">Tread</a><a href="/modes/rescue/">Rescue</a><a href="/modes/games/">Games</a></nav>
-    <p class="disclaimer">Deliverables are not survey-grade unless stamped by a licensed surveyor.<br>
-    &copy; <span id="yr"></span> Scout Mapping Services, LLC. All rights reserved.</p>
-</footer>
+        <nav class="foot-links" aria-label="Footer">
+            <a href="/">Home</a>
+            <a href="/modes/">All Modes</a>
+            <a href="/modes/drone/">Drone</a>
+            <a href="/modes/games/">Games</a>
+            <a href="/modes/geocaching/">Geocaching</a>
+            <a href="/modes/gpr/">GPR</a>
+            <a href="/modes/hunt-fish/">Hunt &amp; Fish</a>
+            <a href="/modes/land/">Land</a>
+            <a href="/modes/rescue/">Rescue</a>
+            <a href="/modes/scout/">Scout</a>
+            <a href="/modes/survey/">Survey</a>
+            <a href="/modes/tread/">Tread</a>
+            <a href="/modes/trek/">Trek</a>
+            <a href="/modes/client-portal/">Client Portal</a>
+            <a href="/modes/pilot-portal/">Pilot Portal</a>
+            <a href="/modes/av-portal/">A/V Portal</a>
+            <a href="/reports/">Reports</a>
+            <a href="/corporate/">Corporate</a>
+        </nav>
+        <p class="disclaimer">Deliverables are not survey-grade unless stamped by a licensed surveyor.<br>
+        © <span id="yr"></span> Scout Mapping Services, LLC. All rights reserved.</p>
+    </footer>
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear() || 2026;
 (function () {

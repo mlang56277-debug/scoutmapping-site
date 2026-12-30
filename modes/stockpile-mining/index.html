@@ -171,26 +171,129 @@ footer .foot-links a:hover{color:var(--brand-terra)}
 @media (max-width:480px){header.nav{padding:.75rem 3.5%;gap:.4rem}.nav-logo{font-size:.98rem;white-space:normal}header.nav .btn,.modes-menu>summary{padding:.46rem .62rem;font-size:.8rem}.nav-right{gap:.32rem}
  .modes-panel{position:fixed;left:.75rem;right:.75rem;top:calc(var(--mobile-header-h,64px) + .4rem);width:auto;max-height:calc(100vh - var(--mobile-header-h,64px) - 1.2rem)}}
 @media (max-width:350px){.nav-logo{font-size:.9rem}header.nav .btn,.modes-menu>summary{padding:.42rem .5rem;font-size:.76rem}}
+
+/* Status Badges */
+.badge-testing {
+    display: inline-block;
+    background: #555;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 12px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    font-family: var(--sans);
+}
+.badge-soon {
+    display: inline-block;
+    background: var(--brand-terra);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 12px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    font-family: var(--sans);
+}
+
+/* Screenshot Figures & Galleries */
+.shot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+.shot {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+.shot img {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 1px solid #ece7de;
+    object-fit: cover;
+}
+.shot figcaption {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.75rem;
+    font-style: italic;
+    font-family: var(--serif);
+}
+@media (max-width: 600px) {
+    .shot-grid {
+        grid-template-columns: 1fr;
+    }
+}
 </style>
+<style id="screenshot-display-fix">.panel figure.shot{height:auto;max-height:none;border-radius:12px;overflow:visible;padding:0;order:0}.panel figure.shot img{width:100%;height:auto;max-height:640px;object-fit:contain;object-position:center}</style>
 </head>
 <body>
 <header class="nav">
-    <a href="/" class="nav-logo">Scout Mapping &amp; ScoutTract</a>
-    <div class="nav-right">
-        <details class="modes-menu">
-            <summary aria-label="Modes menu">Modes</summary>
-            <div class="modes-panel">
-                <div class="top-links"><a href="/">Home</a><a href="/modes/">All Modes &amp; Services</a></div>
-                <div class="grp">Modes</div>
-                <div class="cols"><div class="col"><a href="/modes/scout/">Scout</a><a href="/modes/survey/">Survey</a><a href="/modes/land/">Land</a><a href="/modes/drone/">Drone</a><a href="/modes/gpr/">GPR</a></div><div class="col"><a href="/modes/hunt-fish/">Hunt &amp; Fish</a><a href="/modes/trek/">Trek</a><a href="/modes/tread/">Tread</a><a href="/modes/rescue/">Rescue</a><a href="/modes/games/">Games</a></div></div>
-                <div class="grp">Services</div>
-                <div class="cols"><div class="col"><a href="/modes/drone-processing/">Drone Processing &amp; 3D Models</a><a href="/modes/gpr-processing/">GPR Subsurface Processing</a><a href="/modes/stockpile-mining/" aria-current="page">Stockpiles &amp; Mining</a></div><div class="col"><a href="/modes/pilot-services/">Pilot Services</a><a href="/modes/photo-video/">Photo, Video &amp; Audio Studio</a><a href="/modes/consulting/">Consulting</a></div></div>
-            </div>
-        </details>
-        <a href="https://scouttract.com/login" class="btn btn-outline">Sign In</a>
-        <a href="https://scouttract.com/request-access" class="btn btn-fill nav-req">Request Access</a>
-    </div>
-</header>
+        <a href="/" class="nav-logo">Scout Mapping &amp; ScoutTract</a>
+        <div class="nav-right">
+            <details class="modes-menu">
+                <summary aria-label="Modes menu">Modes</summary>
+                <div class="modes-panel">
+                    <div class="top-links"><a href="/">Home</a><a href="/modes/">All Modes &amp; Services</a></div>
+                    <div class="grp">Modes</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/drone/">Drone</a>
+                            <a href="/modes/games/">Games</a>
+                            <a href="/modes/geocaching/">Geocaching <span class="badge-testing">In testing</span></a>
+                            <a href="/modes/gpr/">GPR</a>
+                            <a href="/modes/hunt-fish/">Hunt &amp; Fish</a>
+                            <a href="/modes/land/">Land</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/rescue/">Rescue</a>
+                            <a href="/modes/scout/">Scout</a>
+                            <a href="/modes/survey/">Survey</a>
+                            <a href="/modes/tread/">Tread</a>
+                            <a href="/modes/trek/">Trek</a>
+                        </div>
+                    </div>
+                    <div class="grp">Portals</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/av-portal/">A/V Media Portal</a>
+                            <a href="/modes/client-portal/">Client Portal</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/pilot-portal/">Pilot Portal</a>
+                        </div>
+                    </div>
+                    <div class="grp">Services &amp; Corporate</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/consulting/">Consulting</a>
+                            <a href="/corporate/">Corporate Licensing</a>
+                            <a href="/modes/drone-processing/">Drone Processing</a>
+                            <a href="/modes/gpr-processing/">GPR Subsurface</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/pilot-services/">Pilot Services</a>
+                            <a href="/reports/">Reports &amp; Analysis</a>
+                            <a href="/modes/stockpile-mining/">Stockpiles &amp; Mining</a>
+                        </div>
+                    </div>
+                </div>
+            </details>
+            <a href="https://scouttract.com/login" class="btn btn-outline">Sign In</a>
+            <a href="https://scouttract.com/request-access" class="btn btn-fill nav-req">Request Access</a>
+        </div>
+    </header>
 <main>
 <section class="hero-split">
   <div class="hero-left">
@@ -210,10 +313,11 @@ footer .foot-links a:hover{color:var(--brand-terra)}
   <div class="sec-head"><h2>Explore Volumetric &amp; Mining Features</h2><p>Discover tools designed to standardize inventory accounting and track operational safety across your mining sites.</p></div>
   <div class="tabs" role="tablist" aria-label="Stockpiles &amp; Mining capabilities"><button class="tab" role="tab" data-tabs id="tab-stockpile-mining-0" aria-controls="panel-stockpile-mining-0" aria-selected="true" tabindex="0">Volume Modeling</button><button class="tab" role="tab" data-tabs id="tab-stockpile-mining-1" aria-controls="panel-stockpile-mining-1" aria-selected="false" tabindex="-1">Inventory Reports</button><button class="tab" role="tab" data-tabs id="tab-stockpile-mining-2" aria-controls="panel-stockpile-mining-2" aria-selected="false" tabindex="-1">Recurring Comparisons</button><button class="tab" role="tab" data-tabs id="tab-stockpile-mining-3" aria-controls="panel-stockpile-mining-3" aria-selected="false" tabindex="-1">Safety Monitoring</button><button class="tab" role="tab" data-tabs id="tab-stockpile-mining-4" aria-controls="panel-stockpile-mining-4" aria-selected="false" tabindex="-1">Operational Dashboards</button></div>
   <div class="panel" role="tabpanel" id="panel-stockpile-mining-0" aria-labelledby="tab-stockpile-mining-0">
-      <div><h3>Automatic Stockpile Inventory Modeling</h3><p>Automate toe extraction, base-surface modeling, and complex volumetric calculations directly from aerial data. Receive consistent, reliable volume outputs in cubic yards, streamlining bulk material tracking across all your yards and pits.</p><ul><li>Volumes calculated in cubic yards</li><li>Automated pile toe extraction</li><li>Clear base-surface modeling</li><li>Consistent inventory measurements</li></ul></div>
+      <div><h3>Automatic Stockpile Inventory Modeling</h3><p>Automate toe extraction, base-surface modeling, and complex volumetric calculations directly from aerial data. Receive consistent, reliable volume outputs in cubic yards, streamlining bulk material tracking across all your yards and pits. Review models in our full-featured Model Viewer.</p><ul><li>Volumes calculated in cubic yards</li><li>Automated pile toe extraction</li><li>Clear base-surface modeling</li><li>Consistent inventory measurements</li></ul></div>
       <figure><img src="/img/extra-stockpile-site.jpg" alt="Stockpile volume modeling" data-swap-slot="stockpile-mining-tab-1" loading="lazy"></figure>
+      <div class="shot-grid"><figure class="shot"><img src="/img/screens/model-viewer-demo-desktop.webp" alt="Desktop Model Viewer showing a synthetic demo terrain model" loading="lazy" style="max-height:640px;object-fit:contain"><figcaption>Desktop Model Viewer showing a synthetic demo terrain model</figcaption></figure></div>
     </div><div class="panel" role="tabpanel" id="panel-stockpile-mining-1" aria-labelledby="tab-stockpile-mining-1" hidden>
-      <div><h3>Structured Accounting Procedures</h3><p>Align your material tracking with standardized inventory accounting procedures. Generate structured reports, schedule reconciliations, and maintain verifiable calculation backups that satisfy finance and operations teams.</p><ul><li>Standardized inventory schedules</li><li>Verifiable calculation backups</li><li>Structured accounting integration</li><li>Simplified cross-department reporting</li></ul></div>
+      <div><h3>Structured Accounting Procedures</h3><p>Align your material tracking with standardized inventory accounting procedures. Generate structured quality-control reports and automated Stockpile Inventory &amp; Tonnage sheets <span class="badge-testing">In testing</span>, maintaining verifiable calculation backups that satisfy finance and operations teams.</p><ul><li>Standardized inventory schedules</li><li>Verifiable calculation backups</li><li>Structured accounting integration</li><li>Simplified cross-department reporting</li></ul></div>
       <figure><img src="/img/showcase-outdoor-field.jpg" alt="Structured inventory accounting" data-swap-slot="stockpile-mining-tab-2" loading="lazy"></figure>
     </div><div class="panel" role="tabpanel" id="panel-stockpile-mining-2" aria-labelledby="tab-stockpile-mining-2" hidden>
       <div><h3>Multi-Period Audit Trails</h3><p>Track material movement and pit progress over time. Period-over-period comparisons use timestamped orthomosaics and volume logs to highlight exact changes in yard inventory and earthwork operations.</p><ul><li>Period-over-period variance tracking</li><li>Timestamped visual records</li><li>Historical volume logs</li><li>Clear material movement visualization</li></ul></div>
@@ -221,8 +325,9 @@ footer .foot-links a:hover{color:var(--brand-terra)}
     </div><div class="panel" role="tabpanel" id="panel-stockpile-mining-3" aria-labelledby="tab-stockpile-mining-3" hidden>
       <div><h3>Mining Safety Intelligence Reports</h3><p>Receive recurring mining safety monitoring summaries built directly into the client portal. These structured insights help EHS teams monitor highwalls, haul routes, and bench conditions to maintain operational compliance.</p><ul><li>Recurring safety intelligence summaries</li><li>Haul route and bench monitoring</li><li>Proactive EHS compliance tracking</li><li>Built-in scout safety tools</li></ul></div>
       <figure><img src="/img/showcase-3d-inspection.jpg" alt="Mining safety monitoring" data-swap-slot="stockpile-mining-tab-4" loading="lazy"></figure>
+      <div class="shot-grid"><figure class="shot"><img src="/img/screens/exploration-map-mobile.webp" alt="Exploration mode map with capture and drawing tools" loading="lazy" width="390" style="max-height:640px;object-fit:contain"><figcaption>Exploration mode map with capture and drawing tools</figcaption></figure></div>
     </div><div class="panel" role="tabpanel" id="panel-stockpile-mining-4" aria-labelledby="tab-stockpile-mining-4" hidden>
-      <div><h3>Role-Based Site Distribution</h3><p>Share site-level dashboards cleanly across your organization. Operations leads, safety officers, and corporate accounting reviewers all get secure, customized views of the specific reports and volumes they need.</p><ul><li>Secure role-based portal access</li><li>Custom views for operations and finance</li><li>Centralized document distribution</li><li>Streamlined corporate review</li></ul></div>
+      <div><h3>Role-Based Client Portals</h3><p>Share site-level dashboards cleanly across your organization through a secure Client Portal. Branded client experiences are <span class="badge-testing">In testing</span>. Operations leads, safety officers, and corporate accounting reviewers all get secure, customized views of the specific reports and volumes they need.</p><ul><li>Secure role-based portal access</li><li>Custom views for operations and finance</li><li>Centralized document download cart</li><li>Streamlined corporate review</li></ul></div>
       <figure><img src="/img/showcase-drone-field.jpg" alt="Operational dashboard sharing" data-swap-slot="stockpile-mining-tab-5" loading="lazy"></figure>
     </div>
 </section>
@@ -236,13 +341,30 @@ footer .foot-links a:hover{color:var(--brand-terra)}
     <input type="range" min="0" max="100" value="50" id="cmp-range" aria-label="Drag to compare Raw Stockpile Yard and Volumetric Extraction Model">
   </div>
 </section>
+<section class="block" id="reports">
+  <div class="sec-head"><h2>Deliverables &amp; Analysis Options</h2><p>Our platform transforms your site data into actionable deliverables, allowing precise oversight of mining and stockpile operations.</p></div>
+  <div class="cap-grid">
+    <div class="cap">
+      <h3>Live Deliverables</h3>
+      <p>2D orthomosaic, DSM/DTM elevation and contours, 3D point cloud, 3D mesh, vertical facade orthos, quality-control report, stockpile volumes, site progress chronology, before/after comparison, inspection findings with categories.</p>
+    </div>
+    <div class="cap">
+      <h3>Reports <span class="badge-testing">In testing</span></h3>
+      <p>Stockpile Inventory &amp; Tonnage; Subsurface Stratigraphy &amp; Radargram; Subsurface GPR / Utility Locating Overlay; Cut/Fill Volumetric Analysis; Topographic Contour &amp; Elevation; Line of Sight &amp; Viewshed; Field Water Pooling &amp; Drainage; Canopy Height &amp; Biomass; Highwall Safety &amp; Bench Inspection; Haul Road Grade.</p>
+    </div>
+    <div class="cap">
+      <h3>Analysis <span class="badge-soon">Coming soon</span></h3>
+      <p>Pit volume and progress, as-built vs design variance, BIM overlay, planimetric extraction, boundary &amp; easement overlay, subsidence monitoring, thermal reports (substation, pipeline leak, urban heat), and mobile 3D scanning.</p>
+    </div>
+  </div>
+</section>
 <section class="block" id="how">
   <div class="sec-head"><h2>From Flight to Finance</h2></div>
   <div class="journey-grid"><div class="jstep"><div class="num">01</div><h3>Capture the Yard</h3><p>Fly your site or utilize our pilot services for complete coverage of pits and stockpiles.</p></div><div class="jstep"><div class="num">02</div><h3>Automated Extraction</h3><p>The platform analyzes imagery to build models and calculate volumes in cubic yards.</p></div><div class="jstep"><div class="num">03</div><h3>Reconcile Inventory</h3><p>Generate structured accounting reports and compare with previous periods.</p></div><div class="jstep"><div class="num">04</div><h3>Distribute Findings</h3><p>Share safety intelligence and financial schedules through the role-based portal.</p></div></div>
 </section>
 <section class="block caps" id="features">
   <div class="sec-head"><h2>Inventory &amp; Mining Capabilities</h2></div>
-  <div class="cap-grid"><div class="cap"><div class="dot" aria-hidden="true">1</div><h3>Cubic Yard Measurements</h3><p>Standardize all site volumetric calculations natively in cubic yards.</p></div><div class="cap"><div class="dot" aria-hidden="true">2</div><h3>Automated Toe Boundaries</h3><p>Systematically identify the base of stockpiles to ensure consistent volume baselines.</p></div><div class="cap"><div class="dot" aria-hidden="true">3</div><h3>Verifiable Backups</h3><p>Maintain transparent calculation histories to support inventory accounting audits.</p></div><div class="cap"><div class="dot" aria-hidden="true">4</div><h3>Haul Route Monitoring</h3><p>Visualize grading and road conditions as part of recurring site safety summaries.</p></div><div class="cap"><div class="dot" aria-hidden="true">5</div><h3>Variance Tracking</h3><p>Automatically flag discrepancies in tonnage and volume between consecutive reporting periods.</p></div><div class="cap"><div class="dot" aria-hidden="true">6</div><h3>Bench &amp; Highwall Views</h3><p>Provide clear visual documentation of pit progression and operational boundaries.</p></div><div class="cap"><div class="dot" aria-hidden="true">7</div><h3>Scout Safety Tools</h3><p>Leverage built-in safety documentation features for structured team reviews.</p></div></div>
+  <div class="cap-grid"><div class="cap"><div class="dot" aria-hidden="true">1</div><h3>Cubic Yard Measurements</h3><p>Standardize all site volumetric calculations natively in cubic yards.</p></div><div class="cap"><div class="dot" aria-hidden="true">2</div><h3>Automated Toe Boundaries</h3><p>Systematically identify the base of stockpiles to ensure consistent volume baselines.</p></div><div class="cap"><div class="dot" aria-hidden="true">3</div><h3>Verifiable Backups</h3><p>Maintain transparent calculation histories to support inventory accounting audits with our quality-control reports.</p></div><div class="cap"><div class="dot" aria-hidden="true">4</div><h3>Haul Route Monitoring</h3><p>Visualize grading and road conditions as part of recurring site safety summaries.</p></div><div class="cap"><div class="dot" aria-hidden="true">5</div><h3>Variance Tracking</h3><p>Automatically flag discrepancies in tonnage and volume between consecutive reporting periods.</p></div><div class="cap"><div class="dot" aria-hidden="true">6</div><h3>Bench &amp; Highwall Views</h3><p>Provide clear visual documentation of pit progression and operational boundaries.</p></div><div class="cap"><div class="dot" aria-hidden="true">7</div><h3>Deliverable Downloads</h3><p>Batch download models, reports, and meshes via a robust background download cart.</p></div></div>
 </section>
 <section class="gallery" aria-label="Stockpiles &amp; Mining gallery"><figure><div class="circle-crop"><img src="/img/extra-stockpile-site.jpg" alt="Stockpiles &amp; Mining" data-swap-slot="stockpile-mining-gallery-1" loading="lazy"></div><figcaption class="crop-label">Stockpiles &amp; Mining</figcaption></figure><figure><div class="arch-crop"><img src="/img/showcase-outdoor-field.jpg" alt="Inventory Reports" data-swap-slot="stockpile-mining-gallery-2" loading="lazy"></div><figcaption class="crop-label">Inventory Reports</figcaption></figure><figure><div class="soft-crop"><img src="/img/extra-3d-terrain-model.jpg" alt="Recurring Comparisons" data-swap-slot="stockpile-mining-gallery-3" loading="lazy"></div><figcaption class="crop-label">Recurring Comparisons</figcaption></figure></section>
 <section class="block" id="related" style="background:var(--brand-cream)">
@@ -260,10 +382,29 @@ footer .foot-links a:hover{color:var(--brand-terra)}
 </section>
 </main>
 <footer>
-    <nav class="foot-links" aria-label="Footer"><a href="/">Home</a><a href="/modes/">All Modes</a><a href="/modes/scout/">Scout</a><a href="/modes/survey/">Survey</a><a href="/modes/land/">Land</a><a href="/modes/drone/">Drone</a><a href="/modes/gpr/">GPR</a><a href="/modes/hunt-fish/">Hunt &amp; Fish</a><a href="/modes/trek/">Trek</a><a href="/modes/tread/">Tread</a><a href="/modes/rescue/">Rescue</a><a href="/modes/games/">Games</a></nav>
-    <p class="disclaimer">Deliverables are not survey-grade unless stamped by a licensed surveyor.<br>
-    &copy; <span id="yr"></span> Scout Mapping Services, LLC. All rights reserved.</p>
-</footer>
+        <nav class="foot-links" aria-label="Footer">
+            <a href="/">Home</a>
+            <a href="/modes/">All Modes</a>
+            <a href="/modes/drone/">Drone</a>
+            <a href="/modes/games/">Games</a>
+            <a href="/modes/geocaching/">Geocaching</a>
+            <a href="/modes/gpr/">GPR</a>
+            <a href="/modes/hunt-fish/">Hunt &amp; Fish</a>
+            <a href="/modes/land/">Land</a>
+            <a href="/modes/rescue/">Rescue</a>
+            <a href="/modes/scout/">Scout</a>
+            <a href="/modes/survey/">Survey</a>
+            <a href="/modes/tread/">Tread</a>
+            <a href="/modes/trek/">Trek</a>
+            <a href="/modes/client-portal/">Client Portal</a>
+            <a href="/modes/pilot-portal/">Pilot Portal</a>
+            <a href="/modes/av-portal/">A/V Portal</a>
+            <a href="/reports/">Reports</a>
+            <a href="/corporate/">Corporate</a>
+        </nav>
+        <p class="disclaimer">Deliverables are not survey-grade unless stamped by a licensed surveyor.<br>
+        © <span id="yr"></span> Scout Mapping Services, LLC. All rights reserved.</p>
+    </footer>
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear() || 2026;
 (function () {

@@ -38,6 +38,70 @@ header.nav{display:flex;justify-content:space-between;align-items:center;padding
 .modes-panel a:hover,.modes-panel a[aria-current="page"]{background:var(--sand);color:var(--brand-terra)}
 .modes-panel .col{display:flex;flex-direction:column}
 
+/* Status Badges */
+.badge-testing {
+    display: inline-block;
+    background: #555;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 12px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    font-family: var(--sans);
+}
+.badge-soon {
+    display: inline-block;
+    background: var(--brand-terra);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 12px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    font-family: var(--sans);
+}
+
+/* Screenshot Figures & Galleries */
+.shot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+.shot {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+.shot img {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 1px solid #ece7de;
+    object-fit: cover;
+}
+.shot figcaption {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.75rem;
+    font-style: italic;
+    font-family: var(--serif);
+}
+@media (max-width: 600px) {
+    .shot-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* Split hero */
 .hero-split{display:flex;min-height:92vh;padding-top:6.5rem}
 .hero-left{flex:1;padding:2rem 5% 4rem;display:flex;flex-direction:column;justify-content:center;background:var(--brand-cream)}
@@ -172,25 +236,64 @@ footer .foot-links a:hover{color:var(--brand-terra)}
  .modes-panel{position:fixed;left:.75rem;right:.75rem;top:calc(var(--mobile-header-h,64px) + .4rem);width:auto;max-height:calc(100vh - var(--mobile-header-h,64px) - 1.2rem)}}
 @media (max-width:350px){.nav-logo{font-size:.9rem}header.nav .btn,.modes-menu>summary{padding:.42rem .5rem;font-size:.76rem}}
 </style>
+<style id="screenshot-display-fix">.panel figure.shot{height:auto;max-height:none;border-radius:12px;overflow:visible;padding:0;order:0}.panel figure.shot img{width:100%;height:auto;max-height:640px;object-fit:contain;object-position:center}</style>
 </head>
 <body>
 <header class="nav">
-    <a href="/" class="nav-logo">Scout Mapping &amp; ScoutTract</a>
-    <div class="nav-right">
-        <details class="modes-menu">
-            <summary aria-label="Modes menu">Modes</summary>
-            <div class="modes-panel">
-                <div class="top-links"><a href="/">Home</a><a href="/modes/">All Modes &amp; Services</a></div>
-                <div class="grp">Modes</div>
-                <div class="cols"><div class="col"><a href="/modes/scout/">Scout</a><a href="/modes/survey/">Survey</a><a href="/modes/land/">Land</a><a href="/modes/drone/">Drone</a><a href="/modes/gpr/">GPR</a></div><div class="col"><a href="/modes/hunt-fish/">Hunt &amp; Fish</a><a href="/modes/trek/">Trek</a><a href="/modes/tread/">Tread</a><a href="/modes/rescue/" aria-current="page">Rescue</a><a href="/modes/games/">Games</a></div></div>
-                <div class="grp">Services</div>
-                <div class="cols"><div class="col"><a href="/modes/drone-processing/">Drone Processing &amp; 3D Models</a><a href="/modes/gpr-processing/">GPR Subsurface Processing</a><a href="/modes/stockpile-mining/">Stockpiles &amp; Mining</a></div><div class="col"><a href="/modes/pilot-services/">Pilot Services</a><a href="/modes/photo-video/">Photo, Video &amp; Audio Studio</a><a href="/modes/consulting/">Consulting</a></div></div>
-            </div>
-        </details>
-        <a href="https://scouttract.com/login" class="btn btn-outline">Sign In</a>
-        <a href="https://scouttract.com/request-access" class="btn btn-fill nav-req">Request Access</a>
-    </div>
-</header>
+        <a href="/" class="nav-logo">Scout Mapping &amp; ScoutTract</a>
+        <div class="nav-right">
+            <details class="modes-menu">
+                <summary aria-label="Modes menu">Modes</summary>
+                <div class="modes-panel">
+                    <div class="top-links"><a href="/">Home</a><a href="/modes/">All Modes &amp; Services</a></div>
+                    <div class="grp">Modes</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/drone/">Drone</a>
+                            <a href="/modes/games/">Games</a>
+                            <a href="/modes/geocaching/">Geocaching <span class="badge-testing">In testing</span></a>
+                            <a href="/modes/gpr/">GPR</a>
+                            <a href="/modes/hunt-fish/">Hunt &amp; Fish</a>
+                            <a href="/modes/land/">Land</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/rescue/">Rescue</a>
+                            <a href="/modes/scout/">Scout</a>
+                            <a href="/modes/survey/">Survey</a>
+                            <a href="/modes/tread/">Tread</a>
+                            <a href="/modes/trek/">Trek</a>
+                        </div>
+                    </div>
+                    <div class="grp">Portals</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/av-portal/">A/V Media Portal</a>
+                            <a href="/modes/client-portal/">Client Portal</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/pilot-portal/">Pilot Portal</a>
+                        </div>
+                    </div>
+                    <div class="grp">Services &amp; Corporate</div>
+                    <div class="cols">
+                        <div class="col">
+                            <a href="/modes/consulting/">Consulting</a>
+                            <a href="/corporate/">Corporate Licensing</a>
+                            <a href="/modes/drone-processing/">Drone Processing</a>
+                            <a href="/modes/gpr-processing/">GPR Subsurface</a>
+                        </div>
+                        <div class="col">
+                            <a href="/modes/pilot-services/">Pilot Services</a>
+                            <a href="/reports/">Reports &amp; Analysis</a>
+                            <a href="/modes/stockpile-mining/">Stockpiles &amp; Mining</a>
+                        </div>
+                    </div>
+                </div>
+            </details>
+            <a href="https://scouttract.com/login" class="btn btn-outline">Sign In</a>
+            <a href="https://scouttract.com/request-access" class="btn btn-fill nav-req">Request Access</a>
+        </div>
+    </header>
 <main>
 <section class="hero-split">
   <div class="hero-left">
@@ -206,6 +309,14 @@ footer .foot-links a:hover{color:var(--brand-terra)}
   </div>
   <div class="hero-right"><img src="/img/mode-rescue-team.jpg" alt="Rescue team coordinating at a forest trailhead" data-swap-slot="rescue-hero" fetchpriority="high"></div>
 </section>
+
+<div class="shot-grid" style="margin-top: 2rem;">
+  <figure class="shot">
+    <img src="/img/screens/rescue-map-mobile.webp" alt="Rescue mode map interface" width="390" loading="lazy" style="max-height:640px;object-fit:contain">
+    <figcaption>Rescue mode map displaying coordination tools and terrain intelligence.</figcaption>
+  </figure>
+</div>
+
 <section class="block explorer" id="capabilities">
   <div class="sec-head"><h2>Explore the Rescue Platform</h2><p>Equip your department with professional-grade incident visualization, strict access controls, and seamless responder coordination—provided at no cost to individual volunteers.</p></div>
   <div class="tabs" role="tablist" aria-label="Rescue capabilities"><button class="tab" role="tab" data-tabs id="tab-rescue-0" aria-controls="panel-rescue-0" aria-selected="true" tabindex="0">Strict Authorization</button><button class="tab" role="tab" data-tabs id="tab-rescue-1" aria-controls="panel-rescue-1" aria-selected="false" tabindex="-1">Incident Coordination</button><button class="tab" role="tab" data-tabs id="tab-rescue-2" aria-controls="panel-rescue-2" aria-selected="false" tabindex="-1">Responder Status</button><button class="tab" role="tab" data-tabs id="tab-rescue-3" aria-controls="panel-rescue-3" aria-selected="false" tabindex="-1">Department Portal</button><button class="tab" role="tab" data-tabs id="tab-rescue-4" aria-controls="panel-rescue-4" aria-selected="false" tabindex="-1">No User Fees</button></div>
@@ -236,13 +347,43 @@ footer .foot-links a:hover{color:var(--brand-terra)}
     <input type="range" min="0" max="100" value="50" id="cmp-range" aria-label="Drag to compare Fragmented Radio Comms and Unified Map Coordination">
   </div>
 </section>
+
+<section class="block caps" id="responder-safety">
+    <div class="sec-head"><h2>Responder Safety & Communications</h2><p>Coordinate effectively during large-scale operations with integrated safety systems built to protect and connect field personnel.</p></div>
+    
+    <div class="shot-grid" style="margin-bottom: 2rem;">
+      <figure class="shot">
+        <img src="/img/screens/safety-checkin-mobile.webp" alt="Safety check-in timer interface on mobile" width="390" loading="lazy" style="max-height:640px;object-fit:contain">
+        <figcaption>Built-in safety check-in timer with automatic overdue escalation.</figcaption>
+      </figure>
+    </div>
+
+    <div class="cap-grid">
+        <div class="cap">
+            <div class="dot" aria-hidden="true">&#x26A0;</div>
+            <h3>Responder SOS & Alerts</h3>
+            <p>Every responder carries an SOS trigger inside the app. If injured during a search, they can share their precise GPS location and alert the rest of the operational party, escalating overdue status to emergency contacts automatically. If offline, the SOS alert stays on the user's phone and is sent to others only when connectivity returns.</p>
+        </div>
+        <div class="cap">
+            <div class="dot" aria-hidden="true">&#x1F4AC;</div>
+            <h3>Party Communications</h3>
+            <p>Form dynamic command parties using secure invite links. Maintain opted-in live location sharing per member, share new tactical pins, and utilize push-to-talk voice clips within the party feed to keep the radio net clear.</p>
+        </div>
+        <div class="cap">
+            <div class="dot" aria-hidden="true">&#x1F4CB;</div>
+            <h3>Offline Checklists & Fall Detection</h3>
+            <p>Deploy with offline-capable "Survive" safety checklists and "Get Out" procedures. Utilize opt-in crash and fall detection profiles (tree stand, ATV/UTV, biking, off-road) which trigger an "I'm OK" cancel countdown, contacting your emergency contacts if you remain unresponsive.</p>
+        </div>
+    </div>
+</section>
+
 <section class="block" id="how">
   <div class="sec-head"><h2>Deploying the Platform</h2></div>
   <div class="journey-grid"><div class="jstep"><div class="num">01</div><h3>Submit Department Request</h3><p>Select your agency tier and officially designate a Department Rescue Admin to initiate the onboarding process.</p></div><div class="jstep"><div class="num">02</div><h3>Complete Verifications</h3><p>Process the strict 3-person approval chain to securely verify authority and establish your Department Portal.</p></div><div class="jstep"><div class="num">03</div><h3>Onboard and Coordinate</h3><p>Approve personnel at zero cost and begin receiving verified location data to orchestrate live field responses cleanly.</p></div></div>
 </section>
 <section class="block caps" id="features">
   <div class="sec-head"><h2>Professional Response Capabilities</h2></div>
-  <div class="cap-grid"><div class="cap"><div class="dot" aria-hidden="true">1</div><h3>Live Incident Visualization</h3><p>Instantly plot coordinates on high-resolution maps to give command teams a clear picture of the operational environment.</p></div><div class="cap"><div class="dot" aria-hidden="true">2</div><h3>Cross-Team Accountability</h3><p>Ensure that every responder&#x27;s location and status is accounted for during complex multi-agency search operations.</p></div><div class="cap"><div class="dot" aria-hidden="true">3</div><h3>Immutable Audit Trails</h3><p>Automatically log system access, coordinate handoffs, and status changes for post-incident review and legal compliance.</p></div><div class="cap"><div class="dot" aria-hidden="true">4</div><h3>Command Center Planning</h3><p>Utilize dedicated portals to establish staging areas, mark perimeter boundaries, and strategize sector searches.</p></div><div class="cap"><div class="dot" aria-hidden="true">5</div><h3>Secure Volunteer Integration</h3><p>Easily grant and revoke access to part-time volunteers ensuring that data security is maintained post-deployment.</p></div><div class="cap"><div class="dot" aria-hidden="true">6</div><h3>Reduced Radio Clutter</h3><p>Pass complex spatial data and coordinates visually, freeing up voice channels for critical tactical communications.</p></div><div class="cap"><div class="dot" aria-hidden="true">7</div><h3>Geospatial Handoffs</h3><p>Transfer exact coordinates directly to responder mobile devices, minimizing transcription errors during high-stress dispatch.</p></div><div class="cap"><div class="dot" aria-hidden="true">8</div><h3>Tiered Agency Scalability</h3><p>Scale the platform seamlessly from small rural volunteer fire departments to complex county-wide emergency management districts.</p></div></div>
+  <div class="cap-grid"><div class="cap"><div class="dot" aria-hidden="true">1</div><h3>Live Incident Visualization</h3><p>Quickly plot coordinates on high-resolution maps to give command teams a clear picture of the operational environment.</p></div><div class="cap"><div class="dot" aria-hidden="true">2</div><h3>Cross-Team Accountability</h3><p>Ensure that every responder&#x27;s location and status is accounted for during complex multi-agency search operations.</p></div><div class="cap"><div class="dot" aria-hidden="true">3</div><h3>Immutable Audit Trails</h3><p>Automatically log system access, coordinate handoffs, and status changes for post-incident review and legal compliance.</p></div><div class="cap"><div class="dot" aria-hidden="true">4</div><h3>Command Center Planning</h3><p>Utilize dedicated portals to establish staging areas, mark perimeter boundaries, and strategize sector searches.</p></div><div class="cap"><div class="dot" aria-hidden="true">5</div><h3>Secure Volunteer Integration</h3><p>Easily grant and revoke access to part-time volunteers ensuring that data security is maintained post-deployment.</p></div><div class="cap"><div class="dot" aria-hidden="true">6</div><h3>Reduced Radio Clutter</h3><p>Pass complex spatial data and coordinates visually, freeing up voice channels for critical tactical communications.</p></div><div class="cap"><div class="dot" aria-hidden="true">7</div><h3>Geospatial Handoffs</h3><p>Transfer exact coordinates directly to responder mobile devices, minimizing transcription errors during high-stress dispatch.</p></div><div class="cap"><div class="dot" aria-hidden="true">8</div><h3>Tiered Agency Scalability</h3><p>Scale the platform seamlessly from small rural volunteer fire departments to complex county-wide emergency management districts.</p></div></div>
 </section>
 <section class="gallery" aria-label="Rescue gallery"><figure><div class="circle-crop"><img src="/img/mode-rescue-team.jpg" alt="Rescue" data-swap-slot="rescue-gallery-1" loading="lazy"></div><figcaption class="crop-label">Rescue</figcaption></figure><figure><div class="arch-crop"><img src="/img/showcase-3d-inspection.jpg" alt="Strict Authorization" data-swap-slot="rescue-gallery-2" loading="lazy"></div><figcaption class="crop-label">Strict Authorization</figcaption></figure><figure><div class="soft-crop"><img src="/img/hero-aerial-mapping.jpg" alt="Incident Coordination" data-swap-slot="rescue-gallery-3" loading="lazy"></div><figcaption class="crop-label">Incident Coordination</figcaption></figure></section>
 <section class="block" id="related" style="background:var(--brand-cream)">
@@ -260,10 +401,29 @@ footer .foot-links a:hover{color:var(--brand-terra)}
 </section>
 </main>
 <footer>
-    <nav class="foot-links" aria-label="Footer"><a href="/">Home</a><a href="/modes/">All Modes</a><a href="/modes/scout/">Scout</a><a href="/modes/survey/">Survey</a><a href="/modes/land/">Land</a><a href="/modes/drone/">Drone</a><a href="/modes/gpr/">GPR</a><a href="/modes/hunt-fish/">Hunt &amp; Fish</a><a href="/modes/trek/">Trek</a><a href="/modes/tread/">Tread</a><a href="/modes/rescue/">Rescue</a><a href="/modes/games/">Games</a></nav>
-    <p class="disclaimer">Deliverables are not survey-grade unless stamped by a licensed surveyor.<br>
-    &copy; <span id="yr"></span> Scout Mapping Services, LLC. All rights reserved.</p>
-</footer>
+        <nav class="foot-links" aria-label="Footer">
+            <a href="/">Home</a>
+            <a href="/modes/">All Modes</a>
+            <a href="/modes/drone/">Drone</a>
+            <a href="/modes/games/">Games</a>
+            <a href="/modes/geocaching/">Geocaching</a>
+            <a href="/modes/gpr/">GPR</a>
+            <a href="/modes/hunt-fish/">Hunt &amp; Fish</a>
+            <a href="/modes/land/">Land</a>
+            <a href="/modes/rescue/">Rescue</a>
+            <a href="/modes/scout/">Scout</a>
+            <a href="/modes/survey/">Survey</a>
+            <a href="/modes/tread/">Tread</a>
+            <a href="/modes/trek/">Trek</a>
+            <a href="/modes/client-portal/">Client Portal</a>
+            <a href="/modes/pilot-portal/">Pilot Portal</a>
+            <a href="/modes/av-portal/">A/V Portal</a>
+            <a href="/reports/">Reports</a>
+            <a href="/corporate/">Corporate</a>
+        </nav>
+        <p class="disclaimer">Deliverables are not survey-grade unless stamped by a licensed surveyor.<br>
+        © <span id="yr"></span> Scout Mapping Services, LLC. All rights reserved.</p>
+    </footer>
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear() || 2026;
 (function () {
